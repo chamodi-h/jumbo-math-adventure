@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#28542b">
+    <title>Login | Jumbo Math Adventure</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-panel" aria-labelledby="welcome-title">
+            <div class="login-content">
+                <h1 id="welcome-title">Welcome Back!</h1>
+                <p class="intro">
+                    Login to continue your<br>
+                    Jumbo Math Adventure
+                </p>
+
+                <form id="login-form">
+                    <label class="input-field">
+                        <img src="../assets/email-icon.png.png" alt="" class="field-icon">
+                        <span class="visually-hidden">Email address</span>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email Address"
+                            autocomplete="username"
+                            required
+                        >
+                    </label>
+
+                    <label class="input-field">
+                        <img src="../assets/password-icon.png.png" alt="" class="field-icon">
+                        <span class="visually-hidden">Password</span>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="toggle-password"
+                            aria-label="Show password"
+                        >◉</button>
+                    </label>
+
+                    <div class="forgot-row">
+                        <button type="button" id="forgot-password">
+                            Forgot password?
+                        </button>
+                    </div>
+
+                    <button type="submit" class="login-button" id="login-button">
+                        Login <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p id="status-message" class="status-message"
+                       role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="divider">
+                    <span></span>
+                    <b>or</b>
+                    <span></span>
+                </div>
+
+                <button type="button" class="google-button" id="google-login">
+                    <img src="../assets/google-icon.png.png" alt="" class="google-icon">
+                    Continue with Google
+                </button>
+
+                <div class="signup-prompt">
+                    <p>New to Jumbo Math Adventure?</p>
+                    <a href="register.html">Create an Account →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="login.js"></script>
+</body>
+</html>

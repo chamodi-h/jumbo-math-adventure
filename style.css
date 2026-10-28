@@ -1,0 +1,39 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #d9f99d, #86efac, #34d399);
+    color: #17452b;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 16px;
+    text-shadow: 2px 2px 0 #ffffff;
+}
+
+h1::before {
+    content: "🐘 ";
+}
+
+p {
+    max-width: 520px;
+    padding: 20px 28px;
+    border: 2px solid #ffffff;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    box-shadow: 0 8px 20px rgba(23, 69, 43, 0.12);
+}

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#238b2e">
+
+    <title>Register | Jumbo Math Adventure</title>
+
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+    <main class="register-page">
+        <section class="register-panel" aria-labelledby="register-title">
+            <div class="register-content">
+
+                <h1 id="register-title">Create Your Account</h1>
+
+                <p class="register-intro">
+                    Join Jumbo Math Adventure and start your
+                    <br>
+                    banana collecting journey!
+                </p>
+
+                <form id="register-form">
+
+                    <!-- Full Name -->
+                    <label class="input-field">
+                        <span class="field-icon" aria-hidden="true">
+                            <img src="../assets/user-icon.png"
+                                 alt="">
+                        </span>
+
+                        <span class="visually-hidden">Full Name</span>
+
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="fullName"
+                            placeholder="Full Name"
+                            autocomplete="name"
+                            required
+                        >
+                    </label>
+
+                    <!-- Email Address -->
+                    <label class="input-field">
+                        <span class="field-icon" aria-hidden="true">
+                            <img src="../assets/email-icon.png"
+                                 alt="">
+                        </span>
+
+                        <span class="visually-hidden">Email Address</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </label>
+
+                    <!-- Password -->
+                    <label class="input-field">
+                        <span class="field-icon" aria-hidden="true">
+                            <img src="../assets/password-icon.png"
+                                 alt="">
+                        </span>
+
+                        <span class="visually-hidden">Password</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle="password"
+                            aria-label="Show password"
+                        >
+                            <img
+                                src="../assets/eye-icon.png"
+                                alt=""
+                            >
+                        </button>
+                    </label>
+
+                    <!-- Confirm Password -->
+                    <label class="input-field">
+                        <span class="field-icon" aria-hidden="true">
+                            <img src="../assets/password-icon.png"
+                                 alt="">
+                        </span>
+
+                        <span class="visually-hidden">
+                            Confirm Password
+                        </span>
+
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirmPassword"
+                            placeholder="Confirm Password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle="confirm-password"
+                            aria-label="Show confirm password"
+                        >
+                            <img
+                                src="../assets/eye-icon.png"
+                                alt=""
+                            >
+                        </button>
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="register-button"
+                        id="register-button"
+                    >
+                        Create Account
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p
+                        id="status-message"
+                        class="status-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+                <div class="login-prompt">
+                    <p>Already have an account?</p>
+
+                    <a href="../LoginPage/login.html">
+                        Login here →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.easy-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+
+    background-image: url("../assets/easy-level-bg.png.png");
+    background-position: center center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* Keep the game content inside the wooden frame */
+.game-panel {
+    position: absolute;
+    left: 17.5%;
+    top: 13.5%;
+    width: 39%;
+    height: 65%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 0.5vh 2.2% 1vh;
+    gap: 0;
+
+    overflow: hidden;
+    text-align: center;
+    color: #452b14;
+}
+
+/* Heading */
+.game-panel h1 {
+    flex: 0 0 auto;
+    margin: 0 0 1.5vh;
+    font-size: clamp(19px, 2vw, 34px);
+    line-height: 1.15;
+    font-weight: bold;
+    color: #573519;
+    text-shadow: 1px 1px 1px #d8b46d;
+}
+
+/* Clock, score and date */
+.game-info {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 1.5vh;
+    font-family: monospace;
+    font-size: clamp(10px, 0.85vw, 14px);
+    color: #281b0c;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.info-item > span:first-child {
+    font-size: 1.15em;
+}
+
+.info-item strong {
+    font-weight: bold;
+}
+
+/* Puzzle image: limit its height so the answer area remains visible */
+.puzzle-container {
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#puzzle-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 27vh;
+    object-fit: contain;
+    border: 0;
+}
+
+.puzzle-status {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+    margin: 0.5vh 0 0.8vh;
+    font-size: clamp(10px, 0.8vw, 13px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+/* Answer form */
+#answer-form {
+    flex: 0 0 auto;
+    width: min(100%, 390px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5vh;
+}
+
+#answer-form label {
+    font-size: clamp(11px, 0.9vw, 14px);
+    font-weight: bold;
+}
+
+.answer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+#answer-input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    height: clamp(32px, 4.2vh, 42px);
+    padding: 6px 10px;
+
+    border: 2px solid #b58a42;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #352313;
+    font-size: clamp(12px, 0.9vw, 15px);
+    outline-offset: 2px;
+}
+
+#answer-input:focus {
+    outline: 2px solid #3bbd50;
+}
+
+#submit-button {
+    flex: 0 0 auto;
+    min-width: 95px;
+    min-height: 32px;
+    padding: 7px 15px;
+
+    border: 0;
+    border-radius: 20px;
+    background: #39c653;
+    color: #102f13;
+    font-size: clamp(12px, 0.9vw, 15px);
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+#submit-button:hover {
+    background: #26ad40;
+}
+
+#submit-button:disabled,
+#answer-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* Lives and countdown */
+.game-stats {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 1.2vh;
+    font-family: monospace;
+    font-size: clamp(11px, 0.95vw, 15px);
+    font-weight: bold;
+    color: #49280e;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.stat-item > span:first-child {
+    font-size: 1.25em;
+}
+
+/* Feedback */
+#game-message {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 2.4em;
+    margin: 0.8vh 0;
+
+    font-size: clamp(10px, 0.85vw, 14px);
+    line-height: 1.2;
+    color: #8b2519;
+    overflow-wrap: anywhere;
+}
+
+/* Back button */
+.back-button {
+    flex: 0 0 auto;
+    width: min(70%, 270px);
+    min-height: clamp(32px, 4.5vh, 42px);
+    padding: 7px 16px;
+
+    border: none;
+    border-radius: 25px;
+    background: #39c653;
+    color: #102f13;
+    font-weight: bold;
+    font-size: clamp(12px, 0.9vw, 15px);
+}
+
+.back-button:hover {
+    background: #26ad40;
+}
+
+/* Sound button */
+.sound-button {
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e5d6a7;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 17px;
+}
+
+/* Medium-sized screens */
+@media (max-width: 1000px) {
+    .game-panel {
+        left: 14%;
+        width: 44%;
+        top: 14%;
+        height: 64%;
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    #puzzle-image {
+        max-height: 25vh;
+    }
+
+    #submit-button {
+        min-width: 80px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+/* Narrow screens */
+@media (max-width: 600px) {
+    .easy-page {
+        background-size: cover;
+        background-position: 43% center;
+    }
+
+    .game-panel {
+        left: 4%;
+        top: 12%;
+        width: 66%;
+        height: 70%;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .game-panel h1 {
+        margin-bottom: 1vh;
+        font-size: clamp(18px, 5vw, 25px);
+    }
+
+    .game-info {
+        margin-bottom: 1vh;
+        font-size: 10px;
+    }
+
+    #puzzle-image {
+        max-height: 24vh;
+    }
+
+    .puzzle-status {
+        font-size: 10px;
+    }
+
+    .game-stats {
+        font-size: 11px;
+    }
+
+    #game-message {
+        font-size: 10px;
+    }
+
+    .sound-button {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Short browser windows */
+@media (max-height: 650px) {
+    .game-panel {
+        top: 12%;
+        height: 70%;
+    }
+
+    .game-panel h1 {
+        margin-bottom: 0.7vh;
+    }
+
+    .game-info {
+        margin-bottom: 0.7vh;
+    }
+
+    #puzzle-image {
+        max-height: 22vh;
+    }
+
+    .puzzle-status {
+        margin-top: 0.3vh;
+        margin-bottom: 0.5vh;
+    }
+
+    .game-stats {
+        margin-top: 0.7vh;
+    }
+
+    #game-message {
+        margin: 0.5vh 0;
+    }
+}

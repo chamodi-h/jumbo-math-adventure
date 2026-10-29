@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumbo Math Adventure - Easy Level</title>
+    <link rel="stylesheet" href="easy.css">
+</head>
+<body>
+    <main class="easy-page">
+        <section class="game-panel" aria-label="Easy level math game">
+            <h1>Easy Level</h1>
+
+            <div class="game-info">
+                <div class="info-item">
+                    <span aria-hidden="true">⏱️</span>
+                    <span id="clock-display">00:00:00</span>
+                </div>
+
+                <div class="info-item score-item">
+                    <span aria-hidden="true">⭐</span>
+                    <span>Score: <strong id="score">0</strong></span>
+                </div>
+
+                <div class="info-item date-item">
+                    <span aria-hidden="true">🗓️</span>
+                    <span id="date-display">30-10-2026</span>
+                </div>
+            </div>
+
+            <div class="puzzle-container">
+                <img
+                    id="puzzle-image"
+                    src="https://www.sanfoh.com/uob/banana/data/t70c9af9b2750792cc9835e656cn64.png"
+                    alt="Banana math puzzle"
+                >
+            </div>
+
+            <p id="puzzle-status" class="puzzle-status">
+                Study the equations and enter your answer.
+            </p>
+
+            <form id="answer-form">
+                <label for="answer-input">Your answer</label>
+
+                <div class="answer-controls">
+                    <input
+                        type="number"
+                        id="answer-input"
+                        placeholder="Enter answer"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="submit-button">
+                        Submit
+                    </button>
+                </div>
+            </form>
+
+            <div class="game-stats">
+                <div class="stat-item lives-item">
+                    <span aria-hidden="true">❤️</span>
+                    <span>Lives: <strong id="lives">5</strong></span>
+                </div>
+
+                <div class="stat-item timer-item">
+                    <span aria-hidden="true">⌛</span>
+                    <span>Timer: <strong id="timer">60</strong>s</span>
+                </div>
+            </div>
+
+            <p id="game-message" role="status" aria-live="polite">
+                Ready for your adventure? Enter your answer to begin!
+            </p>
+
+            <button type="button" id="back-button" class="back-button">
+                Back →
+            </button>
+
+            <button
+                type="button"
+                id="sound-button"
+                class="sound-button"
+                aria-label="Toggle sound"
+                aria-pressed="true"
+            >
+                🔊
+            </button>
+        </section>
+    </main>
+
+    <script type="module" src="easy.js"></script>
+</body>
+</html>

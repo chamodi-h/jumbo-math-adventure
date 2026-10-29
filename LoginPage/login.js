@@ -1,5 +1,5 @@
 
-import { auth } from "./firebase.js";
+import { auth } from "../firebase.js";
 
 import {
     signInWithEmailAndPassword,
@@ -7,6 +7,10 @@ import {
     GoogleAuthProvider,
     signInWithPopup
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+// =====================================
+// Get HTML elements
+// =====================================
 
 const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email");
@@ -17,12 +21,19 @@ const googleLogin = document.getElementById("google-login");
 const loginButton = document.getElementById("login-button");
 const statusMessage = document.getElementById("status-message");
 
+// =====================================
+// Display status messages
+// =====================================
+
 function showMessage(message, type = "") {
     statusMessage.textContent = message;
     statusMessage.className = `status-message ${type}`;
 }
 
-// Show or hide the password
+// =====================================
+// Show or hide password
+// =====================================
+
 togglePassword.addEventListener("click", () => {
     const isHidden = passwordInput.type === "password";
 
@@ -39,23 +50,44 @@ togglePassword.addEventListener("click", () => {
     );
 });
 
+// =====================================
 // Email and password login
+// =====================================
+
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
+    if (!email || !password) {
+        showMessage(
+            "Please enter your email address and password.",
+            "error"
+        );
+        return;
+    }
+
     loginButton.disabled = true;
     loginButton.innerHTML = "<span>Logging in...</span>";
     showMessage("");
 
     try {
-        await signInWithEmailAndPassword(auth, email, password);
+        // Authenticate with Firebase
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
 
-        showMessage("Login successful! You're signed in.", "success");
+        showMessage(
+            "Login successful! Redirecting to your adventure...",
+            "success"
+        );
 
-        // Connect the successful login to the game home page later.
+        // Redirect to Home page after successful login
+        window.location.href = "../HomePage/home.html";
+
     } catch (error) {
         console.error("Login failed:", error.code);
 
@@ -78,28 +110,41 @@ loginForm.addEventListener("submit", async (event) => {
                 "Too many attempts. Please try again later.",
                 "error"
             );
+        } else if (error.code === "auth/network-request-failed") {
+            showMessage(
+                "Network error. Check your internet connection.",
+                "error"
+            );
         } else {
             showMessage(
                 "Login failed. Please try again.",
                 "error"
             );
         }
-    } finally {
+
         loginButton.disabled = false;
         loginButton.innerHTML =
             '<span>Login</span><span aria-hidden="true">→</span>';
     }
 });
 
-// Password reset
+// =====================================
+// Forgot password
+// =====================================
+
 forgotPassword.addEventListener("click", async () => {
     const email = emailInput.value.trim();
 
     if (!email) {
-        showMessage("Enter your email address first.", "error");
+        showMessage(
+            "Enter your email address first.",
+            "error"
+        );
         emailInput.focus();
         return;
     }
+
+    forgotPassword.disabled = true;
 
     try {
         await sendPasswordResetEmail(auth, email);
@@ -108,34 +153,67 @@ forgotPassword.addEventListener("click", async () => {
             "If an account can be reset, Firebase will send the next steps to that email.",
             "success"
         );
+
     } catch (error) {
-        console.error("Password reset failed:", error.code);
+        console.error(
+            "Password reset failed:",
+            error.code
+        );
 
         showMessage(
             "Unable to send the reset email. Please try again.",
             "error"
         );
+
+    } finally {
+        forgotPassword.disabled = false;
     }
 });
 
+// =====================================
 // Google sign-in
+// =====================================
+
 googleLogin.addEventListener("click", async () => {
     const provider = new GoogleAuthProvider();
+
+    googleLogin.disabled = true;
+    showMessage("");
 
     try {
         await signInWithPopup(auth, provider);
 
-        showMessage("Google sign-in successful!", "success");
+        showMessage(
+            "Google sign-in successful! Redirecting...",
+            "success"
+        );
 
-        // Connect the successful login to the game home page later.
+        // Redirect to Home page after successful Google sign-in
+        window.location.href = "../HomePage/home.html";
+
     } catch (error) {
-        console.error("Google sign-in failed:", error.code);
+        console.error(
+            "Google sign-in failed:",
+            error.code
+        );
 
         if (error.code === "auth/popup-closed-by-user") {
-            showMessage("Google sign-in was cancelled.", "error");
-        } else if (error.code === "auth/operation-not-allowed") {
+            showMessage(
+                "Google sign-in was cancelled.",
+                "error"
+            );
+        } else if (
+            error.code === "auth/operation-not-allowed"
+        ) {
             showMessage(
                 "Google sign-in is not enabled in Firebase yet.",
+                "error"
+            );
+        } else if (
+            error.code === "auth/account-exists-with-different-credential"
+        ) {
+            showMessage(
+                "An account already exists with a different sign-in method.",
                 "error"
             );
         } else {
@@ -144,5 +222,8 @@ googleLogin.addEventListener("click", async () => {
                 "error"
             );
         }
+
+    } finally {
+        googleLogin.disabled = false;
     }
 });

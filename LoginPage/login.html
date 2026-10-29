@@ -5,13 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#28542b">
+
     <title>Login | Jumbo Math Adventure</title>
+
     <link rel="stylesheet" href="login.css">
 </head>
 
 <body>
     <main class="login-page">
         <section class="login-panel" aria-labelledby="welcome-title">
+
             <div class="login-content">
 
                 <h1 id="welcome-title">Welcome Back!</h1>
@@ -21,67 +24,83 @@
                     Jumbo Math Adventure
                 </p>
 
+                <!-- Login form -->
                 <form id="login-form">
+
                     <!-- Email address -->
                     <label class="input-field">
+
                         <img
                             src="../assets/email-icon.png.png"
                             alt=""
                             class="field-icon email-icon"
                         >
 
-                        <span class="visually-hidden">Email address</span>
+                        <span class="visually-hidden">
+                            Email address
+                        </span>
 
                         <input
                             type="email"
                             id="email"
+                            name="email"
                             placeholder="Email Address"
                             autocomplete="username"
                             required
                         >
+
                     </label>
 
                     <!-- Password -->
                     <label class="input-field">
+
                         <img
                             src="../assets/password-icon.png.png"
                             alt=""
                             class="field-icon password-icon"
                         >
 
-                        <span class="visually-hidden">Password</span>
+                        <span class="visually-hidden">
+                            Password
+                        </span>
 
                         <input
                             type="password"
                             id="password"
+                            name="password"
                             placeholder="Password"
                             autocomplete="current-password"
                             required
                         >
 
+                        <!-- Show/hide password -->
                         <button
-                             type="button"
-                             class="password-toggle"
-                             id="toggle-password"
-                             aria-label="Show password"
-                             title="Show password"
+                            type="button"
+                            class="password-toggle"
+                            id="toggle-password"
+                            aria-label="Show password"
+                            title="Show password"
                         >
-                       <img
-                             src="../assets/eye-icon.png.png"
-                             alt=""
-                             id="password-eye-icon"
-                       >
-                         </button>
+                            <img
+                                src="../assets/eye-icon.png.png"
+                                alt=""
+                                id="password-eye-icon"
+                            >
+                        </button>
+
                     </label>
 
                     <!-- Forgot password -->
                     <div class="forgot-row">
-                        <button type="button" id="forgot-password">
+                        <button
+                            type="button"
+                            id="forgot-password"
+                        >
                             Forgot password?
                         </button>
                     </div>
 
-                    <!-- Login -->
+                    <!-- Login button -->
                     <button
                         type="submit"
                         class="login-button"
@@ -91,12 +110,14 @@
                         <span aria-hidden="true">→</span>
                     </button>
 
+                    <!-- Firebase status and error messages -->
                     <p
                         id="status-message"
                         class="status-message"
                         role="status"
                         aria-live="polite"
                     ></p>
+
                 </form>
 
                 <!-- Divider -->
@@ -117,19 +138,27 @@
                         alt=""
                         class="google-icon"
                     >
+
                     <span>Continue with Google</span>
                 </button>
 
-                <!-- Register page link -->
+                <!-- Registration page link -->
                 <div class="signup-prompt">
+
                     <p>New to Jumbo Math Adventure?</p>
-                    <a href="../RegisterPage/register.html">Create an Account →</a>
+
+                    <a href="../RegisterPage/register.html">
+                        Create an Account →
+                    </a>
+
                 </div>
 
             </div>
         </section>
     </main>
 
+    <!-- Firebase login functionality -->
     <script type="module" src="login.js"></script>
+
 </body>
 </html>

@@ -1,10 +1,12 @@
 
 import { auth } from "../firebase.js";
-
 import { signOut } from
     "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
+// =====================================
 // Main menu buttons
+// =====================================
+
 const startGameButton =
     document.getElementById("start-game-button");
 
@@ -20,14 +22,20 @@ const profileButton =
 const signOutButton =
     document.getElementById("sign-out-button");
 
+// =====================================
 // Sound control
+// =====================================
+
 const soundButton =
     document.getElementById("sound-button");
 
 const soundIcon =
     document.getElementById("sound-icon");
 
+// =====================================
 // Dialogs
+// =====================================
+
 const difficultyDialog =
     document.getElementById("difficulty-dialog");
 
@@ -43,7 +51,10 @@ const profileDialog =
 const difficultyMessage =
     document.getElementById("difficulty-message");
 
+// =====================================
 // Profile information
+// =====================================
+
 const profileName =
     document.getElementById("profile-name");
 
@@ -56,9 +67,6 @@ const profileMessage =
 // =====================================
 // Adventure sound effect
 // =====================================
-
-// The sound is created with the browser's Web Audio API.
-// No external audio file is required.
 
 let soundEnabled = false;
 let audioContext = null;
@@ -90,7 +98,7 @@ async function playAdventureSound() {
             await context.resume();
         }
 
-        // A short, cheerful three-note adventure sound.
+        // Short, cheerful three-note adventure sound.
         const notes = [
             { frequency: 523.25, start: 0 },
             { frequency: 659.25, start: 0.12 },
@@ -104,6 +112,7 @@ async function playAdventureSound() {
             const gain = context.createGain();
 
             oscillator.type = "sine";
+
             oscillator.frequency.setValueAtTime(
                 note.frequency,
                 startTime + note.start
@@ -130,12 +139,15 @@ async function playAdventureSound() {
             oscillator.start(startTime + note.start);
             oscillator.stop(startTime + note.start + 0.22);
         });
+
     } catch (error) {
-        console.error("Unable to play adventure sound:", error);
+        console.error(
+            "Unable to play adventure sound:",
+            error
+        );
     }
 }
 
-// Play the sound after the user interacts with a menu button.
 function playMenuSound() {
     if (soundEnabled) {
         playAdventureSound();
@@ -200,7 +212,7 @@ profileButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Sign Out
+// Sign Out using Firebase
 // =====================================
 
 signOutButton.addEventListener("click", async () => {
@@ -210,9 +222,12 @@ signOutButton.addEventListener("click", async () => {
     signOutButton.textContent = "Signing out...";
 
     try {
+        // Sign the user out of Firebase Authentication.
         await signOut(auth);
 
+        // Redirect to the Login page after successful sign-out.
         window.location.href = "../LoginPage/login.html";
+
     } catch (error) {
         console.error("Sign out failed:", error);
 
@@ -276,7 +291,11 @@ soundButton.addEventListener("click", async () => {
         ? "Turn sound off"
         : "Turn sound on";
 
-    soundButton.setAttribute("aria-pressed", String(soundEnabled));
+    soundButton.setAttribute(
+        "aria-pressed",
+        String(soundEnabled)
+    );
+
     soundButton.setAttribute("aria-label", message);
     soundButton.setAttribute("title", message);
 

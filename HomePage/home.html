@@ -13,7 +13,6 @@
 
 <body>
     <main class="home-page">
-
         <!-- Main menu inside the wooden frame -->
         <section class="home-menu" aria-labelledby="welcome-title">
 
@@ -34,6 +33,16 @@
                 <button type="button" id="leaderboard-button"
                         class="menu-button">
                     Leaderboard <span aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" id="profile-button"
+                        class="menu-button secondary-button">
+                    Profile <span aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" id="sign-out-button"
+                        class="menu-button sign-out-button">
+                    Sign Out <span aria-hidden="true">↗</span>
                 </button>
 
             </nav>
@@ -89,18 +98,31 @@
                 data-close="about-dialog"
                 aria-label="Close">×</button>
 
-        <h2>About Jumbo Math Adventure</h2>
+        <h2>🍌 About Jumbo Math Adventure 🍌
+</h2>
 
         <p>
-            Join Jumbo on a jungle adventure! Solve maths puzzles,
-            collect bananas, and improve your mathematical skills.
+            
+               Help Jumbo collect score by solving fun maths challenges. 
+               Choose a difficulty, answer questions before time runs out, 
+               and earn points for every correct answer.
+
+              
+       
         </p>
 
         <p>
-            Choose a difficulty level and challenge yourself
-            as you explore.
-        </p>
+            How to Play
 
+        </p>
+        <h3>🍌 Select Easy, Medium or Hard difficulty.</h3>
+        <h3>🍌 Solve the puzzle shown by the Banana Game .</h3>
+        <h3>🍌 Correct answers earn points .</h3>
+        <h3>🍌 Wrong answers reduce your health.</h3>
+        <h3>🍌 Beat the timer and aim for the top of the scoreboard!</h3>
+
+
+       
         <button type="button" class="dialog-action"
                 data-close="about-dialog">
             Let's Explore!
@@ -126,6 +148,37 @@
 
         <button type="button" class="dialog-action"
                 data-close="leaderboard-dialog">
+            Back to Home
+        </button>
+    </dialog>
+
+    <!-- Profile dialog -->
+    <dialog id="profile-dialog" class="game-dialog">
+        <button type="button" class="close-button"
+                data-close="profile-dialog"
+                aria-label="Close">×</button>
+
+        <h2>My Profile</h2>
+
+        <div class="profile-details">
+            <div class="profile-avatar" aria-hidden="true">🐘</div>
+
+            <p>
+                <strong>Name</strong>
+                <span id="profile-name">Loading...</span>
+            </p>
+
+            <p>
+                <strong>Email</strong>
+                <span id="profile-email">Loading...</span>
+            </p>
+        </div>
+
+        <p id="profile-message" class="dialog-message"
+           role="status"></p>
+
+        <button type="button" class="dialog-action"
+                data-close="profile-dialog">
             Back to Home
         </button>
     </dialog>

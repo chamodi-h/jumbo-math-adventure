@@ -6,7 +6,7 @@ import {
     updateProfile
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
-// Get the registration form elements
+// Registration form elements
 const registerForm = document.getElementById("register-form");
 const fullNameInput = document.getElementById("full-name");
 const emailInput = document.getElementById("email");
@@ -20,21 +20,23 @@ const registerButton =
 const statusMessage =
     document.getElementById("status-message");
 
-// Display messages to the user
+// Display feedback messages
 function showMessage(message, type = "") {
     statusMessage.textContent = message;
     statusMessage.className = `status-message ${type}`;
 }
 
-// Show or hide either password field
+// Show or hide password fields
 document.querySelectorAll(".password-toggle").forEach((button) => {
     button.addEventListener("click", () => {
         const inputId = button.dataset.toggle;
-        const passwordInput = document.getElementById(inputId);
+        const input = document.getElementById(inputId);
 
-        const isHidden = passwordInput.type === "password";
+        if (!input) return;
 
-        passwordInput.type = isHidden ? "text" : "password";
+        const isHidden = input.type === "password";
+
+        input.type = isHidden ? "text" : "password";
 
         button.setAttribute(
             "aria-label",
@@ -52,7 +54,7 @@ registerForm.addEventListener("submit", async (event) => {
     const password = passwordInput.value;
     const confirmPassword = confirmPasswordInput.value;
 
-    // Validate the full name
+    // Validate full name
     if (!fullName) {
         showMessage("Please enter your full name.", "error");
         fullNameInput.focus();
@@ -69,7 +71,7 @@ registerForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    // Check whether passwords match
+    // Check that passwords match
     if (password !== confirmPassword) {
         showMessage("Passwords do not match.", "error");
         confirmPasswordInput.focus();
@@ -81,7 +83,7 @@ registerForm.addEventListener("submit", async (event) => {
     showMessage("");
 
     try {
-        // Create the account using Firebase Authentication
+        // Create Firebase Authentication account
         const userCredential =
             await createUserWithEmailAndPassword(
                 auth,
@@ -89,19 +91,19 @@ registerForm.addEventListener("submit", async (event) => {
                 password
             );
 
-        // Save the user's full name to their Firebase profile
+        // Save the full name in the Firebase user profile
         await updateProfile(userCredential.user, {
             displayName: fullName
         });
 
         showMessage(
-            "Account created successfully! You can now log in.",
+            "Account created successfully! Redirecting to login...",
             "success"
         );
 
         registerForm.reset();
 
-        // Redirect to the login page after successful registration
+        // Redirect to the login page
         window.location.href = "../LoginPage/login.html";
 
     } catch (error) {

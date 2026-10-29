@@ -34,8 +34,8 @@ togglePassword.addEventListener("click", () => {
     );
 
     togglePassword.setAttribute(
-        "aria-pressed",
-        String(isHidden)
+        "title",
+        isHidden ? "Hide password" : "Show password"
     );
 });
 

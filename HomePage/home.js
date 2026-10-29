@@ -4,9 +4,21 @@ import { auth } from "../firebase.js";
 import { signOut } from
     "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
-// Main menu buttons
+// =====================================
+// Main menu and level selection
+// =====================================
+
+const mainMenuView =
+    document.getElementById("main-menu-view");
+
+const levelSelectionView =
+    document.getElementById("level-selection-view");
+
 const startGameButton =
     document.getElementById("start-game-button");
+
+const backButton =
+    document.getElementById("back-button");
 
 const aboutButton =
     document.getElementById("about-button");
@@ -20,45 +32,18 @@ const profileButton =
 const signOutButton =
     document.getElementById("sign-out-button");
 
+const difficultyMessage =
+    document.getElementById("difficulty-message");
+
+// =====================================
 // Sound control
+// =====================================
+
 const soundButton =
     document.getElementById("sound-button");
 
 const soundIcon =
     document.getElementById("sound-icon");
-
-// Dialogs
-const difficultyDialog =
-    document.getElementById("difficulty-dialog");
-
-const aboutDialog =
-    document.getElementById("about-dialog");
-
-const leaderboardDialog =
-    document.getElementById("leaderboard-dialog");
-
-const profileDialog =
-    document.getElementById("profile-dialog");
-
-const difficultyMessage =
-    document.getElementById("difficulty-message");
-
-// Profile information
-const profileName =
-    document.getElementById("profile-name");
-
-const profileEmail =
-    document.getElementById("profile-email");
-
-const profileMessage =
-    document.getElementById("profile-message");
-
-// =====================================
-// Adventure sound effect
-// =====================================
-
-// The sound is created with the browser's Web Audio API.
-// No external audio file is required.
 
 let soundEnabled = false;
 let audioContext = null;
@@ -90,7 +75,6 @@ async function playAdventureSound() {
             await context.resume();
         }
 
-        // A short, cheerful three-note adventure sound.
         const notes = [
             { frequency: 523.25, start: 0 },
             { frequency: 659.25, start: 0.12 },
@@ -104,6 +88,7 @@ async function playAdventureSound() {
             const gain = context.createGain();
 
             oscillator.type = "sine";
+
             oscillator.frequency.setValueAtTime(
                 note.frequency,
                 startTime + note.start
@@ -130,12 +115,15 @@ async function playAdventureSound() {
             oscillator.start(startTime + note.start);
             oscillator.stop(startTime + note.start + 0.22);
         });
+
     } catch (error) {
-        console.error("Unable to play adventure sound:", error);
+        console.error(
+            "Unable to play adventure sound:",
+            error
+        );
     }
 }
 
-// Play the sound after the user interacts with a menu button.
 function playMenuSound() {
     if (soundEnabled) {
         playAdventureSound();
@@ -143,19 +131,39 @@ function playMenuSound() {
 }
 
 // =====================================
-// Start Game
+// Switch between menu screens
 // =====================================
 
-startGameButton.addEventListener("click", () => {
-    playMenuSound();
+function showMainMenu() {
+    levelSelectionView.hidden = true;
+    mainMenuView.hidden = false;
+}
 
+function showLevelSelection() {
+    mainMenuView.hidden = true;
+    levelSelectionView.hidden = false;
     difficultyMessage.textContent = "";
-    difficultyDialog.showModal();
+
+    playMenuSound();
+}
+
+// Start Game displays levels inside the wooden frame.
+startGameButton.addEventListener("click", () => {
+    showLevelSelection();
+});
+
+// Back returns to the main menu.
+backButton.addEventListener("click", () => {
+    playMenuSound();
+    showMainMenu();
 });
 
 // =====================================
-// About
+// About dialog
 // =====================================
+
+const aboutDialog =
+    document.getElementById("about-dialog");
 
 aboutButton.addEventListener("click", () => {
     playMenuSound();
@@ -163,8 +171,11 @@ aboutButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Leaderboard
+// Leaderboard dialog
 // =====================================
+
+const leaderboardDialog =
+    document.getElementById("leaderboard-dialog");
 
 leaderboardButton.addEventListener("click", () => {
     playMenuSound();
@@ -172,8 +183,20 @@ leaderboardButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Profile
+// Profile dialog
 // =====================================
+
+const profileDialog =
+    document.getElementById("profile-dialog");
+
+const profileName =
+    document.getElementById("profile-name");
+
+const profileEmail =
+    document.getElementById("profile-email");
+
+const profileMessage =
+    document.getElementById("profile-message");
 
 profileButton.addEventListener("click", () => {
     playMenuSound();
@@ -200,7 +223,7 @@ profileButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Sign Out
+// Firebase Sign Out
 // =====================================
 
 signOutButton.addEventListener("click", async () => {
@@ -213,6 +236,7 @@ signOutButton.addEventListener("click", async () => {
         await signOut(auth);
 
         window.location.href = "../LoginPage/login.html";
+
     } catch (error) {
         console.error("Sign out failed:", error);
 
@@ -238,7 +262,7 @@ document.querySelectorAll("[data-close]").forEach((button) => {
     });
 });
 
-// Close dialogs when clicking outside their content.
+// Close a dialog when the user clicks its backdrop.
 document.querySelectorAll(".game-dialog").forEach((dialog) => {
     dialog.addEventListener("click", (event) => {
         if (event.target === dialog) {
@@ -248,7 +272,7 @@ document.querySelectorAll(".game-dialog").forEach((dialog) => {
 });
 
 // =====================================
-// Choose difficulty
+// Choose a difficulty level
 // =====================================
 
 document.querySelectorAll("[data-difficulty]").forEach((button) => {
@@ -257,9 +281,23 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
         const difficulty = button.dataset.difficulty;
 
+        const levelNames = {
+            low: "Easy",
+            medium: "Medium",
+            high: "Hard"
+        };
+
+        const selectedLevel = levelNames[difficulty];
+
         difficultyMessage.textContent =
-            `${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)} difficulty selected! ` +
-            "The math game will be connected here next.";
+            `${selectedLevel} selected! The math game will be connected here next.`;
+
+        // Save the selected level for the next game-development step.
+        try {
+            sessionStorage.setItem("jumboDifficulty", difficulty);
+        } catch (error) {
+            console.warn("Unable to save selected difficulty.", error);
+        }
     });
 });
 
@@ -276,11 +314,14 @@ soundButton.addEventListener("click", async () => {
         ? "Turn sound off"
         : "Turn sound on";
 
-    soundButton.setAttribute("aria-pressed", String(soundEnabled));
+    soundButton.setAttribute(
+        "aria-pressed",
+        String(soundEnabled)
+    );
+
     soundButton.setAttribute("aria-label", message);
     soundButton.setAttribute("title", message);
 
-    // Play a short sound when sound is switched on.
     if (soundEnabled) {
         await playAdventureSound();
     }

@@ -5,47 +5,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#246b25">
-
     <title>Jumbo Math Adventure | Home</title>
-
     <link rel="stylesheet" href="home.css">
 </head>
 
 <body>
     <main class="home-page">
-        <!-- Main menu inside the wooden frame -->
-        <section class="home-menu" aria-labelledby="welcome-title">
+        <section class="home-menu" aria-label="Jumbo Math Adventure menu">
 
-            <h1 id="welcome-title">Welcome!</h1>
+            <!-- Main menu -->
+            <div id="main-menu-view" class="menu-view">
+                <h1>Welcome!</h1>
 
-            <nav class="menu-buttons" aria-label="Main menu">
+                <nav class="menu-buttons" aria-label="Main menu">
+                    <button type="button" id="start-game-button"
+                            class="menu-button">
+                        Start Game <span aria-hidden="true">→</span>
+                    </button>
 
-                <button type="button" id="start-game-button"
-                        class="menu-button">
-                    Start Game <span aria-hidden="true">→</span>
+                    <button type="button" id="about-button"
+                            class="menu-button">
+                        About <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button type="button" id="leaderboard-button"
+                            class="menu-button">
+                        Leaderboard <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button type="button" id="profile-button"
+                            class="menu-button secondary-button">
+                        Profile <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button type="button" id="sign-out-button"
+                            class="menu-button sign-out-button">
+                        Sign Out <span aria-hidden="true">↗</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Level selection: shown after Start Game is clicked -->
+            <div id="level-selection-view" class="menu-view"
+                 hidden>
+                <h1>Select Your Level</h1>
+
+                <div class="level-buttons">
+                    <button type="button"
+                            class="level-button easy-button"
+                            data-difficulty="low">
+                        Easy
+                    </button>
+
+                    <button type="button"
+                            class="level-button medium-button"
+                            data-difficulty="medium">
+                        Medium
+                    </button>
+
+                    <button type="button"
+                            class="level-button hard-button"
+                            data-difficulty="high">
+                        Hard
+                    </button>
+                </div>
+
+                <p id="difficulty-message"
+                   class="level-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <button type="button" id="back-button"
+                        class="back-button">
+                    Back <span aria-hidden="true">→</span>
                 </button>
-
-                <button type="button" id="about-button"
-                        class="menu-button">
-                    About <span aria-hidden="true">→</span>
-                </button>
-
-                <button type="button" id="leaderboard-button"
-                        class="menu-button">
-                    Leaderboard <span aria-hidden="true">→</span>
-                </button>
-
-                <button type="button" id="profile-button"
-                        class="menu-button secondary-button">
-                    Profile <span aria-hidden="true">→</span>
-                </button>
-
-                <button type="button" id="sign-out-button"
-                        class="menu-button sign-out-button">
-                    Sign Out <span aria-hidden="true">↗</span>
-                </button>
-
-            </nav>
+            </div>
 
             <!-- Sound control -->
             <button type="button" id="sound-button"
@@ -59,70 +93,29 @@
         </section>
     </main>
 
-    <!-- Start Game dialog -->
-    <dialog id="difficulty-dialog" class="game-dialog">
-        <button type="button" class="close-button"
-                data-close="difficulty-dialog"
-                aria-label="Close">×</button>
-
-        <h2>Choose Your Adventure!</h2>
-        <p>Select a difficulty to begin collecting bananas.</p>
-
-        <div class="difficulty-buttons">
-            <button type="button" class="difficulty-button"
-                    data-difficulty="low">
-                Low
-                <span>Beginner adventure</span>
-            </button>
-
-            <button type="button" class="difficulty-button"
-                    data-difficulty="medium">
-                Medium
-                <span>Explorer adventure</span>
-            </button>
-
-            <button type="button" class="difficulty-button"
-                    data-difficulty="high">
-                High
-                <span>Expert adventure</span>
-            </button>
-        </div>
-
-        <p id="difficulty-message" class="dialog-message"
-           role="status"></p>
-    </dialog>
-
     <!-- About dialog -->
     <dialog id="about-dialog" class="game-dialog">
         <button type="button" class="close-button"
                 data-close="about-dialog"
                 aria-label="Close">×</button>
 
-        <h2>🍌 About Jumbo Math Adventure 🍌
-</h2>
+        <h2>🍌 About Jumbo Math Adventure 🍌</h2>
 
         <p>
-            
-               Help Jumbo collect score by solving fun maths challenges. 
-               Choose a difficulty, answer questions before time runs out, 
-               and earn points for every correct answer.
-
-              
-       
+            Help Jumbo collect points by solving fun maths challenges.
+            Choose a difficulty, answer questions before time runs out,
+            and earn points for every correct answer.
         </p>
 
-        <p>
-            How to Play
+        <h3>How to Play</h3>
+        <ul class="how-to-play">
+            <li>🍌 Select Easy, Medium or Hard difficulty.</li>
+            <li>🍌 Solve the puzzles presented by the game.</li>
+            <li>🍌 Correct answers earn points.</li>
+            <li>🍌 Wrong answers reduce your health.</li>
+            <li>🍌 Beat the timer and aim for the top of the scoreboard!</li>
+        </ul>
 
-        </p>
-        <h3>🍌 Select Easy, Medium or Hard difficulty.</h3>
-        <h3>🍌 Solve the puzzle shown by the Banana Game .</h3>
-        <h3>🍌 Correct answers earn points .</h3>
-        <h3>🍌 Wrong answers reduce your health.</h3>
-        <h3>🍌 Beat the timer and aim for the top of the scoreboard!</h3>
-
-
-       
         <button type="button" class="dialog-action"
                 data-close="about-dialog">
             Let's Explore!

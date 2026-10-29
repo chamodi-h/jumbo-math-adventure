@@ -8,20 +8,30 @@
     <title>Login | Jumbo Math Adventure</title>
     <link rel="stylesheet" href="login.css">
 </head>
+
 <body>
     <main class="login-page">
         <section class="login-panel" aria-labelledby="welcome-title">
             <div class="login-content">
+
                 <h1 id="welcome-title">Welcome Back!</h1>
+
                 <p class="intro">
                     Login to continue your<br>
                     Jumbo Math Adventure
                 </p>
 
                 <form id="login-form">
+                    <!-- Email address -->
                     <label class="input-field">
-                        <img src="../assets/email-icon.png.png" alt="" class="field-icon">
+                        <img
+                            src="../assets/email-icon.png.png"
+                            alt=""
+                            class="field-icon email-icon"
+                        >
+
                         <span class="visually-hidden">Email address</span>
+
                         <input
                             type="email"
                             id="email"
@@ -31,9 +41,16 @@
                         >
                     </label>
 
+                    <!-- Password -->
                     <label class="input-field">
-                        <img src="../assets/password-icon.png.png" alt="" class="field-icon">
+                        <img
+                            src="../assets/password-icon.png.png"
+                            alt=""
+                            class="field-icon password-icon"
+                        >
+
                         <span class="visually-hidden">Password</span>
+
                         <input
                             type="password"
                             id="password"
@@ -41,43 +58,76 @@
                             autocomplete="current-password"
                             required
                         >
+
                         <button
                             type="button"
                             class="password-toggle"
                             id="toggle-password"
                             aria-label="Show password"
-                        >◉</button>
+                            aria-pressed="false"
+                        >
+                            <img
+                                src="../assets/eye-icon.png.png"
+                                alt=""
+                                class="eye-icon"
+                            >
+                        </button>
                     </label>
 
+                    <!-- Forgot password -->
                     <div class="forgot-row">
                         <button type="button" id="forgot-password">
                             Forgot password?
                         </button>
                     </div>
 
-                    <button type="submit" class="login-button" id="login-button">
-                        Login <span aria-hidden="true">→</span>
+                    <!-- Login -->
+                    <button
+                        type="submit"
+                        class="login-button"
+                        id="login-button"
+                    >
+                        <span>Login</span>
+                        <span aria-hidden="true">→</span>
                     </button>
 
-                    <p id="status-message" class="status-message"
-                       role="status" aria-live="polite"></p>
+                    <p
+                        id="status-message"
+                        class="status-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
                 </form>
 
-                <div class="divider">
+                <!-- Divider -->
+                <div class="divider" aria-label="or">
                     <span></span>
                     <b>or</b>
                     <span></span>
                 </div>
 
-                <button type="button" class="google-button" id="google-login">
-                    <img src="../assets/google-icon.png.png" alt="" class="google-icon">
-                    Continue with Google
+                <!-- Google sign-in -->
+                <button
+                    type="button"
+                    class="google-button"
+                    id="google-login"
+                >
+                    <img
+                        src="../assets/google-icon.png.png"
+                        alt=""
+                        class="google-icon"
+                    >
+                    <span>Continue with Google</span>
                 </button>
 
+                <!-- Register page link -->
                 <div class="signup-prompt">
                     <p>New to Jumbo Math Adventure?</p>
-                    <a href="register.html">Create an Account →</a>
+                    <a href="RegisterPage/register.html">
+                        Create an Account →
+                    </a>
                 </div>
+
             </div>
         </section>
     </main>

@@ -22,16 +22,24 @@ function showMessage(message, type = "") {
     statusMessage.className = `status-message ${type}`;
 }
 
+// Show or hide the password
 togglePassword.addEventListener("click", () => {
     const isHidden = passwordInput.type === "password";
 
     passwordInput.type = isHidden ? "text" : "password";
+
     togglePassword.setAttribute(
         "aria-label",
         isHidden ? "Hide password" : "Show password"
     );
+
+    togglePassword.setAttribute(
+        "aria-pressed",
+        String(isHidden)
+    );
 });
 
+// Email and password login
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -39,7 +47,7 @@ loginForm.addEventListener("submit", async (event) => {
     const password = passwordInput.value;
 
     loginButton.disabled = true;
-    loginButton.textContent = "Logging in...";
+    loginButton.innerHTML = "<span>Logging in...</span>";
     showMessage("");
 
     try {
@@ -47,7 +55,7 @@ loginForm.addEventListener("submit", async (event) => {
 
         showMessage("Login successful! You're signed in.", "success");
 
-        // We'll connect this to the game home page after its route is ready.
+        // Connect the successful login to the game home page later.
     } catch (error) {
         console.error("Login failed:", error.code);
 
@@ -56,20 +64,34 @@ loginForm.addEventListener("submit", async (event) => {
             error.code === "auth/wrong-password" ||
             error.code === "auth/user-not-found"
         ) {
-            showMessage("Incorrect email address or password.", "error");
+            showMessage(
+                "Incorrect email address or password.",
+                "error"
+            );
         } else if (error.code === "auth/invalid-email") {
-            showMessage("Please enter a valid email address.", "error");
+            showMessage(
+                "Please enter a valid email address.",
+                "error"
+            );
         } else if (error.code === "auth/too-many-requests") {
-            showMessage("Too many attempts. Please try again later.", "error");
+            showMessage(
+                "Too many attempts. Please try again later.",
+                "error"
+            );
         } else {
-            showMessage("Login failed. Please try again.", "error");
+            showMessage(
+                "Login failed. Please try again.",
+                "error"
+            );
         }
     } finally {
         loginButton.disabled = false;
-        loginButton.innerHTML = 'Login <span aria-hidden="true">→</span>';
+        loginButton.innerHTML =
+            '<span>Login</span><span aria-hidden="true">→</span>';
     }
 });
 
+// Password reset
 forgotPassword.addEventListener("click", async () => {
     const email = emailInput.value.trim();
 
@@ -81,24 +103,31 @@ forgotPassword.addEventListener("click", async () => {
 
     try {
         await sendPasswordResetEmail(auth, email);
+
         showMessage(
             "If an account can be reset, Firebase will send the next steps to that email.",
             "success"
         );
     } catch (error) {
         console.error("Password reset failed:", error.code);
-        showMessage("Unable to send the reset email. Please try again.", "error");
+
+        showMessage(
+            "Unable to send the reset email. Please try again.",
+            "error"
+        );
     }
 });
 
+// Google sign-in
 googleLogin.addEventListener("click", async () => {
     const provider = new GoogleAuthProvider();
 
     try {
         await signInWithPopup(auth, provider);
+
         showMessage("Google sign-in successful!", "success");
 
-        // We'll connect this to the game home page after its route is ready.
+        // Connect the successful login to the game home page later.
     } catch (error) {
         console.error("Google sign-in failed:", error.code);
 
@@ -110,7 +139,10 @@ googleLogin.addEventListener("click", async () => {
                 "error"
             );
         } else {
-            showMessage("Google sign-in failed. Please try again.", "error");
+            showMessage(
+                "Google sign-in failed. Please try again.",
+                "error"
+            );
         }
     }
 });

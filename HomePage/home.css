@@ -1,0 +1,393 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: "Courier New", monospace;
+    color: #111b0b;
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible {
+    outline: 3px solid #174b20;
+    outline-offset: 3px;
+}
+
+.home-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+
+    background-image: url("../assets/home-bg.png.png");
+    background-position: center center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* Main menu positioned inside the wooden frame */
+.home-menu {
+    position: absolute;
+    left: 30%;
+    top: 39%;
+    width: 40%;
+    height: 43%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 12px 16px 24px;
+    text-align: center;
+}
+
+.home-menu h1 {
+    flex: 0 0 auto;
+    margin: 4px 0 14px;
+
+    font-size: clamp(20px, 2.4vw, 30px);
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: 64%;
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 0;
+    border-radius: 25px;
+    background: #3fc653;
+    color: #071609;
+
+    font-size: clamp(11px, 1.15vw, 15px);
+    font-weight: 900;
+    line-height: 1.2;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.menu-button:hover {
+    background: #2fb746;
+    transform: translateY(-1px);
+}
+
+.menu-button span {
+    flex: 0 0 auto;
+}
+
+.secondary-button {
+    background: #e9d5a8;
+    color: #244522;
+}
+
+.secondary-button:hover {
+    background: #f3e4bd;
+}
+
+.sign-out-button {
+    background: #f0d4c5;
+    color: #782b20;
+}
+
+.sign-out-button:hover {
+    background: #f5bfa8;
+}
+
+/* Sound button: moved higher inside the wooden frame */
+.sound-button {
+    position: absolute;
+    right: 8%;
+    bottom: 14%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+
+    border: 1px solid rgb(36 93 50 / 25%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 45%);
+
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sound-button:hover {
+    background: rgb(255 255 255 / 80%);
+    transform: scale(1.06);
+}
+
+.sound-button:active {
+    transform: scale(0.95);
+}
+
+/* Dialog windows */
+.game-dialog {
+    position: fixed;
+    width: min(90%, 440px);
+    max-height: 85vh;
+    max-height: 85svh;
+    overflow-y: auto;
+
+    padding: 32px 24px 24px;
+    border: 5px solid #9b6737;
+    border-radius: 20px;
+
+    background: #d8f0c3;
+    color: #17351a;
+    text-align: center;
+
+    box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+}
+
+.game-dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+
+.game-dialog h2 {
+    margin: 0 0 14px;
+    font-size: clamp(20px, 4vw, 26px);
+}
+
+.game-dialog p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.close-button {
+    position: absolute;
+    top: 5px;
+    right: 12px;
+
+    border: 0;
+    background: transparent;
+    color: #17351a;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.difficulty-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.difficulty-button,
+.dialog-action {
+    width: 100%;
+    padding: 12px 16px;
+
+    border: 0;
+    border-radius: 22px;
+    background: #3fc653;
+    color: #071609;
+
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.difficulty-button:hover,
+.dialog-action:hover {
+    background: #2fb746;
+}
+
+.difficulty-button span {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.dialog-action {
+    margin-top: 12px;
+}
+
+.dialog-message {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-placeholder {
+    margin: 20px 0;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 55%);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Profile dialog */
+.profile-details {
+    margin: 18px 0;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 60%);
+    text-align: left;
+}
+
+.profile-avatar {
+    margin-bottom: 16px;
+    font-size: 42px;
+    text-align: center;
+}
+
+.profile-details p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-details strong {
+    color: #245d32;
+    font-size: 13px;
+}
+
+.profile-details span {
+    font-size: 13px;
+}
+
+/* Tablet screens */
+@media (max-width: 800px) {
+    .home-menu {
+        left: 27%;
+        top: 39%;
+        width: 46%;
+        height: 43%;
+        padding: 10px 10px 20px;
+    }
+
+    .home-menu h1 {
+        margin: 4px 0 10px;
+        font-size: clamp(17px, 3vw, 24px);
+    }
+
+    .menu-buttons {
+        gap: 7px;
+    }
+
+    .menu-button {
+        width: 70%;
+        min-height: 30px;
+        padding: 6px 8px;
+        font-size: clamp(10px, 1.8vw, 14px);
+    }
+
+    .sound-button {
+        right: 8%;
+        bottom: 14%;
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 500px) {
+    .home-page {
+        background-size: auto 100%;
+        background-position: center center;
+    }
+
+    .home-menu {
+        left: 20%;
+        top: 39%;
+        width: 60%;
+        height: 43%;
+        padding: 8px 6px 18px;
+    }
+
+    .home-menu h1 {
+        margin: 5px 0 9px;
+        font-size: clamp(16px, 4.5vw, 22px);
+    }
+
+    .menu-buttons {
+        gap: 6px;
+    }
+
+    .menu-button {
+        width: 76%;
+        min-height: 27px;
+        padding: 5px;
+        font-size: 10px;
+    }
+
+    .sound-button {
+        right: 7%;
+        bottom: 14%;
+        width: 25px;
+        height: 25px;
+        font-size: 16px;
+    }
+
+    .game-dialog {
+        padding: 30px 18px 20px;
+    }
+}
+
+/* Keep the menu compact on short screens */
+@media (max-height: 650px) and (min-width: 501px) {
+    .home-menu {
+        padding-top: 6px;
+        padding-bottom: 16px;
+    }
+
+    .home-menu h1 {
+        margin: 2px 0 6px;
+    }
+
+    .menu-buttons {
+        gap: 5px;
+    }
+
+    .menu-button {
+        min-height: 27px;
+        padding: 4px 8px;
+    }
+
+    .sound-button {
+        bottom: 12%;
+    }
+}

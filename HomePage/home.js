@@ -1,9 +1,19 @@
 
 import { auth } from "../firebase.js";
+
 import { signOut } from
     "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
-// Main menu buttons
+// =====================================
+// Main menu and level selection
+// =====================================
+
+const mainMenuView =
+    document.getElementById("main-menu-view");
+
+const levelSelectionView =
+    document.getElementById("level-selection-view");
+
 const startGameButton =
     document.getElementById("start-game-button");
 
@@ -22,6 +32,10 @@ const profileButton =
 const signOutButton =
     document.getElementById("sign-out-button");
 
+const difficultyMessage =
+    document.getElementById("difficulty-message");
+
+// =====================================
 // Sound control
 // =====================================
 
@@ -30,39 +44,6 @@ const soundButton =
 
 const soundIcon =
     document.getElementById("sound-icon");
-
-// Dialogs
-const difficultyDialog =
-    document.getElementById("difficulty-dialog");
-
-const aboutDialog =
-    document.getElementById("about-dialog");
-
-const leaderboardDialog =
-    document.getElementById("leaderboard-dialog");
-
-const profileDialog =
-    document.getElementById("profile-dialog");
-
-const difficultyMessage =
-    document.getElementById("difficulty-message");
-
-// Profile information
-const profileName =
-    document.getElementById("profile-name");
-
-const profileEmail =
-    document.getElementById("profile-email");
-
-const profileMessage =
-    document.getElementById("profile-message");
-
-// =====================================
-// Adventure sound effect
-// =====================================
-
-// The sound is created with the browser's Web Audio API.
-// No external audio file is required.
 
 let soundEnabled = false;
 let audioContext = null;
@@ -94,7 +75,6 @@ async function playAdventureSound() {
             await context.resume();
         }
 
-        // A short, cheerful three-note adventure sound.
         const notes = [
             { frequency: 523.25, start: 0 },
             { frequency: 659.25, start: 0.12 },
@@ -244,7 +224,7 @@ profileButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Sign Out
+// Firebase Sign Out
 // =====================================
 
 signOutButton.addEventListener("click", async () => {
@@ -254,10 +234,8 @@ signOutButton.addEventListener("click", async () => {
     signOutButton.textContent = "Signing out...";
 
     try {
-        // Sign the user out of Firebase Authentication.
         await signOut(auth);
 
-        // Redirect to the Login page after successful sign-out.
         window.location.href = "../LoginPage/login.html";
 
     } catch (error) {

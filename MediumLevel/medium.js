@@ -19,6 +19,7 @@ const gameMessage = document.getElementById("game-message");
 const backButton = document.getElementById("back-button");
 const soundButton = document.getElementById("sound-button");
 
+// Medium Level settings
 let score = 0;
 let lives = 3;
 let timeLeft = 40;
@@ -131,6 +132,7 @@ function playSound(frequency = 600) {
 
         oscillator.start();
         oscillator.stop(audioContext.currentTime + 0.15);
+
     } catch (error) {
         console.warn("Sound could not be played.", error);
     }
@@ -194,6 +196,7 @@ async function loadPuzzle() {
 
         puzzleImage.onerror = () => {
             loadingPuzzle = false;
+
             puzzleStatus.textContent =
                 "Unable to display the puzzle image.";
 
@@ -239,7 +242,11 @@ function endGame(message) {
     answerInput.disabled = true;
     submitButton.disabled = true;
 
-    gameMessage.textContent = message;
+    gameMessage.textContent =
+        `${message} Final Score: ${score}.`;
+
+    // Keep the current puzzle visible.
+    puzzleStatus.textContent = "";
 }
 
 // Update the score.
@@ -264,15 +271,15 @@ answerForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    startGame();
-
-    const playerAnswer = Number(answerInput.value);
-
     if (answerInput.value.trim() === "") {
         gameMessage.textContent =
             "Please enter your answer first.";
         return;
     }
+
+    startGame();
+
+    const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
         score += 10;
@@ -297,7 +304,7 @@ answerForm.addEventListener("submit", async (event) => {
 
         if (lives <= 0) {
             endGame(
-                `Game over! Your final score is ${score}.`
+                "Game over! You have no lives remaining."
             );
         } else {
             gameMessage.textContent =

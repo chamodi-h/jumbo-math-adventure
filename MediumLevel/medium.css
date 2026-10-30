@@ -1,7 +1,7 @@
 
 /* =========================================
    JUMBO MATH ADVENTURE - MEDIUM LEVEL
-   Complete Updated CSS
+   Based on Easy Level CSS
 ========================================= */
 
 /* Reset */
@@ -35,7 +35,7 @@ button {
    BACKGROUND
 ========================================= */
 
-.easy-page {
+.medium-page {
     position: relative;
     width: 100%;
     height: 100vh;
@@ -84,12 +84,14 @@ button {
 
     margin: 0 0 1vh;
 
-    color: #573519;
+    color: #e5e000;
     font-size: clamp(22px, 2vw, 34px);
     line-height: 1.15;
     font-weight: bold;
 
-    text-shadow: 1px 1px 1px #d8b46d;
+    text-shadow:
+        1px 1px 1px #70420c,
+        -1px -1px 1px #ffffff;
 }
 
 /* =========================================
@@ -128,7 +130,7 @@ button {
 
 /* =========================================
    PUZZLE CONTAINER
-   Fixed height prevents image cropping
+   Same dimensions as Easy Level
 ========================================= */
 
 .puzzle-container {
@@ -389,7 +391,7 @@ button {
 
 @media (max-width: 600px) {
 
-    .easy-page {
+    .medium-page {
         background-size: cover;
         background-position: 43% center;
     }

@@ -142,12 +142,13 @@ function showMainMenu() {
 function showLevelSelection() {
     mainMenuView.hidden = true;
     levelSelectionView.hidden = false;
+
     difficultyMessage.textContent = "";
 
     playMenuSound();
 }
 
-// Start Game displays levels inside the wooden frame.
+// Start Game displays level selection.
 startGameButton.addEventListener("click", () => {
     showLevelSelection();
 });
@@ -276,29 +277,55 @@ document.querySelectorAll(".game-dialog").forEach((dialog) => {
 // =====================================
 
 document.querySelectorAll("[data-difficulty]").forEach((button) => {
+
     button.addEventListener("click", () => {
+
         playMenuSound();
 
         const difficulty = button.dataset.difficulty;
 
-        const levelNames = {
-            low: "Easy",
-            medium: "Medium",
-            high: "Hard"
-        };
-
-        const selectedLevel = levelNames[difficulty];
-
-        difficultyMessage.textContent =
-            `${selectedLevel} selected! The math game will be connected here next.`;
-
-        // Save the selected level for the next game-development step.
+        // Save the selected difficulty.
         try {
-            sessionStorage.setItem("jumboDifficulty", difficulty);
+            sessionStorage.setItem(
+                "jumboDifficulty",
+                difficulty
+            );
         } catch (error) {
-            console.warn("Unable to save selected difficulty.", error);
+            console.warn(
+                "Unable to save selected difficulty.",
+                error
+            );
         }
+
+        // EASY LEVEL
+        if (difficulty === "low") {
+
+            window.location.href =
+                "../EasyLevel/easy.html";
+
+            return;
+        }
+
+        // MEDIUM LEVEL
+        if (difficulty === "medium") {
+
+            difficultyMessage.textContent =
+                "Medium Level is coming soon!";
+
+            return;
+        }
+
+        // HARD LEVEL
+        if (difficulty === "high") {
+
+            difficultyMessage.textContent =
+                "Hard Level is coming soon!";
+
+            return;
+        }
+
     });
+
 });
 
 // =====================================
@@ -306,9 +333,11 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 // =====================================
 
 soundButton.addEventListener("click", async () => {
+
     soundEnabled = !soundEnabled;
 
-    soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+    soundIcon.textContent =
+        soundEnabled ? "🔊" : "🔇";
 
     const message = soundEnabled
         ? "Turn sound off"
@@ -325,4 +354,5 @@ soundButton.addEventListener("click", async () => {
     if (soundEnabled) {
         await playAdventureSound();
     }
+
 });

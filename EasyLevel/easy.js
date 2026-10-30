@@ -47,31 +47,15 @@ function updateDate() {
     dateDisplay.textContent = `${day}-${month}-${year}`;
 }
 
-// Update the elapsed game clock.
+// World clock
 function updateClock() {
-    if (!startTime) {
-        clockDisplay.textContent = "00:00:00";
-        return;
-    }
+    const now = new Date();
 
-    const elapsedSeconds = Math.floor(
-        (Date.now() - startTime) / 1000
-    );
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
 
-    const hours = String(
-        Math.floor(elapsedSeconds / 3600)
-    ).padStart(2, "0");
-
-    const minutes = String(
-        Math.floor((elapsedSeconds % 3600) / 60)
-    ).padStart(2, "0");
-
-    const seconds = String(
-        elapsedSeconds % 60
-    ).padStart(2, "0");
-
-    clockDisplay.textContent =
-        `${hours}:${minutes}:${seconds}`;
+    clockDisplay.textContent = `${hours}:${minutes}:${seconds}`;
 }
 
 // Start the 60-second countdown.

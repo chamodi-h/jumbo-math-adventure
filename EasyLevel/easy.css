@@ -1,0 +1,474 @@
+
+/* =========================================
+   JUMBO MATH ADVENTURE - EASY LEVEL
+   Complete Updated CSS
+========================================= */
+
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.easy-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+
+    background-image: url("../assets/easy-level-bg.png.png");
+    background-position: center center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* =========================================
+   MAIN GAME PANEL
+========================================= */
+
+.game-panel {
+    position: absolute;
+
+    left: 8.5%;
+    top: 21.5%;
+
+    width: 55%;
+    height: 57%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 0.5vh 4% 1vh;
+    gap: 0;
+
+    overflow: visible;
+    text-align: center;
+
+    color: #452b14;
+}
+
+/* =========================================
+   GAME TITLE
+========================================= */
+
+.game-panel h1 {
+    flex: 0 0 auto;
+
+    margin: 0 0 1vh;
+
+    color: #573519;
+    font-size: clamp(22px, 2vw, 34px);
+    line-height: 1.15;
+    font-weight: bold;
+
+    text-shadow: 1px 1px 1px #d8b46d;
+}
+
+/* =========================================
+   CLOCK, SCORE AND DATE
+========================================= */
+
+.game-info {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    margin-bottom: 1vh;
+
+    color: #281b0c;
+    font-family: monospace;
+    font-size: clamp(11px, 0.9vw, 15px);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    white-space: nowrap;
+}
+
+.info-item > span:first-child {
+    font-size: 1.15em;
+}
+
+/* =========================================
+   PUZZLE CONTAINER
+   Fixed height prevents image cropping
+========================================= */
+
+.puzzle-container {
+    flex: 0 0 22vh;
+
+    width: 100%;
+    height: 22vh;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+}
+
+/* Complete puzzle image */
+#puzzle-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* =========================================
+   PUZZLE INSTRUCTIONS
+========================================= */
+
+.puzzle-status {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    margin: 0.4vh 0 0.7vh;
+
+    color: #55361a;
+    font-size: clamp(11px, 0.85vw, 14px);
+    line-height: 1.2;
+}
+
+/* =========================================
+   ANSWER FORM
+========================================= */
+
+#answer-form {
+    flex: 0 0 auto;
+
+    width: min(100%, 420px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0.5vh;
+}
+
+#answer-form label {
+    font-size: clamp(12px, 0.95vw, 15px);
+    font-weight: bold;
+    color: #452b14;
+}
+
+/* Input and Submit button */
+
+.answer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 9px;
+    width: 100%;
+}
+
+#answer-input {
+    flex: 1 1 auto;
+
+    width: 0;
+    min-width: 0;
+
+    height: clamp(34px, 4.5vh, 43px);
+
+    padding: 6px 12px;
+
+    border: 2px solid #b58a42;
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.97);
+    color: #352313;
+
+    font-size: clamp(12px, 0.9vw, 15px);
+}
+
+#answer-input:focus {
+    outline: 2px solid #3bbd50;
+}
+
+#submit-button {
+    flex: 0 0 auto;
+
+    min-width: 100px;
+    min-height: 34px;
+
+    padding: 7px 18px;
+
+    border: none;
+    border-radius: 22px;
+
+    background: #39c653;
+    color: #102f13;
+
+    font-size: clamp(12px, 0.9vw, 15px);
+    font-weight: bold;
+}
+
+#submit-button:hover:not(:disabled) {
+    background: #26ad40;
+}
+
+#submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   LIVES AND TIMER
+========================================= */
+
+.game-stats {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-top: 1.1vh;
+
+    color: #49280e;
+    font-family: monospace;
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: bold;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    white-space: nowrap;
+}
+
+.stat-item > span:first-child {
+    font-size: 1.25em;
+}
+
+/* =========================================
+   GAME MESSAGE
+========================================= */
+
+#game-message {
+    flex: 0 0 auto;
+
+    width: 100%;
+    min-height: 2.2em;
+
+    margin: 0.6vh 0;
+
+    color: #8b2519;
+    font-size: clamp(11px, 0.85vw, 14px);
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+    flex: 0 0 auto;
+
+    width: min(65%, 290px);
+    min-height: clamp(34px, 4.5vh, 43px);
+
+    padding: 7px 18px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #39c653;
+    color: #102f13;
+
+    font-size: clamp(12px, 0.95vw, 15px);
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: #26ad40;
+}
+
+/* =========================================
+   SOUND BUTTON
+========================================= */
+
+.sound-button {
+    position: absolute;
+
+    right: 2%;
+    bottom: 2%;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e5d6a7;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .game-panel {
+        left: 8%;
+        top: 21%;
+        width: 57%;
+        height: 58%;
+
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .puzzle-container {
+        flex-basis: 20vh;
+        height: 20vh;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .easy-page {
+        background-size: cover;
+        background-position: 43% center;
+    }
+
+    .game-panel {
+        left: 4%;
+        top: 16%;
+        width: 66%;
+        height: 65%;
+
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .game-panel h1 {
+        font-size: clamp(18px, 5vw, 25px);
+        margin-bottom: 1vh;
+    }
+
+    .game-info {
+        font-size: 9px;
+        margin-bottom: 1vh;
+    }
+
+    .puzzle-container {
+        flex-basis: 19vh;
+        height: 19vh;
+    }
+
+    .game-stats {
+        font-size: 10px;
+    }
+
+    .puzzle-status,
+    #game-message {
+        font-size: 10px;
+    }
+
+    #submit-button {
+        min-width: 75px;
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .sound-button {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* =========================================
+   SHORT BROWSER WINDOWS
+========================================= */
+
+@media (max-height: 650px) {
+
+    .game-panel {
+        top: 20%;
+        height: 60%;
+    }
+
+    .game-panel h1 {
+        margin-bottom: 0.5vh;
+    }
+
+    .game-info {
+        margin-bottom: 0.5vh;
+    }
+
+    .puzzle-container {
+        flex-basis: 18vh;
+        height: 18vh;
+    }
+
+    .game-stats {
+        margin-top: 0.7vh;
+    }
+
+    #game-message {
+        margin: 0.4vh 0;
+    }
+}

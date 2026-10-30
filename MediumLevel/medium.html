@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumbo Math Adventure - Medium Level</title>
+    <link rel="stylesheet" href="medium.css">
+</head>
+
+<body>
+    <main class="medium-page">
+
+        <section class="game-panel">
+
+            <h1>Medium Level</h1>
+
+            <div class="game-info">
+                <div class="info-item">
+                    <span>⏱️</span>
+                    <span id="clock-display">00:00:00</span>
+                </div>
+
+                <div class="info-item">
+                    <span>⭐</span>
+                    <span>Score: <strong id="score">0</strong></span>
+                </div>
+
+                <div class="info-item">
+                    <span>🗓️</span>
+                    <span id="date-display"></span>
+                </div>
+            </div>
+
+            <div class="puzzle-container">
+                <img
+                    id="puzzle-image"
+                    src=""
+                    alt="Banana mathematics puzzle"
+                >
+            </div>
+
+            <p id="puzzle-status" class="puzzle-status">
+                Loading your math puzzle...
+            </p>
+
+            <form id="answer-form">
+
+                <label for="answer-input">Enter Your Answer</label>
+
+                <div class="answer-controls">
+                    <input
+                        type="number"
+                        id="answer-input"
+                        placeholder="Enter answer"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="submit-button" disabled>
+                        Submit
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="game-stats">
+
+                <div class="stat-item">
+                    <span>❤️</span>
+                    <span>Lives: <strong id="lives">3</strong></span>
+                </div>
+
+                <div class="stat-item">
+                    <span>⌛</span>
+                    <span>Timer: <strong id="timer">40</strong>s</span>
+                </div>
+
+            </div>
+
+            <p id="game-message" role="status" aria-live="polite">
+                Get ready for your adventure!
+            </p>
+
+            <button type="button" id="back-button" class="back-button">
+                Back →
+            </button>
+
+            <button
+                type="button"
+                id="sound-button"
+                class="sound-button"
+                aria-label="Turn sound off"
+                aria-pressed="true"
+            >
+                🔊
+            </button>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="medium.js"></script>
+</body>
+</html>

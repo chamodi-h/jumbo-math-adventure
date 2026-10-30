@@ -309,8 +309,8 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
         // MEDIUM LEVEL
         if (difficulty === "medium") {
 
-            difficultyMessage.textContent =
-                "Medium Level is coming soon!";
+            window.location.href =
+                "../MediumLevel/medium.html";
 
             return;
         }
@@ -318,8 +318,8 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
         // HARD LEVEL
         if (difficulty === "high") {
 
-            difficultyMessage.textContent =
-                "Hard Level is coming soon!";
+            window.location.href =
+                "../HardLevel/hard.html";
 
             return;
         }

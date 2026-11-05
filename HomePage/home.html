@@ -18,6 +18,7 @@
                 <h1>Welcome!</h1>
 
                 <nav class="menu-buttons" aria-label="Main menu">
+
                     <button type="button" id="start-game-button"
                             class="menu-button">
                         Start Game <span aria-hidden="true">→</span>
@@ -33,23 +34,37 @@
                         Leaderboard <span aria-hidden="true">→</span>
                     </button>
 
-                    <button type="button" id="profile-button"
-                            class="menu-button secondary-button">
-                        Profile <span aria-hidden="true">→</span>
+                </nav>
+
+                <!-- Profile and sign-out icon buttons -->
+                <div class="account-actions">
+
+                    <button type="button"
+                            id="profile-button"
+                            class="account-icon-button profile-icon-button"
+                            aria-label="Open profile"
+                            title="Profile">
+                        <span aria-hidden="true">👤</span>
                     </button>
 
-                    <button type="button" id="sign-out-button"
-                            class="menu-button sign-out-button">
-                        Sign Out <span aria-hidden="true">↗</span>
+                    <button type="button"
+                            id="sign-out-button"
+                            class="account-icon-button sign-out-icon-button"
+                            aria-label="Sign out"
+                            title="Sign out">
+                        <span aria-hidden="true">↪</span>
                     </button>
-                </nav>
+
+                </div>
             </div>
 
             <!-- Level selection -->
             <div id="level-selection-view" class="menu-view" hidden>
+
                 <h1>Select Your Level</h1>
 
                 <div class="level-buttons">
+
                     <button type="button"
                             class="level-button easy-button"
                             data-difficulty="low">
@@ -67,6 +82,7 @@
                             data-difficulty="high">
                         Hard
                     </button>
+
                 </div>
 
                 <p id="difficulty-message"
@@ -74,29 +90,38 @@
                    role="status"
                    aria-live="polite"></p>
 
-                <button type="button" id="back-button"
+                <button type="button"
+                        id="back-button"
                         class="back-button">
                     Back <span aria-hidden="true">→</span>
                 </button>
+
             </div>
 
-            <!-- Sound control -->
-            <button type="button" id="sound-button"
+            <!-- Background music control -->
+            <button type="button"
+                    id="sound-button"
                     class="sound-button"
-                    aria-label="Turn sound on"
+                    aria-label="Turn music on"
                     aria-pressed="false"
-                    title="Turn sound on">
+                    title="Turn music on">
+
                 <span id="sound-icon" aria-hidden="true">🔇</span>
+
             </button>
 
         </section>
     </main>
 
-    <!-- About dialog -->
+    <!-- About dialog only -->
     <dialog id="about-dialog" class="game-dialog">
-        <button type="button" class="close-button"
+
+        <button type="button"
+                class="close-button"
                 data-close="about-dialog"
-                aria-label="Close">×</button>
+                aria-label="Close">
+            ×
+        </button>
 
         <h2>🍌 About Jumbo Math Adventure 🍌</h2>
 
@@ -107,6 +132,7 @@
         </p>
 
         <h3>How to Play</h3>
+
         <ul class="how-to-play">
             <li>🍌 Select Easy, Medium or Hard difficulty.</li>
             <li>🍌 Solve the puzzles presented by the game.</li>
@@ -115,66 +141,15 @@
             <li>🍌 Beat the timer and aim for the top of the scoreboard!</li>
         </ul>
 
-        <button type="button" class="dialog-action"
+        <button type="button"
+                class="dialog-action"
                 data-close="about-dialog">
             Let's Explore!
         </button>
-    </dialog>
 
-    <!-- Leaderboard dialog -->
-    <dialog id="leaderboard-dialog" class="game-dialog">
-        <button type="button" class="close-button"
-                data-close="leaderboard-dialog"
-                aria-label="Close">×</button>
-
-        <h2>Leaderboard</h2>
-
-        <p>
-            Your adventure rankings will appear here once the
-            scoring and leaderboard features are connected.
-        </p>
-
-        <div class="leaderboard-placeholder">
-            🍌 Your banana collecting journey starts here! 🍌
-        </div>
-
-        <button type="button" class="dialog-action"
-                data-close="leaderboard-dialog">
-            Back to Home
-        </button>
-    </dialog>
-
-    <!-- Profile dialog -->
-    <dialog id="profile-dialog" class="game-dialog">
-        <button type="button" class="close-button"
-                data-close="profile-dialog"
-                aria-label="Close">×</button>
-
-        <h2>My Profile</h2>
-
-        <div class="profile-details">
-            <div class="profile-avatar" aria-hidden="true">🐘</div>
-
-            <p>
-                <strong>Name</strong>
-                <span id="profile-name">Loading...</span>
-            </p>
-
-            <p>
-                <strong>Email</strong>
-                <span id="profile-email">Loading...</span>
-            </p>
-        </div>
-
-        <p id="profile-message" class="dialog-message"
-           role="status"></p>
-
-        <button type="button" class="dialog-action"
-                data-close="profile-dialog">
-            Back to Home
-        </button>
     </dialog>
 
     <script type="module" src="home.js"></script>
+
 </body>
 </html>

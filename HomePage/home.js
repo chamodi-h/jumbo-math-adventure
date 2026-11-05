@@ -1,8 +1,9 @@
 
 import { auth } from "../firebase.js";
 
-import { signOut } from
-    "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+import {
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
 // =====================================
 // Main menu and level selection
@@ -36,7 +37,7 @@ const difficultyMessage =
     document.getElementById("difficulty-message");
 
 // =====================================
-// Sound control
+// Background music
 // =====================================
 
 const soundButton =
@@ -47,10 +48,38 @@ const soundIcon =
 
 let soundEnabled = false;
 let audioContext = null;
+let musicInterval = null;
+let currentNote = 0;
 
+// A gentle, cheerful adventure melody.
+// The notes are generated using Web Audio API.
+
+const adventureMelody = [
+    523.25, // C5
+    659.25, // E5
+    783.99, // G5
+    659.25, // E5
+    587.33, // D5
+    698.46, // F5
+    783.99, // G5
+    659.25, // E5
+
+    523.25, // C5
+    587.33, // D5
+    659.25, // E5
+    783.99, // G5
+    880.00, // A5
+    783.99, // G5
+    659.25, // E5
+    523.25  // C5
+];
+
+// Get or create the audio context.
 function getAudioContext() {
+
     const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
+        window.AudioContext ||
+        window.webkitAudioContext;
 
     if (!AudioContextClass) {
         return null;
@@ -63,100 +92,199 @@ function getAudioContext() {
     return audioContext;
 }
 
-async function playAdventureSound() {
-    if (!soundEnabled) return;
+// Play one musical note.
+function playMusicNote(frequency) {
+
+    if (!audioContext || !soundEnabled) {
+        return;
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    const startTime = audioContext.currentTime;
+    const noteDuration = 0.36;
+
+    // A soft sine-wave sound.
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(
+        frequency,
+        startTime
+    );
+
+    // Gentle volume envelope.
+    gain.gain.setValueAtTime(
+        0.0001,
+        startTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.045,
+        startTime + 0.04
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        startTime + noteDuration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(startTime);
+    oscillator.stop(startTime + noteDuration);
+}
+
+// Play the next note in the melody.
+function playNextMusicNote() {
+
+    if (!soundEnabled) {
+        return;
+    }
+
+    const frequency =
+        adventureMelody[currentNote];
+
+    playMusicNote(frequency);
+
+    currentNote++;
+
+    if (currentNote >= adventureMelody.length) {
+        currentNote = 0;
+    }
+}
+
+// Start background music.
+async function startBackgroundMusic() {
 
     try {
+
         const context = getAudioContext();
 
-        if (!context) return;
+        if (!context) {
+            console.warn(
+                "Web Audio API is not supported in this browser."
+            );
+
+            return;
+        }
 
         if (context.state === "suspended") {
             await context.resume();
         }
 
-        const notes = [
-            { frequency: 523.25, start: 0 },
-            { frequency: 659.25, start: 0.12 },
-            { frequency: 783.99, start: 0.24 }
-        ];
+        soundEnabled = true;
+        currentNote = 0;
 
-        const startTime = context.currentTime;
+        soundIcon.textContent = "🔊";
 
-        notes.forEach((note) => {
-            const oscillator = context.createOscillator();
-            const gain = context.createGain();
+        soundButton.setAttribute(
+            "aria-pressed",
+            "true"
+        );
 
-            oscillator.type = "sine";
+        soundButton.setAttribute(
+            "aria-label",
+            "Turn music off"
+        );
 
-            oscillator.frequency.setValueAtTime(
-                note.frequency,
-                startTime + note.start
-            );
+        soundButton.setAttribute(
+            "title",
+            "Turn music off"
+        );
 
-            gain.gain.setValueAtTime(
-                0.0001,
-                startTime + note.start
-            );
+        // Play the first note immediately.
+        playNextMusicNote();
 
-            gain.gain.exponentialRampToValueAtTime(
-                0.12,
-                startTime + note.start + 0.025
-            );
-
-            gain.gain.exponentialRampToValueAtTime(
-                0.0001,
-                startTime + note.start + 0.2
-            );
-
-            oscillator.connect(gain);
-            gain.connect(context.destination);
-
-            oscillator.start(startTime + note.start);
-            oscillator.stop(startTime + note.start + 0.22);
-        });
+        // Continue playing the melody.
+        musicInterval = setInterval(() => {
+            playNextMusicNote();
+        }, 420);
 
     } catch (error) {
+
         console.error(
-            "Unable to play adventure sound:",
+            "Unable to start background music:",
             error
         );
+
+        soundEnabled = false;
+        soundIcon.textContent = "🔇";
+
     }
 }
 
-function playMenuSound() {
-    if (soundEnabled) {
-        playAdventureSound();
+// Stop background music.
+function stopBackgroundMusic() {
+
+    soundEnabled = false;
+
+    if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
     }
+
+    soundIcon.textContent = "🔇";
+
+    soundButton.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    soundButton.setAttribute(
+        "aria-label",
+        "Turn music on"
+    );
+
+    soundButton.setAttribute(
+        "title",
+        "Turn music on"
+    );
 }
+
+// Toggle music on and off.
+soundButton.addEventListener("click", async () => {
+
+    if (soundEnabled) {
+        stopBackgroundMusic();
+    } else {
+        await startBackgroundMusic();
+    }
+
+});
 
 // =====================================
 // Switch between menu screens
 // =====================================
 
 function showMainMenu() {
+
     levelSelectionView.hidden = true;
     mainMenuView.hidden = false;
+
 }
 
 function showLevelSelection() {
+
     mainMenuView.hidden = true;
     levelSelectionView.hidden = false;
 
     difficultyMessage.textContent = "";
 
-    playMenuSound();
 }
 
 // Start Game displays level selection.
 startGameButton.addEventListener("click", () => {
+
     showLevelSelection();
+
 });
 
 // Back returns to the main menu.
 backButton.addEventListener("click", () => {
-    playMenuSound();
+
     showMainMenu();
+
 });
 
 // =====================================
@@ -167,60 +295,31 @@ const aboutDialog =
     document.getElementById("about-dialog");
 
 aboutButton.addEventListener("click", () => {
-    playMenuSound();
+
     aboutDialog.showModal();
+
 });
 
 // =====================================
-// Leaderboard dialog
+// Leaderboard page navigation
 // =====================================
-
-const leaderboardDialog =
-    document.getElementById("leaderboard-dialog");
 
 leaderboardButton.addEventListener("click", () => {
-    playMenuSound();
-    leaderboardDialog.showModal();
+
+    window.location.href =
+        "../LeaderboardPage/leaderboard.html";
+
 });
 
 // =====================================
-// Profile dialog
+// Profile page navigation
 // =====================================
 
-const profileDialog =
-    document.getElementById("profile-dialog");
-
-const profileName =
-    document.getElementById("profile-name");
-
-const profileEmail =
-    document.getElementById("profile-email");
-
-const profileMessage =
-    document.getElementById("profile-message");
-
 profileButton.addEventListener("click", () => {
-    playMenuSound();
 
-    const user = auth.currentUser;
+    window.location.href =
+        "../ProfilePage/profile.html";
 
-    profileMessage.textContent = "";
-
-    if (user) {
-        profileName.textContent =
-            user.displayName || "Jumbo Adventurer";
-
-        profileEmail.textContent =
-            user.email || "Email not available";
-    } else {
-        profileName.textContent = "Not signed in";
-        profileEmail.textContent = "Not available";
-
-        profileMessage.textContent =
-            "Please log in to view your account details.";
-    }
-
-    profileDialog.showModal();
 });
 
 // =====================================
@@ -228,48 +327,71 @@ profileButton.addEventListener("click", () => {
 // =====================================
 
 signOutButton.addEventListener("click", async () => {
-    const originalText = signOutButton.innerHTML;
+
+    const originalContent =
+        signOutButton.innerHTML;
 
     signOutButton.disabled = true;
-    signOutButton.textContent = "Signing out...";
+
+    signOutButton.innerHTML = "…";
 
     try {
+
         await signOut(auth);
 
-        window.location.href = "../LoginPage/login.html";
+        window.location.href =
+            "../LoginPage/login.html";
 
     } catch (error) {
-        console.error("Sign out failed:", error);
 
-        alert("Unable to sign out. Please try again.");
+        console.error(
+            "Sign out failed:",
+            error
+        );
+
+        alert(
+            "Unable to sign out. Please try again."
+        );
 
         signOutButton.disabled = false;
-        signOutButton.innerHTML = originalText;
+        signOutButton.innerHTML = originalContent;
+
     }
+
 });
 
 // =====================================
-// Close dialogs
+// Close About dialog
 // =====================================
 
 document.querySelectorAll("[data-close]").forEach((button) => {
+
     button.addEventListener("click", () => {
+
         const dialogId = button.dataset.close;
-        const dialog = document.getElementById(dialogId);
+
+        const dialog =
+            document.getElementById(dialogId);
 
         if (dialog) {
             dialog.close();
         }
+
     });
+
 });
 
-// Close a dialog when the user clicks its backdrop.
+// Close dialog when clicking outside it.
 document.querySelectorAll(".game-dialog").forEach((dialog) => {
+
     dialog.addEventListener("click", (event) => {
+
         if (event.target === dialog) {
             dialog.close();
         }
+
     });
+
 });
 
 // =====================================
@@ -280,21 +402,23 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
     button.addEventListener("click", () => {
 
-        playMenuSound();
-
         const difficulty = button.dataset.difficulty;
 
-        // Save the selected difficulty.
+        // Save selected difficulty.
         try {
+
             sessionStorage.setItem(
                 "jumboDifficulty",
                 difficulty
             );
+
         } catch (error) {
+
             console.warn(
                 "Unable to save selected difficulty.",
                 error
             );
+
         }
 
         // EASY LEVEL
@@ -304,6 +428,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
                 "../EasyLevel/easy.html";
 
             return;
+
         }
 
         // MEDIUM LEVEL
@@ -313,6 +438,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
                 "../MediumLevel/medium.html";
 
             return;
+
         }
 
         // HARD LEVEL
@@ -322,6 +448,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
                 "../HardLevel/hard.html";
 
             return;
+
         }
 
     });
@@ -329,30 +456,18 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 });
 
 // =====================================
-// Turn sound on or off
+// Clean up music when leaving the page
 // =====================================
 
-soundButton.addEventListener("click", async () => {
+window.addEventListener("pagehide", () => {
 
-    soundEnabled = !soundEnabled;
+    if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+    }
 
-    soundIcon.textContent =
-        soundEnabled ? "🔊" : "🔇";
-
-    const message = soundEnabled
-        ? "Turn sound off"
-        : "Turn sound on";
-
-    soundButton.setAttribute(
-        "aria-pressed",
-        String(soundEnabled)
-    );
-
-    soundButton.setAttribute("aria-label", message);
-    soundButton.setAttribute("title", message);
-
-    if (soundEnabled) {
-        await playAdventureSound();
+    if (audioContext && audioContext.state !== "closed") {
+        audioContext.close();
     }
 
 });

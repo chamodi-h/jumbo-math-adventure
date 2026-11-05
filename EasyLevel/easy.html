@@ -18,17 +18,17 @@
             <div class="game-info">
                 <div class="info-item">
                     <span>⏱️</span>
-                    <span id="clock-display">00:00:00</span>
+                    <strong id="clock-display">00:00:00</strong>
                 </div>
 
                 <div class="info-item">
                     <span>⭐</span>
-                    <span>Score: <strong id="score">0</strong></span>
+                    <strong>Score: <span id="score">0</span></strong>
                 </div>
 
                 <div class="info-item">
                     <span>🗓️</span>
-                    <span id="date-display"></span>
+                    <strong id="date-display"></strong>
                 </div>
             </div>
 
@@ -45,7 +45,6 @@
             </p>
 
             <form id="answer-form">
-
                 <label for="answer-input">Enter Your Answer</label>
 
                 <div class="answer-controls">
@@ -61,21 +60,18 @@
                         Submit
                     </button>
                 </div>
-
             </form>
 
             <div class="game-stats">
-
                 <div class="stat-item">
                     <span>❤️</span>
-                    <span>Lives: <strong id="lives">5</strong></span>
+                    <strong>Lives: <span id="lives">5</span></strong>
                 </div>
 
                 <div class="stat-item">
                     <span>⌛</span>
-                    <span>Timer: <strong id="timer">60</strong>s</span>
+                    <strong>Timer: <span id="timer">60</span>s</strong>
                 </div>
-
             </div>
 
             <p id="game-message" role="status" aria-live="polite">
@@ -90,14 +86,14 @@
                 type="button"
                 id="sound-button"
                 class="sound-button"
-                aria-label="Turn sound off"
-                aria-pressed="true"
+                aria-label="Turn music on"
+                aria-pressed="false"
+                title="Turn music on"
             >
-                🔊
+                🔇
             </button>
 
         </section>
-
     </main>
 
     <script type="module" src="easy.js"></script>

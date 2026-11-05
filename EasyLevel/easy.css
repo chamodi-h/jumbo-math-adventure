@@ -1,10 +1,9 @@
 
 /* =========================================
    JUMBO MATH ADVENTURE - EASY LEVEL
-   Complete Updated CSS
+   Updated alignment and bold text
 ========================================= */
 
-/* Reset */
 * {
     box-sizing: border-box;
 }
@@ -20,11 +19,13 @@ body {
 body {
     overflow: hidden;
     font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
 }
 
 button,
 input {
     font: inherit;
+    font-weight: bold;
 }
 
 button {
@@ -50,29 +51,31 @@ button {
 
 /* =========================================
    MAIN GAME PANEL
+   Shifted to the right
 ========================================= */
 
 .game-panel {
     position: absolute;
 
-    left: 8.5%;
-    top: 21.5%;
+    left: 10%;
+    top: 19%;
 
-    width: 55%;
-    height: 57%;
+    width: 58%;
+    height: 63%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
 
-    padding: 0.5vh 4% 1vh;
+    padding: 0.3vh 4% 1vh;
     gap: 0;
 
     overflow: visible;
     text-align: center;
 
     color: #452b14;
+    font-weight: bold;
 }
 
 /* =========================================
@@ -85,9 +88,9 @@ button {
     margin: 0 0 1vh;
 
     color: #573519;
-    font-size: clamp(22px, 2vw, 34px);
+    font-size: clamp(23px, 2.2vw, 36px);
     line-height: 1.15;
-    font-weight: bold;
+    font-weight: 900;
 
     text-shadow: 1px 1px 1px #d8b46d;
 }
@@ -98,7 +101,6 @@ button {
 
 .game-info {
     flex: 0 0 auto;
-
     width: 100%;
 
     display: flex;
@@ -110,7 +112,8 @@ button {
 
     color: #281b0c;
     font-family: monospace;
-    font-size: clamp(11px, 0.9vw, 15px);
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 900;
 }
 
 .info-item {
@@ -120,22 +123,27 @@ button {
     gap: 5px;
 
     white-space: nowrap;
+    font-weight: 900;
+}
+
+.info-item strong,
+.info-item span {
+    font-weight: 900;
 }
 
 .info-item > span:first-child {
-    font-size: 1.15em;
+    font-size: 1.2em;
 }
 
 /* =========================================
    PUZZLE CONTAINER
-   Fixed height prevents image cropping
 ========================================= */
 
 .puzzle-container {
-    flex: 0 0 22vh;
+    flex: 0 0 25vh;
 
     width: 100%;
-    height: 22vh;
+    height: 25vh;
     min-height: 0;
 
     display: flex;
@@ -145,7 +153,6 @@ button {
     overflow: visible;
 }
 
-/* Complete puzzle image */
 #puzzle-image {
     display: block;
 
@@ -165,14 +172,14 @@ button {
 
 .puzzle-status {
     flex: 0 0 auto;
-
     width: 100%;
 
     margin: 0.4vh 0 0.7vh;
 
     color: #55361a;
-    font-size: clamp(11px, 0.85vw, 14px);
+    font-size: clamp(12px, 0.95vw, 15px);
     line-height: 1.2;
+    font-weight: 900;
 }
 
 /* =========================================
@@ -182,7 +189,7 @@ button {
 #answer-form {
     flex: 0 0 auto;
 
-    width: min(100%, 420px);
+    width: min(100%, 440px);
 
     display: flex;
     flex-direction: column;
@@ -192,12 +199,10 @@ button {
 }
 
 #answer-form label {
-    font-size: clamp(12px, 0.95vw, 15px);
-    font-weight: bold;
+    font-size: clamp(13px, 1vw, 16px);
+    font-weight: 900;
     color: #452b14;
 }
-
-/* Input and Submit button */
 
 .answer-controls {
     display: flex;
@@ -214,7 +219,7 @@ button {
     width: 0;
     min-width: 0;
 
-    height: clamp(34px, 4.5vh, 43px);
+    height: clamp(36px, 4.5vh, 45px);
 
     padding: 6px 12px;
 
@@ -224,18 +229,23 @@ button {
     background: rgba(255, 255, 255, 0.97);
     color: #352313;
 
-    font-size: clamp(12px, 0.9vw, 15px);
+    font-size: clamp(13px, 0.95vw, 16px);
+    font-weight: bold;
 }
 
 #answer-input:focus {
     outline: 2px solid #3bbd50;
 }
 
+#answer-input::placeholder {
+    font-weight: bold;
+}
+
 #submit-button {
     flex: 0 0 auto;
 
-    min-width: 100px;
-    min-height: 34px;
+    min-width: 105px;
+    min-height: 36px;
 
     padding: 7px 18px;
 
@@ -245,8 +255,8 @@ button {
     background: #39c653;
     color: #102f13;
 
-    font-size: clamp(12px, 0.9vw, 15px);
-    font-weight: bold;
+    font-size: clamp(13px, 0.95vw, 16px);
+    font-weight: 900;
 }
 
 #submit-button:hover:not(:disabled) {
@@ -264,7 +274,6 @@ button {
 
 .game-stats {
     flex: 0 0 auto;
-
     width: 100%;
 
     display: flex;
@@ -276,8 +285,8 @@ button {
 
     color: #49280e;
     font-family: monospace;
-    font-size: clamp(12px, 1vw, 16px);
-    font-weight: bold;
+    font-size: clamp(13px, 1.05vw, 17px);
+    font-weight: 900;
 }
 
 .stat-item {
@@ -286,6 +295,12 @@ button {
     gap: 7px;
 
     white-space: nowrap;
+    font-weight: 900;
+}
+
+.stat-item strong,
+.stat-item span {
+    font-weight: 900;
 }
 
 .stat-item > span:first-child {
@@ -305,8 +320,9 @@ button {
     margin: 0.6vh 0;
 
     color: #8b2519;
-    font-size: clamp(11px, 0.85vw, 14px);
+    font-size: clamp(12px, 0.95vw, 15px);
     line-height: 1.2;
+    font-weight: 900;
 
     overflow-wrap: anywhere;
 }
@@ -318,8 +334,8 @@ button {
 .back-button {
     flex: 0 0 auto;
 
-    width: min(65%, 290px);
-    min-height: clamp(34px, 4.5vh, 43px);
+    width: min(65%, 300px);
+    min-height: clamp(36px, 4.5vh, 45px);
 
     padding: 7px 18px;
 
@@ -329,8 +345,8 @@ button {
     background: #39c653;
     color: #102f13;
 
-    font-size: clamp(12px, 0.95vw, 15px);
-    font-weight: bold;
+    font-size: clamp(13px, 1vw, 16px);
+    font-weight: 900;
 }
 
 .back-button:hover {
@@ -343,7 +359,6 @@ button {
 
 .sound-button {
     position: absolute;
-
     right: 2%;
     bottom: 2%;
 
@@ -369,17 +384,17 @@ button {
 
     .game-panel {
         left: 8%;
-        top: 21%;
-        width: 57%;
-        height: 58%;
+        top: 19%;
+        width: 60%;
+        height: 63%;
 
         padding-left: 3%;
         padding-right: 3%;
     }
 
     .puzzle-container {
-        flex-basis: 20vh;
-        height: 20vh;
+        flex-basis: 23vh;
+        height: 23vh;
     }
 }
 
@@ -395,7 +410,7 @@ button {
     }
 
     .game-panel {
-        left: 4%;
+        left: 5%;
         top: 16%;
         width: 66%;
         height: 65%;
@@ -447,8 +462,8 @@ button {
 @media (max-height: 650px) {
 
     .game-panel {
-        top: 20%;
-        height: 60%;
+        top: 18%;
+        height: 65%;
     }
 
     .game-panel h1 {
@@ -460,8 +475,8 @@ button {
     }
 
     .puzzle-container {
-        flex-basis: 18vh;
-        height: 18vh;
+        flex-basis: 20vh;
+        height: 20vh;
     }
 
     .game-stats {

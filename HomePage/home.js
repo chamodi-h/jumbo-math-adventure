@@ -6,7 +6,61 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
 // =====================================
-// Main menu and level selection
+// BANANA RAIN ANIMATION
+// =====================================
+
+const bananaRain =
+    document.getElementById("banana-rain");
+
+function createBananaRain() {
+
+    if (!bananaRain) {
+        return;
+    }
+
+    // Number of bananas falling on the screen.
+    const bananaCount = 18;
+
+    for (let i = 0; i < bananaCount; i++) {
+
+        const banana = document.createElement("span");
+
+        banana.classList.add("falling-banana");
+
+        banana.textContent = "🍌";
+
+        // Random horizontal position.
+        const leftPosition = Math.random() * 100;
+
+        // Random banana size.
+        const bananaSize = 20 + Math.random() * 17;
+
+        // Random falling speed.
+        const fallingDuration = 7 + Math.random() * 7;
+
+        // Negative delay makes bananas appear at different
+        // positions immediately when the page loads.
+        const animationDelay = -(Math.random() * fallingDuration);
+
+        banana.style.left = `${leftPosition}%`;
+        banana.style.fontSize = `${bananaSize}px`;
+
+        banana.style.animationDuration =
+            `${fallingDuration}s`;
+
+        banana.style.animationDelay =
+            `${animationDelay}s`;
+
+        bananaRain.appendChild(banana);
+    }
+
+}
+
+// Start banana rain.
+createBananaRain();
+
+// =====================================
+// MAIN MENU AND LEVEL SELECTION
 // =====================================
 
 const mainMenuView =
@@ -37,7 +91,7 @@ const difficultyMessage =
     document.getElementById("difficulty-message");
 
 // =====================================
-// Background music
+// BACKGROUND MUSIC
 // =====================================
 
 const soundButton =
@@ -52,8 +106,6 @@ let musicInterval = null;
 let currentNote = 0;
 
 // A gentle, cheerful adventure melody.
-// The notes are generated using Web Audio API.
-
 const adventureMelody = [
     523.25, // C5
     659.25, // E5
@@ -105,14 +157,13 @@ function playMusicNote(frequency) {
     const startTime = audioContext.currentTime;
     const noteDuration = 0.36;
 
-    // A soft sine-wave sound.
     oscillator.type = "sine";
+
     oscillator.frequency.setValueAtTime(
         frequency,
         startTime
     );
 
-    // Gentle volume envelope.
     gain.gain.setValueAtTime(
         0.0001,
         startTime
@@ -254,7 +305,7 @@ soundButton.addEventListener("click", async () => {
 });
 
 // =====================================
-// Switch between menu screens
+// SWITCH BETWEEN MENU SCREENS
 // =====================================
 
 function showMainMenu() {
@@ -288,7 +339,7 @@ backButton.addEventListener("click", () => {
 });
 
 // =====================================
-// About dialog
+// ABOUT DIALOG
 // =====================================
 
 const aboutDialog =
@@ -301,7 +352,7 @@ aboutButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Leaderboard page navigation
+// LEADERBOARD PAGE NAVIGATION
 // =====================================
 
 leaderboardButton.addEventListener("click", () => {
@@ -312,7 +363,7 @@ leaderboardButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Profile page navigation
+// PROFILE PAGE NAVIGATION
 // =====================================
 
 profileButton.addEventListener("click", () => {
@@ -323,7 +374,7 @@ profileButton.addEventListener("click", () => {
 });
 
 // =====================================
-// Firebase Sign Out
+// FIREBASE SIGN OUT
 // =====================================
 
 signOutButton.addEventListener("click", async () => {
@@ -361,7 +412,7 @@ signOutButton.addEventListener("click", async () => {
 });
 
 // =====================================
-// Close About dialog
+// CLOSE ABOUT DIALOG
 // =====================================
 
 document.querySelectorAll("[data-close]").forEach((button) => {
@@ -395,7 +446,7 @@ document.querySelectorAll(".game-dialog").forEach((dialog) => {
 });
 
 // =====================================
-// Choose a difficulty level
+// CHOOSE A DIFFICULTY LEVEL
 // =====================================
 
 document.querySelectorAll("[data-difficulty]").forEach((button) => {
@@ -456,7 +507,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 });
 
 // =====================================
-// Clean up music when leaving the page
+// CLEAN UP MUSIC WHEN LEAVING THE PAGE
 // =====================================
 
 window.addEventListener("pagehide", () => {

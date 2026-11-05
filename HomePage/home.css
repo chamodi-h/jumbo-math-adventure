@@ -48,6 +48,79 @@ button:disabled {
     background-position: center center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
+
+    isolation: isolate;
+}
+
+/* =====================================
+   BANANA RAIN ANIMATION
+===================================== */
+
+.banana-rain {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.falling-banana {
+    position: absolute;
+    top: -70px;
+
+    display: block;
+
+    font-family: Arial, sans-serif;
+    line-height: 1;
+
+    user-select: none;
+    pointer-events: none;
+
+    opacity: 0;
+
+    will-change: transform, opacity;
+
+    animation-name: banana-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes banana-fall {
+
+    0% {
+        transform: translate3d(0, -80px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+        opacity: 0.85;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Keep the menu above the falling bananas */
+
+.home-menu {
+    position: absolute;
+    z-index: 2;
 }
 
 /* =====================================
@@ -55,7 +128,6 @@ button:disabled {
 ===================================== */
 
 .home-menu {
-    position: absolute;
     left: 30.5%;
     top: 39%;
     width: 38%;
@@ -256,11 +328,15 @@ button:disabled {
     transform: scale(0.97);
 }
 
+/* Easy: first row, left */
+
 .easy-button {
     grid-column: 1;
     grid-row: 1;
     background: #579b63;
 }
+
+/* Medium: first row, right */
 
 .medium-button {
     grid-column: 2;
@@ -268,12 +344,14 @@ button:disabled {
     background: #d4d52b;
 }
 
+/* Hard: centred on second row and moved down */
+
 .hard-button {
     grid-column: 1 / 3;
     grid-row: 2;
 
     width: 68%;
-    margin-top: 6px;
+    margin-top: 14px;
 
     background: #d72c2c;
     color: #000000;
@@ -457,6 +535,7 @@ button:disabled {
 ===================================== */
 
 @media (max-width: 800px) {
+
     .home-menu {
         left: 27%;
         top: 39%;
@@ -511,7 +590,7 @@ button:disabled {
 
     .hard-button {
         width: 72%;
-        margin-top: 6px;
+        margin-top: 14px;
         color: #000000;
     }
 
@@ -535,6 +614,7 @@ button:disabled {
 ===================================== */
 
 @media (max-width: 500px) {
+
     .home-page {
         background-size: auto 100%;
         background-position: center center;
@@ -595,7 +675,7 @@ button:disabled {
 
     .hard-button {
         width: 72%;
-        margin-top: 6px;
+        margin-top: 20px;
         color: #000000;
     }
 
@@ -628,6 +708,7 @@ button:disabled {
 ===================================== */
 
 @media (max-height: 650px) {
+
     .home-menu {
         padding-top: 5px;
         padding-bottom: 10px;
@@ -673,7 +754,7 @@ button:disabled {
     }
 
     .hard-button {
-        margin-top: 6px;
+        margin-top: 20px;
         color: #000000;
     }
 
@@ -684,5 +765,25 @@ button:disabled {
 
     .sound-button {
         bottom: 14%;
+    }
+}
+
+/* =====================================
+   REDUCE ANIMATION FOR ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .falling-banana {
+        animation: none;
+        display: none;
+    }
+
+    .menu-button,
+    .account-icon-button,
+    .level-button,
+    .back-button,
+    .sound-button {
+        transition: none;
     }
 }

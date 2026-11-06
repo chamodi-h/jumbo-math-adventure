@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Courier New", monospace;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.profile-page {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    background-image: url("../assets/profile-bg.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Profile picture */
+
+.profile-picture-section {
+    position: absolute;
+    top: 5%;
+    left: 5.5%;
+    width: 220px;
+    text-align: center;
+}
+
+.profile-picture-button {
+    position: relative;
+    width: 215px;
+    height: 215px;
+    border: 5px solid #ffd52b;
+    border-radius: 50%;
+    padding: 0;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px #9a6b13;
+    transition: transform 0.2s ease;
+}
+
+.profile-picture-button:hover {
+    transform: scale(1.04);
+}
+
+.profile-picture-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.edit-picture-icon {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 2px solid #333333;
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.picture-hint {
+    margin-top: 12px;
+    color: #073b1c;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.profile-picture-section:hover .picture-hint {
+    opacity: 1;
+}
+
+/* Main profile content */
+
+.profile-content {
+    position: absolute;
+    top: 5.5%;
+    left: 28.3%;
+    width: 65%;
+}
+
+.profile-heading {
+    padding-left: 7%;
+}
+
+.profile-heading h2 {
+    color: #000000;
+    font-size: clamp(22px, 2.5vw, 27px);
+    font-weight: 900;
+    margin-bottom: 4px;
+}
+
+.profile-heading h1 {
+    color: #000000;
+    font-size: clamp(45px, 6vw, 64px);
+    line-height: 1.1;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.history-heading {
+    margin: 17px 0 12px 6%;
+    color: #000000;
+    font-size: clamp(19px, 2.2vw, 23px);
+    font-weight: 900;
+}
+
+/* History panel */
+
+.history-panel {
+    width: 100%;
+    min-height: 450px;
+    padding: 50px 5.2% 45px;
+    background: #8bcf98;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* History table */
+
+.history-table-wrapper {
+    width: 100%;
+    max-height: 340px;
+    overflow-y: auto;
+    border: 5px solid #000000;
+    background: #001c16;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: center;
+}
+
+.history-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.history-table th {
+    height: 34px;
+    padding: 8px;
+    color: #000000;
+    background: linear-gradient(#ffdf19, #ffad00);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.history-table td {
+    height: 34px;
+    padding: 8px;
+    background: rgba(0, 24, 18, 0.9);
+    border: 1px solid #08735c;
+}
+
+.history-table td:first-child {
+    color: #00e6a1;
+    font-weight: bold;
+}
+
+.history-table tbody tr:hover td {
+    background: #073d2e;
+}
+
+.loading-message,
+.empty-message,
+.error-message {
+    color: #ffffff !important;
+    font-weight: bold;
+    padding: 20px !important;
+}
+
+.profile-message {
+    min-height: 20px;
+    margin-top: 10px;
+    text-align: center;
+    color: #073b1c;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Buttons */
+
+.profile-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding: 25px 2% 0;
+}
+
+.profile-actions button {
+    width: 130px;
+    height: 42px;
+    border: none;
+    border-radius: 30px;
+    color: #000000;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.profile-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.94);
+}
+
+.back-button {
+    background: #39c653;
+}
+
+.logout-button {
+    background: #b52e32;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .profile-picture-section {
+        left: 3%;
+        width: 170px;
+    }
+
+    .profile-picture-button {
+        width: 160px;
+        height: 160px;
+    }
+
+    .profile-content {
+        left: 25%;
+        width: 71%;
+    }
+
+    .history-panel {
+        min-height: 420px;
+        padding: 35px 4% 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-page {
+        min-height: 100vh;
+        padding: 25px 15px;
+        flex-direction: column;
+        align-items: center;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .profile-picture-section,
+    .profile-content {
+        position: static;
+        width: 100%;
+    }
+
+    .profile-picture-section {
+        margin-bottom: 20px;
+    }
+
+    .profile-picture-button {
+        width: 145px;
+        height: 145px;
+    }
+
+    .profile-content {
+        max-width: 600px;
+    }
+
+    .profile-heading {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .history-heading {
+        margin: 20px 0 12px;
+        text-align: center;
+    }
+
+    .history-panel {
+        min-height: 430px;
+        padding: 25px 15px;
+        border-radius: 18px;
+    }
+
+    .history-table {
+        font-size: 12px;
+    }
+
+    .history-table th {
+        font-size: 13px;
+    }
+
+    .profile-actions {
+        gap: 15px;
+    }
+
+    .profile-actions button {
+        width: 115px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .history-table {
+        font-size: 10px;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 6px 3px;
+    }
+
+    .profile-actions button {
+        width: 105px;
+    }
+}

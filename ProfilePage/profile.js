@@ -1,3 +1,4 @@
+
 import { auth, db, storage } from "../firebase.js";
 
 import {
@@ -20,8 +21,11 @@ import {
     getDownloadURL
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-storage.js";
 
+
+/* HTML Elements */
+
 const profilePicture = document.getElementById("profile-picture");
-const profilePictureButton = document.getElementById("edit-picture-button");
+const editPictureButton = document.getElementById("edit-picture-button");
 const profilePictureInput = document.getElementById("profile-picture-input");
 
 const playerName = document.getElementById("player-name");
@@ -35,11 +39,11 @@ const DEFAULT_PROFILE_IMAGE = "../assets/elephant-profile.png";
 
 let currentUser = null;
 
-/* ----------------------------------
-   Firebase authentication
----------------------------------- */
+
+/* Check Authentication */
 
 onAuthStateChanged(auth, async (user) => {
+
     if (!user) {
         window.location.href = "../LoginPage/login.html";
         return;
@@ -49,26 +53,35 @@ onAuthStateChanged(auth, async (user) => {
 
     await loadPlayerProfile(user);
     await loadGameHistory(user);
+
 });
 
-/* ----------------------------------
-   Load player profile
----------------------------------- */
+
+/* Load Player Profile */
 
 async function loadPlayerProfile(user) {
+
     try {
+
         const userReference = doc(db, "users", user.uid);
         const userSnapshot = await getDoc(userReference);
 
         let savedName = user.displayName;
+        let savedPhoto = user.photoURL;
 
         if (userSnapshot.exists()) {
+
             const userData = userSnapshot.data();
 
             savedName =
                 userData.displayName ||
                 userData.name ||
                 savedName;
+
+            savedPhoto =
+                userData.photoURL ||
+                savedPhoto;
+
         }
 
         playerName.textContent =
@@ -76,37 +89,43 @@ async function loadPlayerProfile(user) {
             user.email?.split("@")[0] ||
             "Player";
 
-        profilePicture.src = user.photoURL || DEFAULT_PROFILE_IMAGE;
+        profilePicture.src =
+            savedPhoto ||
+            DEFAULT_PROFILE_IMAGE;
 
         profilePicture.onerror = () => {
             profilePicture.src = DEFAULT_PROFILE_IMAGE;
         };
 
     } catch (error) {
-        console.error("Error loading player profile:", error);
+
+        console.error("Profile loading error:", error);
 
         playerName.textContent =
             user.displayName ||
             user.email?.split("@")[0] ||
             "Player";
 
-        profilePicture.src = user.photoURL || DEFAULT_PROFILE_IMAGE;
+        profilePicture.src =
+            user.photoURL ||
+            DEFAULT_PROFILE_IMAGE;
+
     }
+
 }
 
-/* ----------------------------------
-   Open image selection
----------------------------------- */
 
-profilePictureButton.addEventListener("click", () => {
+/* Open Image Picker */
+
+editPictureButton.addEventListener("click", () => {
     profilePictureInput.click();
 });
 
-/* ----------------------------------
-   Change and save profile picture
----------------------------------- */
+
+/* Change Profile Picture */
 
 profilePictureInput.addEventListener("change", async (event) => {
+
     const file = event.target.files[0];
 
     if (!file || !currentUser) {
@@ -126,35 +145,31 @@ profilePictureInput.addEventListener("change", async (event) => {
     }
 
     if (file.size > 5 * 1024 * 1024) {
-        showMessage("Image size must be less than 5 MB.");
+        showMessage("Image must be smaller than 5 MB.");
         profilePictureInput.value = "";
         return;
     }
 
-    // Display a temporary preview
     const previewURL = URL.createObjectURL(file);
     profilePicture.src = previewURL;
 
     showMessage("Uploading profile picture...");
 
     try {
+
         const imageReference = ref(
             storage,
             `profilePictures/${currentUser.uid}/profile-image`
         );
 
-        // Upload image to Firebase Storage
         await uploadBytes(imageReference, file);
 
-        // Get the permanent download URL
         const downloadURL = await getDownloadURL(imageReference);
 
-        // Save picture URL to Firebase Authentication
         await updateProfile(currentUser, {
             photoURL: downloadURL
         });
 
-        // Save picture URL to Firestore
         await setDoc(
             doc(db, "users", currentUser.uid),
             {
@@ -168,35 +183,36 @@ profilePictureInput.addEventListener("change", async (event) => {
         showMessage("Profile picture updated successfully!");
 
     } catch (error) {
-        console.error("Profile picture upload failed:", error);
+
+        console.error("Profile picture upload error:", error);
 
         profilePicture.src =
-            currentUser.photoURL || DEFAULT_PROFILE_IMAGE;
+            currentUser.photoURL ||
+            DEFAULT_PROFILE_IMAGE;
 
         showMessage("Unable to update picture. Please try again.");
 
     } finally {
+
         URL.revokeObjectURL(previewURL);
         profilePictureInput.value = "";
+
     }
+
 });
 
-/* ----------------------------------
-   Load game history
----------------------------------- */
+
+/* Load Game History */
 
 async function loadGameHistory(user) {
+
     historyBody.innerHTML = `
         <tr>
-            <td colspan="3" class="loading-message">
-                Loading game history...
-            </td>
+            <td colspan="3">Loading game history...</td>
         </tr>
     `;
 
     try {
-        // Expected collection:
-        // users/{userId}/gameHistory/{gameRecordId}
 
         const historyReference = collection(
             db,
@@ -208,23 +224,22 @@ async function loadGameHistory(user) {
         const historySnapshot = await getDocs(historyReference);
 
         if (historySnapshot.empty) {
+
             historyBody.innerHTML = `
                 <tr>
-                    <td colspan="3" class="empty-message">
-                        No game history available yet.
-                    </td>
+                    <td colspan="3">No game history available yet.</td>
                 </tr>
             `;
+
             return;
         }
 
         const historyRecords = [];
 
-        historySnapshot.forEach((historyDocument) => {
-            historyRecords.push(historyDocument.data());
+        historySnapshot.forEach((gameDocument) => {
+            historyRecords.push(gameDocument.data());
         });
 
-        // Sort newest records first
         historyRecords.sort((a, b) => {
             return getDateValue(b.date) - getDateValue(a.date);
         });
@@ -232,6 +247,7 @@ async function loadGameHistory(user) {
         historyBody.innerHTML = "";
 
         historyRecords.forEach((record) => {
+
             const row = document.createElement("tr");
 
             const levelCell = document.createElement("td");
@@ -247,29 +263,29 @@ async function loadGameHistory(user) {
             row.appendChild(dateCell);
 
             historyBody.appendChild(row);
+
         });
 
     } catch (error) {
-        console.error("Error loading game history:", error);
+
+        console.error("Game history loading error:", error);
 
         historyBody.innerHTML = `
             <tr>
-                <td colspan="3" class="error-message">
-                    Unable to load game history.
-                </td>
+                <td colspan="3">Unable to load game history.</td>
             </tr>
         `;
+
     }
+
 }
 
-/* ----------------------------------
-   Date formatting
----------------------------------- */
+
+/* Convert Date to Timestamp */
 
 function getDateValue(value) {
-    if (!value) {
-        return 0;
-    }
+
+    if (!value) return 0;
 
     if (typeof value.toDate === "function") {
         return value.toDate().getTime();
@@ -277,15 +293,16 @@ function getDateValue(value) {
 
     const date = new Date(value);
 
-    return Number.isNaN(date.getTime())
-        ? 0
-        : date.getTime();
+    return Number.isNaN(date.getTime()) ? 0 : date.getTime();
+
 }
 
+
+/* Format Date */
+
 function formatDate(value) {
-    if (!value) {
-        return "Date unavailable";
-    }
+
+    if (!value) return "Date unavailable";
 
     let date;
 
@@ -308,36 +325,48 @@ function formatDate(value) {
         second: "2-digit",
         hour12: false
     });
+
 }
 
-/* ----------------------------------
-   Display messages
----------------------------------- */
+
+/* Display Messages */
 
 function showMessage(message) {
     profileMessage.textContent = message;
 }
 
-/* ----------------------------------
-   Back to home page
----------------------------------- */
+
+/* BACK BUTTON - HOME PAGE */
 
 backButton.addEventListener("click", () => {
+
     window.location.href = "../HomePage/home.html";
+
 });
 
-/* ----------------------------------
-   Log out
----------------------------------- */
+
+/* LOG OUT BUTTON - LOGIN PAGE */
 
 logoutButton.addEventListener("click", async () => {
+
+    logoutButton.disabled = true;
+    logoutButton.textContent = "Logging out...";
+
     try {
+
         await signOut(auth);
 
         window.location.href = "../LoginPage/login.html";
 
     } catch (error) {
-        console.error("Logout failed:", error);
+
+        console.error("Logout error:", error);
+
         showMessage("Unable to log out. Please try again.");
+
+        logoutButton.disabled = false;
+        logoutButton.textContent = "Log Out→";
+
     }
+
 });

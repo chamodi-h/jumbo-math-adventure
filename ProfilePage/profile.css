@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -20,35 +21,31 @@ body {
     width: 100%;
     min-height: 100vh;
     position: relative;
-    display: flex;
-    align-items: flex-start;
-    background-image: url("../assets/profile-bg.png");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: #40c653;
+    border: 2px solid #222;
 }
 
-/* Profile picture */
+/* Profile Picture */
 
 .profile-picture-section {
     position: absolute;
-    top: 5%;
+    top: 4.5%;
     left: 5.5%;
-    width: 220px;
+    width: 215px;
     text-align: center;
 }
 
 .profile-picture-button {
     position: relative;
-    width: 215px;
-    height: 215px;
+    width: 210px;
+    height: 210px;
     border: 5px solid #ffd52b;
     border-radius: 50%;
     padding: 0;
     overflow: hidden;
-    background: #ffffff;
+    background: white;
     cursor: pointer;
-    box-shadow: 0 0 0 3px #9a6b13;
+    box-shadow: 0 0 0 2px #a77912;
     transition: transform 0.2s ease;
 }
 
@@ -57,46 +54,45 @@ body {
 }
 
 .profile-picture-button img {
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
     border-radius: 50%;
 }
 
 .edit-picture-icon {
     position: absolute;
-    right: 8px;
-    bottom: 8px;
-    width: 38px;
-    height: 38px;
+    right: 7px;
+    bottom: 7px;
+    width: 35px;
+    height: 35px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
-    border: 2px solid #333333;
+    background: white;
+    border: 2px solid #333;
     border-radius: 50%;
-    font-size: 19px;
+    font-size: 17px;
 }
 
 .picture-hint {
-    margin-top: 12px;
-    color: #073b1c;
+    margin-top: 10px;
     font-size: 12px;
     font-weight: bold;
+    color: #063b19;
     opacity: 0;
-    transition: opacity 0.2s ease;
 }
 
 .profile-picture-section:hover .picture-hint {
     opacity: 1;
 }
 
-/* Main profile content */
+/* Profile Content */
 
 .profile-content {
     position: absolute;
-    top: 5.5%;
+    top: 4.8%;
     left: 28.3%;
     width: 65%;
 }
@@ -106,56 +102,54 @@ body {
 }
 
 .profile-heading h2 {
-    color: #000000;
-    font-size: clamp(22px, 2.5vw, 27px);
+    font-size: clamp(20px, 2.5vw, 27px);
     font-weight: 900;
-    margin-bottom: 4px;
+    color: #000;
+    margin-bottom: 3px;
 }
 
 .profile-heading h1 {
-    color: #000000;
-    font-size: clamp(45px, 6vw, 64px);
-    line-height: 1.1;
+    font-size: clamp(45px, 6vw, 65px);
     font-weight: 900;
+    line-height: 1.1;
+    color: #000;
     overflow-wrap: anywhere;
 }
 
+/* Game History */
+
 .history-heading {
     margin: 17px 0 12px 6%;
-    color: #000000;
-    font-size: clamp(19px, 2.2vw, 23px);
+    font-size: clamp(18px, 2.2vw, 23px);
     font-weight: 900;
+    color: #000;
 }
-
-/* History panel */
 
 .history-panel {
     width: 100%;
-    min-height: 450px;
-    padding: 50px 5.2% 45px;
-    background: #8bcf98;
+    min-height: 435px;
+    padding: 49px 4.8% 43px;
     border-radius: 22px;
+    background: #8bce98;
     display: flex;
     flex-direction: column;
 }
-
-/* History table */
 
 .history-table-wrapper {
     width: 100%;
     max-height: 340px;
     overflow-y: auto;
-    border: 5px solid #000000;
-    background: #001c16;
+    border: 5px solid #000;
+    background: #001b15;
 }
 
 .history-table {
     width: 100%;
     border-collapse: collapse;
-    color: #ffffff;
     font-family: Arial, sans-serif;
     font-size: 14px;
     text-align: center;
+    color: white;
 }
 
 .history-table thead {
@@ -165,19 +159,19 @@ body {
 }
 
 .history-table th {
-    height: 34px;
+    height: 33px;
     padding: 8px;
-    color: #000000;
-    background: linear-gradient(#ffdf19, #ffad00);
-    font-size: 15px;
+    color: #000;
+    font-size: 14px;
     font-weight: 900;
+    background: linear-gradient(#ffdf19, #ffad00);
 }
 
 .history-table td {
-    height: 34px;
+    height: 32px;
     padding: 8px;
-    background: rgba(0, 24, 18, 0.9);
     border: 1px solid #08735c;
+    background: rgba(0, 25, 18, 0.95);
 }
 
 .history-table td:first-child {
@@ -186,16 +180,10 @@ body {
 }
 
 .history-table tbody tr:hover td {
-    background: #073d2e;
+    background: #07412f;
 }
 
-.loading-message,
-.empty-message,
-.error-message {
-    color: #ffffff !important;
-    font-weight: bold;
-    padding: 20px !important;
-}
+/* Messages */
 
 .profile-message {
     min-height: 20px;
@@ -217,11 +205,11 @@ body {
 }
 
 .profile-actions button {
-    width: 130px;
+    width: 127px;
     height: 42px;
     border: none;
     border-radius: 30px;
-    color: #000000;
+    color: #000;
     font-family: "Courier New", monospace;
     font-size: 16px;
     font-weight: 900;
@@ -231,7 +219,7 @@ body {
 
 .profile-actions button:hover {
     transform: translateY(-2px);
-    filter: brightness(0.94);
+    filter: brightness(0.93);
 }
 
 .back-button {
@@ -242,38 +230,41 @@ body {
     background: #b52e32;
 }
 
-/* Responsive layout */
+/* Tablet */
 
 @media (max-width: 900px) {
+
     .profile-picture-section {
         left: 3%;
-        width: 170px;
+        width: 165px;
     }
 
     .profile-picture-button {
-        width: 160px;
-        height: 160px;
+        width: 155px;
+        height: 155px;
     }
 
     .profile-content {
         left: 25%;
-        width: 71%;
+        width: 72%;
     }
 
     .history-panel {
-        min-height: 420px;
-        padding: 35px 4% 30px;
+        min-height: 410px;
+        padding: 35px 4%;
     }
 }
 
+/* Mobile */
+
 @media (max-width: 600px) {
+
     .profile-page {
         min-height: 100vh;
         padding: 25px 15px;
+        display: flex;
         flex-direction: column;
         align-items: center;
-        background-size: cover;
-        background-position: center;
     }
 
     .profile-picture-section,
@@ -291,55 +282,36 @@ body {
         height: 145px;
     }
 
-    .profile-content {
-        max-width: 600px;
-    }
-
     .profile-heading {
-        padding-left: 0;
         text-align: center;
+        padding-left: 0;
     }
 
     .history-heading {
-        margin: 20px 0 12px;
         text-align: center;
+        margin: 20px 0 12px;
     }
 
     .history-panel {
-        min-height: 430px;
-        padding: 25px 15px;
+        min-height: 420px;
+        padding: 25px 12px;
         border-radius: 18px;
     }
 
     .history-table {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .history-table th {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .profile-actions {
-        gap: 15px;
+        gap: 12px;
     }
 
     .profile-actions button {
-        width: 115px;
-        font-size: 14px;
-    }
-}
-
-@media (max-width: 360px) {
-    .history-table {
-        font-size: 10px;
-    }
-
-    .history-table th,
-    .history-table td {
-        padding: 6px 3px;
-    }
-
-    .profile-actions button {
-        width: 105px;
+        width: 110px;
+        font-size: 13px;
     }
 }

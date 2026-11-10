@@ -1,5 +1,5 @@
 
-import { auth, db, storage } from "../firebase.js";
+import { auth, db } from "../firebase.js";
 
 import {
     onAuthStateChanged,
@@ -15,14 +15,10 @@ import {
     getDocs
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-import {
-    ref,
-    uploadBytes,
-    getDownloadURL
-} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-storage.js";
 
-
-/* HTML Elements */
+// =====================================
+// HTML ELEMENTS
+// =====================================
 
 const profilePicture = document.getElementById("profile-picture");
 const editPictureButton = document.getElementById("edit-picture-button");
@@ -40,7 +36,9 @@ const DEFAULT_PROFILE_IMAGE = "../assets/elephant-profile.png";
 let currentUser = null;
 
 
-/* Check Authentication */
+// =====================================
+// FIREBASE AUTHENTICATION
+// =====================================
 
 onAuthStateChanged(auth, async (user) => {
 
@@ -57,7 +55,9 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 
-/* Load Player Profile */
+// =====================================
+// LOAD PLAYER PROFILE
+// =====================================
 
 async function loadPlayerProfile(user) {
 
@@ -66,8 +66,12 @@ async function loadPlayerProfile(user) {
         const userReference = doc(db, "users", user.uid);
         const userSnapshot = await getDoc(userReference);
 
-        let savedName = user.displayName;
-        let savedPhoto = user.photoURL;
+        let savedName =
+            user.displayName ||
+            user.email?.split("@")[0] ||
+            "Player";
+
+        let savedPhoto = user.photoURL || DEFAULT_PROFILE_IMAGE;
 
         if (userSnapshot.exists()) {
 
@@ -78,24 +82,31 @@ async function loadPlayerProfile(user) {
                 userData.name ||
                 savedName;
 
+            // Prefer the Firestore profile picture
             savedPhoto =
+                userData.profilePicture ||
                 userData.photoURL ||
                 savedPhoto;
 
         }
 
-        playerName.textContent =
-            savedName ||
-            user.email?.split("@")[0] ||
-            "Player";
-
-        profilePicture.src =
-            savedPhoto ||
-            DEFAULT_PROFILE_IMAGE;
+        playerName.textContent = savedName;
+        profilePicture.src = savedPhoto;
 
         profilePicture.onerror = () => {
             profilePicture.src = DEFAULT_PROFILE_IMAGE;
         };
+
+        // Create the player document if it does not exist
+        await setDoc(
+            userReference,
+            {
+                displayName: savedName,
+                email: user.email || "",
+                updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+        );
 
     } catch (error) {
 
@@ -110,19 +121,88 @@ async function loadPlayerProfile(user) {
             user.photoURL ||
             DEFAULT_PROFILE_IMAGE;
 
+        showMessage("Unable to load some profile details.");
+
     }
 
 }
 
 
-/* Open Image Picker */
+// =====================================
+// OPEN IMAGE FILE PICKER
+// =====================================
 
 editPictureButton.addEventListener("click", () => {
+
     profilePictureInput.click();
+
 });
 
 
-/* Change Profile Picture */
+// =====================================
+// COMPRESS PROFILE IMAGE
+// =====================================
+
+function compressImage(file) {
+
+    return new Promise((resolve, reject) => {
+
+        const image = new Image();
+        const temporaryURL = URL.createObjectURL(file);
+
+        image.onload = () => {
+
+            const canvas = document.createElement("canvas");
+
+            const maxDimension = 256;
+
+            let width = image.width;
+            let height = image.height;
+
+            if (width > height && width > maxDimension) {
+
+                height = Math.round(height * maxDimension / width);
+                width = maxDimension;
+
+            } else if (height > maxDimension) {
+
+                width = Math.round(width * maxDimension / height);
+                height = maxDimension;
+
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d");
+
+            context.drawImage(image, 0, 0, width, height);
+
+            URL.revokeObjectURL(temporaryURL);
+
+            // Convert to compressed JPEG
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+
+        };
+
+        image.onerror = () => {
+
+            URL.revokeObjectURL(temporaryURL);
+
+            reject(new Error("Unable to process the selected image."));
+
+        };
+
+        image.src = temporaryURL;
+
+    });
+
+}
+
+
+// =====================================
+// CHANGE AND SAVE PROFILE PICTURE
+// =====================================
 
 profilePictureInput.addEventListener("change", async (event) => {
 
@@ -139,62 +219,78 @@ profilePictureInput.addEventListener("change", async (event) => {
     ];
 
     if (!allowedTypes.includes(file.type)) {
+
         showMessage("Please select a JPG, PNG or WEBP image.");
+
         profilePictureInput.value = "";
+
         return;
+
     }
 
     if (file.size > 5 * 1024 * 1024) {
-        showMessage("Image must be smaller than 5 MB.");
+
+        showMessage("Please select an image smaller than 5 MB.");
+
         profilePictureInput.value = "";
+
         return;
+
     }
 
-    const previewURL = URL.createObjectURL(file);
-    profilePicture.src = previewURL;
-
-    showMessage("Uploading profile picture...");
+    showMessage("Processing profile picture...");
 
     try {
 
-        const imageReference = ref(
-            storage,
-            `profilePictures/${currentUser.uid}/profile-image`
+        // Compress image before saving in Firestore
+        const compressedImage = await compressImage(file);
+
+        // Keep the encoded image comfortably below Firestore's limit
+        const imageSize = Math.ceil(compressedImage.length * 3 / 4);
+
+        if (imageSize > 400 * 1024) {
+
+            showMessage("Image is too large after compression. Please choose another image.");
+
+            return;
+
+        }
+
+        profilePicture.src = compressedImage;
+
+        showMessage("Saving profile picture...");
+
+        const userReference = doc(
+            db,
+            "users",
+            currentUser.uid
         );
 
-        await uploadBytes(imageReference, file);
-
-        const downloadURL = await getDownloadURL(imageReference);
-
-        await updateProfile(currentUser, {
-            photoURL: downloadURL
-        });
-
+        // Save Base64 image in Firestore
         await setDoc(
-            doc(db, "users", currentUser.uid),
+            userReference,
             {
-                photoURL: downloadURL
+                profilePicture: compressedImage,
+                updatedAt: new Date().toISOString()
             },
             { merge: true }
         );
 
-        profilePicture.src = downloadURL;
+        // Update Firebase Authentication photo URL is not needed
+        // because the picture is stored directly in Firestore.
 
         showMessage("Profile picture updated successfully!");
 
     } catch (error) {
 
-        console.error("Profile picture upload error:", error);
+        console.error("Profile picture update error:", error);
 
-        profilePicture.src =
-            currentUser.photoURL ||
-            DEFAULT_PROFILE_IMAGE;
+        showMessage("Unable to save profile picture. Please try again.");
 
-        showMessage("Unable to update picture. Please try again.");
+        await loadPlayerProfile(currentUser);
 
     } finally {
 
-        URL.revokeObjectURL(previewURL);
         profilePictureInput.value = "";
 
     }
@@ -202,7 +298,9 @@ profilePictureInput.addEventListener("change", async (event) => {
 });
 
 
-/* Load Game History */
+// =====================================
+// LOAD GAME HISTORY
+// =====================================
 
 async function loadGameHistory(user) {
 
@@ -232,16 +330,22 @@ async function loadGameHistory(user) {
             `;
 
             return;
+
         }
 
         const historyRecords = [];
 
         historySnapshot.forEach((gameDocument) => {
+
             historyRecords.push(gameDocument.data());
+
         });
 
+        // Display newest games first
         historyRecords.sort((a, b) => {
+
             return getDateValue(b.date) - getDateValue(a.date);
+
         });
 
         historyBody.innerHTML = "";
@@ -281,7 +385,9 @@ async function loadGameHistory(user) {
 }
 
 
-/* Convert Date to Timestamp */
+// =====================================
+// CONVERT DATE TO TIMESTAMP
+// =====================================
 
 function getDateValue(value) {
 
@@ -298,7 +404,9 @@ function getDateValue(value) {
 }
 
 
-/* Format Date */
+// =====================================
+// FORMAT DATE
+// =====================================
 
 function formatDate(value) {
 
@@ -329,14 +437,20 @@ function formatDate(value) {
 }
 
 
-/* Display Messages */
+// =====================================
+// DISPLAY STATUS MESSAGE
+// =====================================
 
 function showMessage(message) {
+
     profileMessage.textContent = message;
+
 }
 
 
-/* BACK BUTTON - HOME PAGE */
+// =====================================
+// BACK BUTTON - HOME PAGE
+// =====================================
 
 backButton.addEventListener("click", () => {
 
@@ -345,7 +459,9 @@ backButton.addEventListener("click", () => {
 });
 
 
-/* LOG OUT BUTTON - LOGIN PAGE */
+// =====================================
+// LOG OUT BUTTON - LOGIN PAGE
+// =====================================
 
 logoutButton.addEventListener("click", async () => {
 

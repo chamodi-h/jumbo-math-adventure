@@ -19,7 +19,10 @@ const gameMessage = document.getElementById("game-message");
 const backButton = document.getElementById("back-button");
 const soundButton = document.getElementById("sound-button");
 
-// Hard Level settings
+// =========================================
+// HARD LEVEL SETTINGS
+// =========================================
+
 let score = 0;
 let lives = 2;
 let timeLeft = 25;
@@ -29,37 +32,322 @@ let correctAnswer = null;
 let gameStarted = false;
 let gameEnded = false;
 let loadingPuzzle = false;
-let soundEnabled = true;
+
+let soundEnabled = false;
 
 let countdownInterval = null;
 let clockInterval = null;
+let musicInterval = null;
 
 let audioContext = null;
+let currentNote = 0;
 
-// Display the current date.
+// =========================================
+// HARD LEVEL BACKGROUND MUSIC
+// =========================================
+
+// Original energetic adventure melody.
+// The melody loops while the music is enabled.
+
+const hardMelody = [
+    659.25, 783.99, 987.77, 783.99,
+    880.00, 1046.50, 987.77, 880.00,
+
+    783.99, 987.77, 1174.66, 1046.50,
+    880.00, 783.99, 659.25, 783.99,
+
+    987.77, 1174.66, 1318.51, 1174.66,
+    1046.50, 987.77, 880.00, 987.77,
+
+    1174.66, 1318.51, 1567.98, 1318.51,
+    1174.66, 1046.50, 987.77, 880.00,
+
+    783.99, 987.77, 1046.50, 1174.66,
+    1318.51, 1174.66, 1046.50, 987.77,
+
+    880.00, 987.77, 1174.66, 1318.51,
+    1174.66, 1046.50, 880.00, 783.99
+];
+
+// Create or get the audio context.
+function getAudioContext() {
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+        return null;
+    }
+
+    if (!audioContext) {
+        audioContext = new AudioContextClass();
+    }
+
+    return audioContext;
+}
+
+// =========================================
+// PLAY MUSIC NOTE
+// =========================================
+
+function playMusicNote(frequency) {
+
+    if (!audioContext || !soundEnabled) {
+        return;
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    const startTime = audioContext.currentTime;
+    const noteDuration = 0.30;
+
+    oscillator.type = "triangle";
+
+    oscillator.frequency.setValueAtTime(
+        frequency,
+        startTime
+    );
+
+    gain.gain.setValueAtTime(
+        0.0001,
+        startTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.035,
+        startTime + 0.04
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        startTime + noteDuration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(startTime);
+    oscillator.stop(startTime + noteDuration);
+}
+
+// Play the next note in the melody.
+function playNextMusicNote() {
+
+    if (!soundEnabled || gameEnded) {
+        return;
+    }
+
+    const frequency = hardMelody[currentNote];
+
+    playMusicNote(frequency);
+
+    currentNote++;
+
+    if (currentNote >= hardMelody.length) {
+        currentNote = 0;
+    }
+}
+
+// =========================================
+// START BACKGROUND MUSIC
+// =========================================
+
+async function startBackgroundMusic() {
+
+    try {
+
+        const context = getAudioContext();
+
+        if (!context) {
+            console.warn(
+                "Web Audio API is not supported."
+            );
+
+            return;
+        }
+
+        if (context.state === "suspended") {
+            await context.resume();
+        }
+
+        soundEnabled = true;
+        currentNote = 0;
+
+        soundButton.textContent = "🔊";
+
+        soundButton.setAttribute(
+            "aria-pressed",
+            "true"
+        );
+
+        soundButton.setAttribute(
+            "aria-label",
+            "Turn music off"
+        );
+
+        soundButton.setAttribute(
+            "title",
+            "Turn music off"
+        );
+
+        // Play the first note immediately.
+        playNextMusicNote();
+
+        // Continue playing the melody.
+        musicInterval = setInterval(() => {
+
+            playNextMusicNote();
+
+        }, 340);
+
+    } catch (error) {
+
+        console.error(
+            "Unable to start background music:",
+            error
+        );
+
+        stopBackgroundMusic();
+
+    }
+}
+
+// =========================================
+// STOP BACKGROUND MUSIC
+// =========================================
+
+function stopBackgroundMusic() {
+
+    soundEnabled = false;
+
+    if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+    }
+
+    soundButton.textContent = "🔇";
+
+    soundButton.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    soundButton.setAttribute(
+        "aria-label",
+        "Turn music on"
+    );
+
+    soundButton.setAttribute(
+        "title",
+        "Turn music on"
+    );
+}
+
+// =========================================
+// MUSIC ON / OFF CONTROL
+// =========================================
+
+soundButton.addEventListener("click", async () => {
+
+    if (soundEnabled) {
+        stopBackgroundMusic();
+    } else {
+        await startBackgroundMusic();
+    }
+
+});
+
+// =========================================
+// GAME SOUND EFFECTS
+// =========================================
+
+function playSound(frequency = 600) {
+
+    try {
+
+        const context = getAudioContext();
+
+        if (!context) {
+            return;
+        }
+
+        if (context.state === "suspended") {
+            context.resume();
+        }
+
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(
+            0.07,
+            context.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            context.currentTime + 0.15
+        );
+
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+
+        oscillator.start();
+
+        oscillator.stop(
+            context.currentTime + 0.15
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Sound effect could not be played.",
+            error
+        );
+
+    }
+}
+
+// =========================================
+// DATE AND WORLD CLOCK
+// =========================================
+
 function updateDate() {
+
     const now = new Date();
 
     const day = String(now.getDate()).padStart(2, "0");
     const month = String(now.getMonth() + 1).padStart(2, "0");
     const year = now.getFullYear();
 
-    dateDisplay.textContent = `${day}-${month}-${year}`;
+    dateDisplay.textContent =
+        `${day}-${month}-${year}`;
+
 }
 
-// World clock.
 function updateClock() {
+
     const now = new Date();
 
     const hours = String(now.getHours()).padStart(2, "0");
     const minutes = String(now.getMinutes()).padStart(2, "0");
     const seconds = String(now.getSeconds()).padStart(2, "0");
 
-    clockDisplay.textContent = `${hours}:${minutes}:${seconds}`;
+    clockDisplay.textContent =
+        `${hours}:${minutes}:${seconds}`;
+
 }
 
-// Start the 25-second countdown.
+// =========================================
+// START GAME AND COUNTDOWN
+// =========================================
+
 function startGame() {
+
     if (gameStarted || gameEnded) {
         return;
     }
@@ -68,76 +356,42 @@ function startGame() {
 
     updateClock();
 
-    clockInterval = setInterval(updateClock, 1000);
+    clockInterval = setInterval(
+        updateClock,
+        1000
+    );
 
     countdownInterval = setInterval(() => {
+
         if (gameEnded) {
             return;
         }
 
         timeLeft = Math.max(0, timeLeft - 1);
+
         timerDisplay.textContent = timeLeft;
 
         if (timeLeft === 0) {
-            endGame("Time is up! Your adventure has ended.");
+
+            endGame(
+                `Time is up! Your final score is ${score}.`
+            );
+
         }
+
     }, 1000);
 
     gameMessage.textContent =
-        "Good luck! Solve the puzzle before time runs out.";
+        "The challenge is on! Solve the puzzle before time runs out.";
+
 }
 
-// Play a short sound.
-function playSound(frequency = 600) {
-    if (!soundEnabled) {
-        return;
-    }
+// =========================================
+// LOAD BANANA GAME API PUZZLE
+// =========================================
 
-    try {
-        const AudioContextClass =
-            window.AudioContext || window.webkitAudioContext;
-
-        if (!AudioContextClass) {
-            return;
-        }
-
-        if (!audioContext) {
-            audioContext = new AudioContextClass();
-        }
-
-        if (audioContext.state === "suspended") {
-            audioContext.resume();
-        }
-
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        oscillator.type = "sine";
-        oscillator.frequency.value = frequency;
-
-        gain.gain.setValueAtTime(
-            0.08,
-            audioContext.currentTime
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            audioContext.currentTime + 0.15
-        );
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        oscillator.start();
-        oscillator.stop(audioContext.currentTime + 0.15);
-
-    } catch (error) {
-        console.warn("Sound could not be played.", error);
-    }
-}
-
-// Load a new puzzle from the Banana Game API.
 async function loadPuzzle() {
+
     if (gameEnded) {
         return;
     }
@@ -147,19 +401,24 @@ async function loadPuzzle() {
     submitButton.disabled = true;
     answerInput.disabled = true;
 
-    puzzleStatus.textContent = "Loading a new puzzle...";
+    puzzleStatus.textContent =
+        "Loading a new puzzle...";
+
     puzzleImage.removeAttribute("src");
 
     try {
+
         const response = await fetch(API_URL, {
             method: "GET",
             cache: "no-store"
         });
 
         if (!response.ok) {
+
             throw new Error(
                 `API request failed: ${response.status}`
             );
+
         }
 
         const data = await response.json();
@@ -169,31 +428,45 @@ async function loadPuzzle() {
             data.solution === undefined ||
             data.solution === null
         ) {
-            throw new Error("Invalid puzzle data received.");
+
+            throw new Error(
+                "Invalid puzzle data received."
+            );
+
         }
 
         const parsedAnswer = Number(data.solution);
 
         if (!Number.isFinite(parsedAnswer)) {
-            throw new Error("Invalid puzzle solution received.");
+
+            throw new Error(
+                "Invalid puzzle solution received."
+            );
+
         }
 
         correctAnswer = parsedAnswer;
 
         puzzleImage.onload = () => {
+
+            puzzleStatus.textContent =
+                "Study the puzzle and enter your answer.";
+
             loadingPuzzle = false;
 
             if (!gameEnded) {
-                puzzleStatus.textContent =
-                    "Study the puzzle and enter your answer.";
 
                 answerInput.disabled = false;
                 submitButton.disabled = false;
+
                 answerInput.focus();
+
             }
+
         };
 
         puzzleImage.onerror = () => {
+
             loadingPuzzle = false;
 
             puzzleStatus.textContent =
@@ -204,12 +477,17 @@ async function loadPuzzle() {
 
             submitButton.disabled = true;
             answerInput.disabled = true;
+
         };
 
         puzzleImage.src = data.question;
 
     } catch (error) {
-        console.error("Puzzle loading error:", error);
+
+        console.error(
+            "Puzzle loading error:",
+            error
+        );
 
         loadingPuzzle = false;
 
@@ -221,11 +499,17 @@ async function loadPuzzle() {
 
         submitButton.disabled = true;
         answerInput.disabled = true;
+
     }
+
 }
 
-// End the game.
+// =========================================
+// END GAME
+// =========================================
+
 function endGame(message) {
+
     if (gameEnded) {
         return;
     }
@@ -241,35 +525,45 @@ function endGame(message) {
     answerInput.disabled = true;
     submitButton.disabled = true;
 
-    gameMessage.textContent =
-        `${message} Final Score: ${score}.`;
+    gameMessage.textContent = message;
+
+    stopBackgroundMusic();
+
 }
 
-// Update the score.
+// =========================================
+// UPDATE SCORE AND LIVES
+// =========================================
+
 function updateScore() {
+
     scoreDisplay.textContent = score;
+
 }
 
-// Update the lives.
 function updateLives() {
+
     livesDisplay.textContent = lives;
+
 }
 
-// Start the timer when the player begins entering an answer.
+// =========================================
+// START TIMER WHEN PLAYER USES INPUT
+// =========================================
+
 answerInput.addEventListener("focus", startGame);
+
 answerInput.addEventListener("input", startGame);
 
-// Check the player's answer.
+// =========================================
+// CHECK PLAYER ANSWER
+// =========================================
+
 answerForm.addEventListener("submit", async (event) => {
+
     event.preventDefault();
 
     if (gameEnded || loadingPuzzle) {
-        return;
-    }
-
-    if (answerInput.value.trim() === "") {
-        gameMessage.textContent =
-            "Please enter your answer first.";
         return;
     }
 
@@ -277,84 +571,100 @@ answerForm.addEventListener("submit", async (event) => {
 
     const playerAnswer = Number(answerInput.value);
 
-    if (playerAnswer === correctAnswer) {
-        score += 10;
-        updateScore();
-
-        playSound(800);
+    if (answerInput.value.trim() === "") {
 
         gameMessage.textContent =
-            "Correct answer! Well done! Loading your next puzzle...";
+            "Please enter your answer first.";
+
+        return;
+    }
+
+    if (playerAnswer === correctAnswer) {
+
+        score += 10;
+
+        updateScore();
+
+        playSound(900);
+
+        gameMessage.textContent =
+            "Excellent! Correct answer! Loading your next puzzle...";
 
         answerInput.value = "";
 
         await loadPuzzle();
 
     } else {
+
         lives--;
+
         updateLives();
 
-        playSound(250);
+        playSound(220);
 
         answerInput.value = "";
 
         if (lives <= 0) {
+
             endGame(
-                "Game over! You have no lives remaining."
+                `Game over! Your final score is ${score}.`
             );
+
         } else {
+
             gameMessage.textContent =
-                `Incorrect answer! You have ${lives} lives remaining.`;
+                `Incorrect answer! You have only ${lives} life remaining.`;
 
             answerInput.focus();
+
         }
+
     }
+
 });
 
-// Back to the home page.
+// =========================================
+// BACK TO HOME PAGE
+// =========================================
+
 backButton.addEventListener("click", () => {
+
     clearInterval(countdownInterval);
     clearInterval(clockInterval);
 
-    window.location.href = "../HomePage/home.html";
+    stopBackgroundMusic();
+
+    window.location.href =
+        "../HomePage/home.html";
+
 });
 
-// Turn sound on and off.
-soundButton.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
+// =========================================
+// INITIAL GAME SETUP
+// =========================================
 
-    soundButton.textContent =
-        soundEnabled ? "🔊" : "🔇";
-
-    soundButton.setAttribute(
-        "aria-pressed",
-        String(soundEnabled)
-    );
-
-    soundButton.setAttribute(
-        "aria-label",
-        soundEnabled ? "Turn sound off" : "Turn sound on"
-    );
-
-    if (soundEnabled) {
-        playSound();
-    }
-});
-
-// Initial game setup.
 updateDate();
 updateClock();
+
 updateScore();
 updateLives();
 
+timerDisplay.textContent = timeLeft;
+
 loadPuzzle();
 
-// Clean up when leaving the page.
+// =========================================
+// CLEAN UP WHEN LEAVING THE PAGE
+// =========================================
+
 window.addEventListener("pagehide", () => {
+
     clearInterval(countdownInterval);
     clearInterval(clockInterval);
+    clearInterval(musicInterval);
 
     if (audioContext && audioContext.state !== "closed") {
         audioContext.close();
     }
+
 });

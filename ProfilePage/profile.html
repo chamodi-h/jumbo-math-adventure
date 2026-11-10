@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumbo Math - Player Profile</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <main class="profile-page">
+
+        <!-- Profile Picture -->
+        <section class="profile-picture-section">
+
+            <button
+                type="button"
+                id="edit-picture-button"
+                class="profile-picture-button"
+                title="Change profile picture">
+
+                <img
+                    id="profile-picture"
+                    src="../assets/elephant-profile.png"
+                    alt="Player profile picture">
+
+                <span class="edit-picture-icon">📷</span>
+            </button>
+
+            <input
+                type="file"
+                id="profile-picture-input"
+                accept="image/png,image/jpeg,image/webp"
+                hidden>
+
+            <p class="picture-hint">Click to change picture</p>
+
+        </section>
+
+
+        <!-- Player Information -->
+        <section class="profile-content">
+
+            <header class="profile-heading">
+                <h2>Player Profile</h2>
+                <h1 id="player-name">Player</h1>
+            </header>
+
+            <h3 class="history-heading">Game History</h3>
+
+            <!-- Game History -->
+            <section class="history-panel">
+
+                <div class="history-table-wrapper">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Score</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="history-body">
+                            <tr>
+                                <td colspan="3">Loading game history...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="profile-message" class="profile-message"></p>
+
+                <!-- Navigation Buttons -->
+                <div class="profile-actions">
+
+                    <button
+                        type="button"
+                        id="back-button"
+                        class="back-button">
+                        Back→
+                    </button>
+
+                    <button
+                        type="button"
+                        id="logout-button"
+                        class="logout-button">
+                        Log Out→
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="profile.js"></script>
+
+</body>
+</html>

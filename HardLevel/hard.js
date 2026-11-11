@@ -3,10 +3,17 @@ import { auth, db } from "../firebase.js";
 
 import {
     collection,
-    addDoc
+    addDoc,
+    doc,
+    getDoc,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
+
+// =========================================
+// HTML ELEMENTS
+// =========================================
 
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
@@ -39,6 +46,7 @@ let correctAnswer = null;
 let gameStarted = false;
 let gameEnded = false;
 let loadingPuzzle = false;
+let historySaved = false;
 
 let soundEnabled = false;
 
@@ -73,9 +81,11 @@ const hardMelody = [
     1174.66, 1046.50, 880.00, 783.99
 ];
 
-// Create or get the audio context.
-function getAudioContext() {
+// =========================================
+// AUDIO CONTEXT
+// =========================================
 
+function getAudioContext() {
     const AudioContextClass =
         window.AudioContext || window.webkitAudioContext;
 
@@ -95,7 +105,6 @@ function getAudioContext() {
 // =========================================
 
 function playMusicNote(frequency) {
-
     if (!audioContext || !soundEnabled) {
         return;
     }
@@ -113,10 +122,7 @@ function playMusicNote(frequency) {
         startTime
     );
 
-    gain.gain.setValueAtTime(
-        0.0001,
-        startTime
-    );
+    gain.gain.setValueAtTime(0.0001, startTime);
 
     gain.gain.exponentialRampToValueAtTime(
         0.035,
@@ -135,9 +141,11 @@ function playMusicNote(frequency) {
     oscillator.stop(startTime + noteDuration);
 }
 
-// Play the next note in the melody.
-function playNextMusicNote() {
+// =========================================
+// PLAY NEXT MUSIC NOTE
+// =========================================
 
+function playNextMusicNote() {
     if (!soundEnabled || gameEnded) {
         return;
     }
@@ -158,9 +166,7 @@ function playNextMusicNote() {
 // =========================================
 
 async function startBackgroundMusic() {
-
     try {
-
         const context = getAudioContext();
 
         if (!context) {
@@ -176,21 +182,22 @@ async function startBackgroundMusic() {
         currentNote = 0;
 
         soundButton.textContent = "🔊";
-
         soundButton.setAttribute("aria-pressed", "true");
         soundButton.setAttribute("aria-label", "Turn music off");
         soundButton.setAttribute("title", "Turn music off");
 
         playNextMusicNote();
 
+        if (musicInterval) {
+            clearInterval(musicInterval);
+        }
+
         musicInterval = setInterval(() => {
             playNextMusicNote();
         }, 340);
 
     } catch (error) {
-
         console.error("Unable to start background music:", error);
-
         stopBackgroundMusic();
     }
 }
@@ -200,7 +207,6 @@ async function startBackgroundMusic() {
 // =========================================
 
 function stopBackgroundMusic() {
-
     soundEnabled = false;
 
     if (musicInterval) {
@@ -209,7 +215,6 @@ function stopBackgroundMusic() {
     }
 
     soundButton.textContent = "🔇";
-
     soundButton.setAttribute("aria-pressed", "false");
     soundButton.setAttribute("aria-label", "Turn music on");
     soundButton.setAttribute("title", "Turn music on");
@@ -220,7 +225,6 @@ function stopBackgroundMusic() {
 // =========================================
 
 soundButton.addEventListener("click", async () => {
-
     if (soundEnabled) {
         stopBackgroundMusic();
     } else {
@@ -233,9 +237,7 @@ soundButton.addEventListener("click", async () => {
 // =========================================
 
 function playSound(frequency = 600) {
-
     try {
-
         const context = getAudioContext();
 
         if (!context) {
@@ -252,10 +254,7 @@ function playSound(frequency = 600) {
         oscillator.type = "sine";
         oscillator.frequency.value = frequency;
 
-        gain.gain.setValueAtTime(
-            0.07,
-            context.currentTime
-        );
+        gain.gain.setValueAtTime(0.07, context.currentTime);
 
         gain.gain.exponentialRampToValueAtTime(
             0.001,
@@ -269,7 +268,6 @@ function playSound(frequency = 600) {
         oscillator.stop(context.currentTime + 0.15);
 
     } catch (error) {
-
         console.warn("Sound effect could not be played.", error);
     }
 }
@@ -279,7 +277,6 @@ function playSound(frequency = 600) {
 // =========================================
 
 function updateDate() {
-
     const now = new Date();
 
     const day = String(now.getDate()).padStart(2, "0");
@@ -290,7 +287,6 @@ function updateDate() {
 }
 
 function updateClock() {
-
     const now = new Date();
 
     const hours = String(now.getHours()).padStart(2, "0");
@@ -301,11 +297,98 @@ function updateClock() {
 }
 
 // =========================================
+// GET PLAYER USERNAME FROM FIRESTORE
+// =========================================
+
+async function getPlayerUsername(user) {
+    try {
+        const userReference = doc(db, "users", user.uid);
+        const userSnapshot = await getDoc(userReference);
+
+        if (userSnapshot.exists()) {
+            const userData = userSnapshot.data();
+
+            return (
+                userData.displayName ||
+                userData.name ||
+                userData.username ||
+                userData.playerName ||
+                userData.fullName ||
+                user.displayName ||
+                user.email?.split("@")[0] ||
+                "Player"
+            );
+        }
+
+        return (
+            user.displayName ||
+            user.email?.split("@")[0] ||
+            "Player"
+        );
+
+    } catch (error) {
+        console.error("Unable to retrieve player name:", error);
+
+        return (
+            user.displayName ||
+            user.email?.split("@")[0] ||
+            "Player"
+        );
+    }
+}
+
+// =========================================
+// SAVE HARD GAME HISTORY TO FIRESTORE
+// =========================================
+
+async function saveGameHistory() {
+    if (historySaved) {
+        return false;
+    }
+
+    historySaved = true;
+
+    const user = auth.currentUser;
+
+    if (!user) {
+        console.error("No logged-in player found.");
+        return false;
+    }
+
+    try {
+        const username = await getPlayerUsername(user);
+
+        const historyReference = collection(
+            db,
+            "users",
+            user.uid,
+            "gameHistory"
+        );
+
+        await addDoc(historyReference, {
+            userId: user.uid,
+            username: username,
+            level: "Hard",
+            score: score,
+            date: new Date().toISOString(),
+            createdAt: serverTimestamp()
+        });
+
+        console.log("Hard Level game history saved successfully.");
+
+        return true;
+
+    } catch (error) {
+        console.error("Error saving Hard Level game history:", error);
+        return false;
+    }
+}
+
+// =========================================
 // START GAME AND COUNTDOWN
 // =========================================
 
 function startGame() {
-
     if (gameStarted || gameEnded) {
         return;
     }
@@ -317,7 +400,6 @@ function startGame() {
     clockInterval = setInterval(updateClock, 1000);
 
     countdownInterval = setInterval(() => {
-
         if (gameEnded) {
             return;
         }
@@ -327,7 +409,6 @@ function startGame() {
         timerDisplay.textContent = timeLeft;
 
         if (timeLeft === 0) {
-
             endGame(
                 `Time is up! Your final score is ${score}.`
             );
@@ -344,7 +425,6 @@ function startGame() {
 // =========================================
 
 async function loadPuzzle() {
-
     if (gameEnded) {
         return;
     }
@@ -356,10 +436,11 @@ async function loadPuzzle() {
 
     puzzleStatus.textContent = "Loading a new puzzle...";
 
+    puzzleImage.onload = null;
+    puzzleImage.onerror = null;
     puzzleImage.removeAttribute("src");
 
     try {
-
         const response = await fetch(API_URL, {
             method: "GET",
             cache: "no-store"
@@ -388,23 +469,19 @@ async function loadPuzzle() {
         correctAnswer = parsedAnswer;
 
         puzzleImage.onload = () => {
-
             puzzleStatus.textContent =
                 "Study the puzzle and enter your answer.";
 
             loadingPuzzle = false;
 
             if (!gameEnded) {
-
                 answerInput.disabled = false;
                 submitButton.disabled = false;
-
                 answerInput.focus();
             }
         };
 
         puzzleImage.onerror = () => {
-
             loadingPuzzle = false;
 
             puzzleStatus.textContent =
@@ -420,7 +497,6 @@ async function loadPuzzle() {
         puzzleImage.src = data.question;
 
     } catch (error) {
-
         console.error("Puzzle loading error:", error);
 
         loadingPuzzle = false;
@@ -437,62 +513,10 @@ async function loadPuzzle() {
 }
 
 // =========================================
-// SAVE GAME HISTORY TO FIRESTORE
-// =========================================
-
-async function saveGameHistory() {
-
-    const user = auth.currentUser;
-
-    if (!user) {
-
-        console.error(
-            "No logged-in player found. Hard Level history was not saved."
-        );
-
-        return false;
-    }
-
-    try {
-
-        const historyReference = collection(
-            db,
-            "users",
-            user.uid,
-            "gameHistory"
-        );
-
-        await addDoc(historyReference, {
-
-            level: "Hard",
-            score: score,
-            date: new Date()
-
-        });
-
-        console.log(
-            "Hard Level game history saved successfully."
-        );
-
-        return true;
-
-    } catch (error) {
-
-        console.error(
-            "Error saving Hard Level game history:",
-            error
-        );
-
-        return false;
-    }
-}
-
-// =========================================
 // END GAME
 // =========================================
 
 async function endGame(message) {
-
     if (gameEnded) {
         return;
     }
@@ -516,12 +540,9 @@ async function endGame(message) {
     const saved = await saveGameHistory();
 
     if (saved) {
-
         gameMessage.textContent =
             message + " Your game result has been saved!";
-
     } else {
-
         gameMessage.textContent =
             message + " Unable to save your game history.";
     }
@@ -551,7 +572,6 @@ answerInput.addEventListener("input", startGame);
 // =========================================
 
 answerForm.addEventListener("submit", async (event) => {
-
     event.preventDefault();
 
     if (gameEnded || loadingPuzzle) {
@@ -560,18 +580,15 @@ answerForm.addEventListener("submit", async (event) => {
 
     startGame();
 
-    const playerAnswer = Number(answerInput.value);
-
     if (answerInput.value.trim() === "") {
-
         gameMessage.textContent =
             "Please enter your answer first.";
-
         return;
     }
 
-    if (playerAnswer === correctAnswer) {
+    const playerAnswer = Number(answerInput.value);
 
+    if (playerAnswer === correctAnswer) {
         score += 10;
 
         updateScore();
@@ -586,7 +603,6 @@ answerForm.addEventListener("submit", async (event) => {
         await loadPuzzle();
 
     } else {
-
         lives--;
 
         updateLives();
@@ -596,13 +612,11 @@ answerForm.addEventListener("submit", async (event) => {
         answerInput.value = "";
 
         if (lives <= 0) {
-
             endGame(
                 `Game over! Your final score is ${score}.`
             );
 
         } else {
-
             gameMessage.textContent =
                 `Incorrect answer! You have only ${lives} life remaining.`;
 
@@ -616,7 +630,6 @@ answerForm.addEventListener("submit", async (event) => {
 // =========================================
 
 backButton.addEventListener("click", () => {
-
     clearInterval(countdownInterval);
     clearInterval(clockInterval);
 
@@ -644,7 +657,6 @@ loadPuzzle();
 // =========================================
 
 window.addEventListener("pagehide", () => {
-
     clearInterval(countdownInterval);
     clearInterval(clockInterval);
     clearInterval(musicInterval);

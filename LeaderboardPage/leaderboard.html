@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jumbo Math - Leaderboard</title>
+
+    <link rel="stylesheet" href="leaderboard.css">
+</head>
+
+<body>
+
+    <main class="leaderboard-page">
+
+        <section class="leaderboard-content">
+
+            <h1>Leaderboard</h1>
+
+            <!-- Difficulty Selection -->
+            <div class="difficulty-buttons">
+
+                <button
+                    class="difficulty-button easy-button active"
+                    data-level="Easy"
+                    type="button">
+                    Easy
+                </button>
+
+                <button
+                    class="difficulty-button medium-button"
+                    data-level="Medium"
+                    type="button">
+                    Medium
+                </button>
+
+                <button
+                    class="difficulty-button hard-button"
+                    data-level="Hard"
+                    type="button">
+                    Hard
+                </button>
+
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div class="leaderboard-table-container">
+
+                <table class="leaderboard-table">
+
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Username</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leaderboard-body">
+
+                        <tr>
+                            <td colspan="3" class="loading-message">
+                                Loading leaderboard...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Status Message -->
+            <p id="leaderboard-message" aria-live="polite"></p>
+
+            <!-- Back Button -->
+            <button id="back-button" type="button">
+                Back <span>→</span>
+            </button>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="leaderboard.js"></script>
+
+</body>
+
+</html>

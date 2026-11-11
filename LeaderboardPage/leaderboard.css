@@ -1,0 +1,407 @@
+
+/* =====================================
+   GENERAL PAGE SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+    background: #174b2c;
+}
+
+/* =====================================
+   BACKGROUND IMAGE
+===================================== */
+
+.leaderboard-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background-image: url("../assets/leaderboard-bg.png.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    position: relative;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 0;
+}
+
+/* =====================================
+   MAIN CONTENT INSIDE WOODEN FRAME
+===================================== */
+
+.leaderboard-content {
+    position: absolute;
+
+    top: 13%;
+    right: 8%;
+
+    width: 55%;
+    height: 72%;
+
+    max-width: 950px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 15px 20px 65px;
+}
+
+/* =====================================
+   LEADERBOARD TITLE
+===================================== */
+
+.leaderboard-content h1 {
+    width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(25px, 2.2vw, 36px);
+    font-weight: bold;
+
+    color: #000000;
+
+    margin-top: 0;
+    margin-bottom: 30px;
+
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   DIFFICULTY BUTTONS
+===================================== */
+
+.difficulty-buttons {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.difficulty-button {
+    width: 31%;
+    min-height: 43px;
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: bold;
+
+    color: #000000;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.difficulty-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.difficulty-button.active {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.20);
+    transform: translateY(-2px);
+}
+
+/* Easy button */
+
+.easy-button {
+    background-color: #70a474;
+}
+
+/* Medium button */
+
+.medium-button {
+    background-color: #d3d52b;
+}
+
+/* Hard button */
+
+.hard-button {
+    background-color: #ad3434;
+    color: #ffffff;
+}
+
+/* =====================================
+   LEADERBOARD TABLE
+===================================== */
+
+.leaderboard-table-container {
+    width: 100%;
+
+    max-height: 330px;
+
+    overflow-y: auto;
+    overflow-x: auto;
+
+    border: 4px solid #000000;
+
+    background: rgba(0, 20, 13, 0.95);
+}
+
+.leaderboard-table {
+    width: 100%;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.leaderboard-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.leaderboard-table th {
+    background: linear-gradient(
+        to bottom,
+        #ffdc00,
+        #ffb900
+    );
+
+    color: #000000;
+
+    font-size: clamp(16px, 1.4vw, 22px);
+    font-weight: bold;
+
+    padding: 10px 6px;
+
+    border: 1px solid #a87900;
+}
+
+.leaderboard-table td {
+    background: rgba(0, 20, 13, 0.96);
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-size: clamp(14px, 1.3vw, 20px);
+
+    padding: 11px 6px;
+
+    border: 1px solid #c5a400;
+
+    height: 48px;
+}
+
+/* Table column widths */
+
+.leaderboard-table th:nth-child(1),
+.leaderboard-table td:nth-child(1) {
+    width: 30%;
+}
+
+.leaderboard-table th:nth-child(2),
+.leaderboard-table td:nth-child(2) {
+    width: 40%;
+}
+
+.leaderboard-table th:nth-child(3),
+.leaderboard-table td:nth-child(3) {
+    width: 30%;
+}
+
+/* Username */
+
+.username-cell {
+    font-weight: bold;
+}
+
+/* Top three positions */
+
+.top-rank {
+    font-size: 25px !important;
+}
+
+/* Loading, empty and error messages */
+
+.loading-message,
+.empty-message,
+.error-message {
+    text-align: center;
+    font-size: 16px !important;
+    padding: 20px !important;
+}
+
+.empty-message {
+    color: #ffdc00 !important;
+}
+
+.error-message {
+    color: #ff7777 !important;
+}
+
+/* =====================================
+   STATUS MESSAGE
+===================================== */
+
+#leaderboard-message {
+    color: #172c17;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    margin-top: 8px;
+}
+
+/* =====================================
+   BACK BUTTON
+   POSITIONED INSIDE WOODEN FRAME
+===================================== */
+
+#back-button {
+    position: absolute;
+
+    right: 13%;
+    bottom: 8%;
+
+    min-width: 175px;
+    min-height: 48px;
+
+    padding: 10px 25px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: #36c653;
+
+    color: #000000;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#back-button span {
+    margin-left: 10px;
+}
+
+#back-button:hover {
+    background-color: #27a941;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN - TABLETS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .leaderboard-content {
+        right: 5%;
+        width: 60%;
+
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .difficulty-buttons {
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    #back-button {
+        min-width: 140px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE DESIGN - MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .leaderboard-page {
+        min-height: 100vh;
+
+        background-size: auto 100%;
+        background-position: center;
+
+        padding: 0;
+    }
+
+    .leaderboard-content {
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        height: auto;
+
+        min-height: 500px;
+
+        margin: 12vh auto 5vh;
+
+        padding: 20px 15px 75px;
+    }
+
+    .leaderboard-content h1 {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+
+    .difficulty-buttons {
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .difficulty-button {
+        width: 33.33%;
+        min-height: 38px;
+        font-size: 13px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        font-size: 13px;
+        padding: 9px 4px;
+    }
+
+    #back-button {
+        right: 15px;
+        bottom: 12px;
+
+        min-width: 120px;
+        min-height: 40px;
+
+        font-size: 15px;
+    }
+}

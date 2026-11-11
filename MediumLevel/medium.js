@@ -1,3 +1,11 @@
+
+import { auth, db } from "../firebase.js";
+
+import {
+    collection,
+    addDoc
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
 const answerForm = document.getElementById("answer-form");
@@ -44,9 +52,6 @@ let currentNote = 0;
 // =========================================
 // MEDIUM LEVEL BACKGROUND MUSIC
 // =========================================
-
-// Original cheerful adventure melody.
-// The melody loops while the music is enabled.
 
 const mediumMelody = [
     523.25, 659.25, 783.99, 659.25,
@@ -147,9 +152,7 @@ async function startBackgroundMusic() {
         const context = getAudioContext();
 
         if (!context) {
-            console.warn(
-                "Web Audio API is not supported."
-            );
+            console.warn("Web Audio API is not supported.");
             return;
         }
 
@@ -162,35 +165,19 @@ async function startBackgroundMusic() {
 
         soundButton.textContent = "🔊";
 
-        soundButton.setAttribute(
-            "aria-pressed",
-            "true"
-        );
+        soundButton.setAttribute("aria-pressed", "true");
+        soundButton.setAttribute("aria-label", "Turn music off");
+        soundButton.setAttribute("title", "Turn music off");
 
-        soundButton.setAttribute(
-            "aria-label",
-            "Turn music off"
-        );
-
-        soundButton.setAttribute(
-            "title",
-            "Turn music off"
-        );
-
-        // Play the first note immediately.
         playNextMusicNote();
 
-        // Continue the melody.
         musicInterval = setInterval(() => {
             playNextMusicNote();
         }, 380);
 
     } catch (error) {
 
-        console.error(
-            "Unable to start background music:",
-            error
-        );
+        console.error("Unable to start background music:", error);
 
         stopBackgroundMusic();
     }
@@ -208,20 +195,9 @@ function stopBackgroundMusic() {
 
     soundButton.textContent = "🔇";
 
-    soundButton.setAttribute(
-        "aria-pressed",
-        "false"
-    );
-
-    soundButton.setAttribute(
-        "aria-label",
-        "Turn music on"
-    );
-
-    soundButton.setAttribute(
-        "title",
-        "Turn music on"
-    );
+    soundButton.setAttribute("aria-pressed", "false");
+    soundButton.setAttribute("aria-label", "Turn music on");
+    soundButton.setAttribute("title", "Turn music on");
 }
 
 // Toggle background music.
@@ -232,7 +208,6 @@ soundButton.addEventListener("click", async () => {
     } else {
         await startBackgroundMusic();
     }
-
 });
 
 // =========================================
@@ -257,7 +232,6 @@ function playSound(frequency = 600) {
         const gain = context.createGain();
 
         oscillator.type = "sine";
-
         oscillator.frequency.value = frequency;
 
         gain.gain.setValueAtTime(
@@ -274,18 +248,11 @@ function playSound(frequency = 600) {
         gain.connect(context.destination);
 
         oscillator.start();
-
-        oscillator.stop(
-            context.currentTime + 0.15
-        );
+        oscillator.stop(context.currentTime + 0.15);
 
     } catch (error) {
 
-        console.warn(
-            "Sound effect could not be played.",
-            error
-        );
-
+        console.warn("Sound effect could not be played.", error);
     }
 }
 
@@ -301,9 +268,7 @@ function updateDate() {
     const month = String(now.getMonth() + 1).padStart(2, "0");
     const year = now.getFullYear();
 
-    dateDisplay.textContent =
-        `${day}-${month}-${year}`;
-
+    dateDisplay.textContent = `${day}-${month}-${year}`;
 }
 
 function updateClock() {
@@ -314,9 +279,7 @@ function updateClock() {
     const minutes = String(now.getMinutes()).padStart(2, "0");
     const seconds = String(now.getSeconds()).padStart(2, "0");
 
-    clockDisplay.textContent =
-        `${hours}:${minutes}:${seconds}`;
-
+    clockDisplay.textContent = `${hours}:${minutes}:${seconds}`;
 }
 
 // =========================================
@@ -333,10 +296,7 @@ function startGame() {
 
     updateClock();
 
-    clockInterval = setInterval(
-        updateClock,
-        1000
-    );
+    clockInterval = setInterval(updateClock, 1000);
 
     countdownInterval = setInterval(() => {
 
@@ -353,14 +313,12 @@ function startGame() {
             endGame(
                 `Time is up! Your final score is ${score}.`
             );
-
         }
 
     }, 1000);
 
     gameMessage.textContent =
         "Good luck! Solve the puzzle before time runs out.";
-
 }
 
 // =========================================
@@ -378,8 +336,7 @@ async function loadPuzzle() {
     submitButton.disabled = true;
     answerInput.disabled = true;
 
-    puzzleStatus.textContent =
-        "Loading a new puzzle...";
+    puzzleStatus.textContent = "Loading a new puzzle...";
 
     puzzleImage.removeAttribute("src");
 
@@ -391,11 +348,7 @@ async function loadPuzzle() {
         });
 
         if (!response.ok) {
-
-            throw new Error(
-                `API request failed: ${response.status}`
-            );
-
+            throw new Error(`API request failed: ${response.status}`);
         }
 
         const data = await response.json();
@@ -405,21 +358,13 @@ async function loadPuzzle() {
             data.solution === undefined ||
             data.solution === null
         ) {
-
-            throw new Error(
-                "Invalid puzzle data received."
-            );
-
+            throw new Error("Invalid puzzle data received.");
         }
 
         const parsedAnswer = Number(data.solution);
 
         if (!Number.isFinite(parsedAnswer)) {
-
-            throw new Error(
-                "Invalid puzzle solution received."
-            );
-
+            throw new Error("Invalid puzzle solution received.");
         }
 
         correctAnswer = parsedAnswer;
@@ -437,9 +382,7 @@ async function loadPuzzle() {
                 submitButton.disabled = false;
 
                 answerInput.focus();
-
             }
-
         };
 
         puzzleImage.onerror = () => {
@@ -454,17 +397,13 @@ async function loadPuzzle() {
 
             submitButton.disabled = true;
             answerInput.disabled = true;
-
         };
 
         puzzleImage.src = data.question;
 
     } catch (error) {
 
-        console.error(
-            "Puzzle loading error:",
-            error
-        );
+        console.error("Puzzle loading error:", error);
 
         loadingPuzzle = false;
 
@@ -476,16 +415,65 @@ async function loadPuzzle() {
 
         submitButton.disabled = true;
         answerInput.disabled = true;
+    }
+}
 
+// =========================================
+// SAVE GAME HISTORY TO FIRESTORE
+// =========================================
+
+async function saveGameHistory() {
+
+    const user = auth.currentUser;
+
+    if (!user) {
+
+        console.error(
+            "No logged-in player found. Medium Level history was not saved."
+        );
+
+        return false;
     }
 
+    try {
+
+        const historyReference = collection(
+            db,
+            "users",
+            user.uid,
+            "gameHistory"
+        );
+
+        await addDoc(historyReference, {
+
+            level: "Medium",
+            score: score,
+            date: new Date()
+
+        });
+
+        console.log(
+            "Medium Level game history saved successfully."
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Error saving Medium Level game history:",
+            error
+        );
+
+        return false;
+    }
 }
 
 // =========================================
 // END GAME
 // =========================================
 
-function endGame(message) {
+async function endGame(message) {
 
     if (gameEnded) {
         return;
@@ -502,10 +490,23 @@ function endGame(message) {
     answerInput.disabled = true;
     submitButton.disabled = true;
 
-    gameMessage.textContent = message;
-
     stopBackgroundMusic();
 
+    gameMessage.textContent =
+        message + " Saving your game history...";
+
+    const saved = await saveGameHistory();
+
+    if (saved) {
+
+        gameMessage.textContent =
+            message + " Your game result has been saved!";
+
+    } else {
+
+        gameMessage.textContent =
+            message + " Unable to save your game history.";
+    }
 }
 
 // =========================================
@@ -513,15 +514,11 @@ function endGame(message) {
 // =========================================
 
 function updateScore() {
-
     scoreDisplay.textContent = score;
-
 }
 
 function updateLives() {
-
     livesDisplay.textContent = lives;
-
 }
 
 // =========================================
@@ -529,7 +526,6 @@ function updateLives() {
 // =========================================
 
 answerInput.addEventListener("focus", startGame);
-
 answerInput.addEventListener("input", startGame);
 
 // =========================================
@@ -593,11 +589,8 @@ answerForm.addEventListener("submit", async (event) => {
                 `Incorrect answer! Try again. You have ${lives} lives remaining.`;
 
             answerInput.focus();
-
         }
-
     }
-
 });
 
 // =========================================
@@ -611,9 +604,7 @@ backButton.addEventListener("click", () => {
 
     stopBackgroundMusic();
 
-    window.location.href =
-        "../HomePage/home.html";
-
+    window.location.href = "../HomePage/home.html";
 });
 
 // =========================================
@@ -643,5 +634,4 @@ window.addEventListener("pagehide", () => {
     if (audioContext && audioContext.state !== "closed") {
         audioContext.close();
     }
-
 });

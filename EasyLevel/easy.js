@@ -3,10 +3,16 @@ import { auth, db } from "../firebase.js";
 
 import {
     collection,
-    addDoc
+    addDoc,
+    doc,
+    getDoc
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
+
+// =====================================
+// HTML ELEMENTS
+// =====================================
 
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
@@ -25,6 +31,10 @@ const dateDisplay = document.getElementById("date-display");
 const gameMessage = document.getElementById("game-message");
 const backButton = document.getElementById("back-button");
 const soundButton = document.getElementById("sound-button");
+
+// =====================================
+// EASY LEVEL SETTINGS
+// =====================================
 
 let score = 0;
 let lives = 5;
@@ -51,10 +61,13 @@ let currentNote = 0;
 const easyMelody = [
     523.25, 659.25, 783.99, 659.25,
     587.33, 698.46, 783.99, 698.46,
+
     659.25, 783.99, 880.00, 783.99,
     659.25, 587.33, 523.25, 587.33,
+
     659.25, 783.99, 880.00, 1046.50,
     880.00, 783.99, 659.25, 587.33,
+
     523.25, 587.33, 659.25, 783.99,
     659.25, 587.33, 523.25, 523.25
 ];
@@ -223,6 +236,7 @@ soundButton.addEventListener("click", async () => {
     } else {
         await startBackgroundMusic();
     }
+
 });
 
 // =====================================
@@ -457,6 +471,27 @@ async function saveGameHistory() {
 
     try {
 
+        // Retrieve the player's actual profile name.
+        const userReference = doc(
+            db,
+            "users",
+            user.uid
+        );
+
+        const userSnapshot = await getDoc(userReference);
+
+        const userData = userSnapshot.exists()
+            ? userSnapshot.data()
+            : {};
+
+        const username =
+            userData.displayName ||
+            userData.name ||
+            user.displayName ||
+            user.email?.split("@")[0] ||
+            "Player";
+
+        // Save the game result under the logged-in player's UID.
         const historyReference = collection(
             db,
             "users",
@@ -466,6 +501,8 @@ async function saveGameHistory() {
 
         await addDoc(historyReference, {
 
+            userId: user.uid,
+            username: username,
             level: "Easy",
             score: score,
             date: new Date()
@@ -509,6 +546,8 @@ async function endGame(message) {
 
     answerInput.disabled = true;
     submitButton.disabled = true;
+
+    stopBackgroundMusic();
 
     gameMessage.textContent =
         message + " Saving your game history...";
@@ -595,7 +634,7 @@ answerForm.addEventListener("submit", async (event) => {
 
         if (lives <= 0) {
 
-            endGame(
+            await endGame(
                 `Game over! Your final score is ${score}.`
             );
 
@@ -631,6 +670,8 @@ updateDate();
 updateClock();
 updateScore();
 updateLives();
+
+timerDisplay.textContent = timeLeft;
 
 loadPuzzle();
 

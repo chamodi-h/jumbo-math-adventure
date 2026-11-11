@@ -1,4 +1,11 @@
 
+import { auth, db } from "../firebase.js";
+
+import {
+    collection,
+    addDoc
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
 const answerForm = document.getElementById("answer-form");
@@ -44,13 +51,10 @@ let currentNote = 0;
 const easyMelody = [
     523.25, 659.25, 783.99, 659.25,
     587.33, 698.46, 783.99, 698.46,
-
     659.25, 783.99, 880.00, 783.99,
     659.25, 587.33, 523.25, 587.33,
-
     659.25, 783.99, 880.00, 1046.50,
     880.00, 783.99, 659.25, 587.33,
-
     523.25, 587.33, 659.25, 783.99,
     659.25, 587.33, 523.25, 523.25
 ];
@@ -180,7 +184,6 @@ async function startBackgroundMusic() {
         );
 
         stopBackgroundMusic();
-
     }
 }
 
@@ -220,7 +223,6 @@ soundButton.addEventListener("click", async () => {
     } else {
         await startBackgroundMusic();
     }
-
 });
 
 // =====================================
@@ -333,7 +335,6 @@ function playSound(frequency = 600) {
     } catch (error) {
 
         console.warn("Sound could not be played.", error);
-
     }
 }
 
@@ -401,7 +402,6 @@ async function loadPuzzle() {
                 submitButton.disabled = false;
 
                 answerInput.focus();
-
             }
         };
 
@@ -417,7 +417,6 @@ async function loadPuzzle() {
 
             submitButton.disabled = true;
             answerInput.disabled = true;
-
         };
 
         puzzleImage.src = data.question;
@@ -436,7 +435,57 @@ async function loadPuzzle() {
 
         submitButton.disabled = true;
         answerInput.disabled = true;
+    }
+}
 
+// =====================================
+// SAVE GAME HISTORY TO FIRESTORE
+// =====================================
+
+async function saveGameHistory() {
+
+    const user = auth.currentUser;
+
+    if (!user) {
+
+        console.error(
+            "No logged-in player found. Game history was not saved."
+        );
+
+        return false;
+    }
+
+    try {
+
+        const historyReference = collection(
+            db,
+            "users",
+            user.uid,
+            "gameHistory"
+        );
+
+        await addDoc(historyReference, {
+
+            level: "Easy",
+            score: score,
+            date: new Date()
+
+        });
+
+        console.log(
+            "Easy Level game history saved successfully."
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Error saving Easy Level game history:",
+            error
+        );
+
+        return false;
     }
 }
 
@@ -444,7 +493,7 @@ async function loadPuzzle() {
 // END GAME
 // =====================================
 
-function endGame(message) {
+async function endGame(message) {
 
     if (gameEnded) {
         return;
@@ -461,7 +510,21 @@ function endGame(message) {
     answerInput.disabled = true;
     submitButton.disabled = true;
 
-    gameMessage.textContent = message;
+    gameMessage.textContent =
+        message + " Saving your game history...";
+
+    const saved = await saveGameHistory();
+
+    if (saved) {
+
+        gameMessage.textContent =
+            message + " Your game result has been saved!";
+
+    } else {
+
+        gameMessage.textContent =
+            message + " Unable to save your game history.";
+    }
 }
 
 // =====================================
@@ -542,7 +605,6 @@ answerForm.addEventListener("submit", async (event) => {
                 `Incorrect answer! Try again. You have ${lives} lives remaining.`;
 
             answerInput.focus();
-
         }
     }
 });
@@ -559,7 +621,6 @@ backButton.addEventListener("click", () => {
     stopBackgroundMusic();
 
     window.location.href = "../HomePage/home.html";
-
 });
 
 // =====================================
@@ -589,5 +650,4 @@ window.addEventListener("pagehide", () => {
     ) {
         audioContext.close();
     }
-
 });

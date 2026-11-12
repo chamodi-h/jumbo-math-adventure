@@ -37,9 +37,13 @@ const soundButton = document.getElementById("sound-button");
 // HARD LEVEL SETTINGS
 // =========================================
 
+const ROUND_TIME = 25;
+const INITIAL_LIVES = 2;
+const POINTS_PER_CORRECT_ANSWER = 10;
+
 let score = 0;
-let lives = 2;
-let timeLeft = 25;
+let lives = INITIAL_LIVES;
+let timeLeft = ROUND_TIME;
 
 let correctAnswer = null;
 
@@ -385,11 +389,35 @@ async function saveGameHistory() {
 }
 
 // =========================================
+// RESET TIMER AND LIVES FOR A NEW PUZZLE
+// =========================================
+
+function resetPuzzleRound() {
+    // Stop the previous puzzle timer
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+    }
+
+    // Reset timer and lives for the new puzzle
+    gameStarted = false;
+    timeLeft = ROUND_TIME;
+    lives = INITIAL_LIVES;
+
+    // Update the screen
+    timerDisplay.textContent = timeLeft;
+    livesDisplay.textContent = lives;
+
+    // Clear previous answer
+    answerInput.value = "";
+}
+
+// =========================================
 // START GAME AND COUNTDOWN
 // =========================================
 
 function startGame() {
-    if (gameStarted || gameEnded) {
+    if (gameStarted || gameEnded || loadingPuzzle) {
         return;
     }
 
@@ -397,8 +425,12 @@ function startGame() {
 
     updateClock();
 
-    clockInterval = setInterval(updateClock, 1000);
+    // Start the world clock only once
+    if (!clockInterval) {
+        clockInterval = setInterval(updateClock, 1000);
+    }
 
+    // Start the 25-second countdown for this puzzle
     countdownInterval = setInterval(() => {
         if (gameEnded) {
             return;
@@ -428,6 +460,9 @@ async function loadPuzzle() {
     if (gameEnded) {
         return;
     }
+
+    // Reset timer and lives for every new puzzle
+    resetPuzzleRound();
 
     loadingPuzzle = true;
 
@@ -477,7 +512,9 @@ async function loadPuzzle() {
             if (!gameEnded) {
                 answerInput.disabled = false;
                 submitButton.disabled = false;
-                answerInput.focus();
+
+                // Do not automatically focus the input.
+                // The timer starts when the player interacts.
             }
         };
 
@@ -589,7 +626,8 @@ answerForm.addEventListener("submit", async (event) => {
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        score += 10;
+        // Add points without resetting the total score
+        score += POINTS_PER_CORRECT_ANSWER;
 
         updateScore();
 
@@ -600,9 +638,11 @@ answerForm.addEventListener("submit", async (event) => {
 
         answerInput.value = "";
 
+        // The next puzzle will reset timer to 25s and lives to 2
         await loadPuzzle();
 
     } else {
+        // Deduct one life for an incorrect answer
         lives--;
 
         updateLives();
@@ -618,7 +658,7 @@ answerForm.addEventListener("submit", async (event) => {
 
         } else {
             gameMessage.textContent =
-                `Incorrect answer! You have only ${lives} life remaining.`;
+                `Incorrect answer! You have only ${lives} lives remaining.`;
 
             answerInput.focus();
         }
@@ -648,7 +688,7 @@ updateClock();
 updateScore();
 updateLives();
 
-timerDisplay.textContent = timeLeft;
+timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
 

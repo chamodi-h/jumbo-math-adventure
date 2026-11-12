@@ -37,9 +37,13 @@ const soundButton = document.getElementById("sound-button");
 // MEDIUM LEVEL SETTINGS
 // =========================================
 
+const ROUND_TIME = 40;
+const INITIAL_LIVES = 3;
+const POINTS_PER_CORRECT_ANSWER = 10;
+
 let score = 0;
-let lives = 3;
-let timeLeft = 40;
+let lives = INITIAL_LIVES;
+let timeLeft = ROUND_TIME;
 
 let correctAnswer = null;
 
@@ -378,11 +382,31 @@ async function saveGameHistory() {
 }
 
 // =========================================
+// RESET TIMER AND LIVES FOR NEW PUZZLE
+// =========================================
+
+function resetPuzzleRound() {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+
+    gameStarted = false;
+
+    timeLeft = ROUND_TIME;
+    lives = INITIAL_LIVES;
+
+    timerDisplay.textContent = timeLeft;
+
+    updateLives();
+
+    answerInput.value = "";
+}
+
+// =========================================
 // START GAME AND COUNTDOWN
 // =========================================
 
 function startGame() {
-    if (gameStarted || gameEnded) {
+    if (gameStarted || gameEnded || loadingPuzzle) {
         return;
     }
 
@@ -390,7 +414,9 @@ function startGame() {
 
     updateClock();
 
-    clockInterval = setInterval(updateClock, 1000);
+    if (!clockInterval) {
+        clockInterval = setInterval(updateClock, 1000);
+    }
 
     countdownInterval = setInterval(() => {
         if (gameEnded) {
@@ -418,9 +444,12 @@ function startGame() {
 // =========================================
 
 async function loadPuzzle() {
-    if (gameEnded) {
+    if (gameEnded || loadingPuzzle) {
         return;
     }
+
+    // Reset timer and lives for every new puzzle.
+    resetPuzzleRound();
 
     loadingPuzzle = true;
 
@@ -429,6 +458,8 @@ async function loadPuzzle() {
 
     puzzleStatus.textContent = "Loading a new puzzle...";
 
+    puzzleImage.onload = null;
+    puzzleImage.onerror = null;
     puzzleImage.removeAttribute("src");
 
     try {
@@ -525,11 +556,17 @@ async function endGame(message) {
     answerInput.disabled = true;
     submitButton.disabled = true;
 
-    gameMessage.textContent = message;
-
     stopBackgroundMusic();
 
+    gameMessage.textContent =
+        message + " Saving your game history...";
+
     await saveGameHistory();
+
+    if (historySaved) {
+        gameMessage.textContent =
+            message + " Your game result has been saved!";
+    }
 }
 
 // =========================================
@@ -562,18 +599,22 @@ answerForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    startGame();
-
     if (answerInput.value.trim() === "") {
         gameMessage.textContent =
             "Please enter your answer first.";
         return;
     }
 
+    startGame();
+
+    if (gameEnded) {
+        return;
+    }
+
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        score += 10;
+        score += POINTS_PER_CORRECT_ANSWER;
 
         updateScore();
 
@@ -584,6 +625,7 @@ answerForm.addEventListener("submit", async (event) => {
 
         answerInput.value = "";
 
+        // The next puzzle gets a fresh 40 seconds and 3 lives.
         await loadPuzzle();
 
     } else {
@@ -596,10 +638,9 @@ answerForm.addEventListener("submit", async (event) => {
         answerInput.value = "";
 
         if (lives <= 0) {
-            endGame(
+            await endGame(
                 `Game over! Your final score is ${score}.`
             );
-
         } else {
             gameMessage.textContent =
                 `Incorrect answer! Try again. You have ${lives} lives remaining.`;
@@ -613,11 +654,21 @@ answerForm.addEventListener("submit", async (event) => {
 // BACK TO HOME PAGE
 // =========================================
 
-backButton.addEventListener("click", () => {
+backButton.addEventListener("click", async () => {
     clearInterval(countdownInterval);
     clearInterval(clockInterval);
 
     stopBackgroundMusic();
+
+    // Save the current session score when leaving early.
+    if (!gameEnded && score > 0) {
+        gameEnded = true;
+
+        gameMessage.textContent =
+            "Saving your game history...";
+
+        await saveGameHistory();
+    }
 
     window.location.href = "../HomePage/home.html";
 });
@@ -632,7 +683,7 @@ updateClock();
 updateScore();
 updateLives();
 
-timerDisplay.textContent = timeLeft;
+timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
 

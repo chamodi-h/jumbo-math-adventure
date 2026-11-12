@@ -455,9 +455,7 @@ button {
     }
 }
 
-/* =========================================
-   SHORT BROWSER WINDOWS
-========================================= */
+/*SHORT BROWSER WINDOWS*/
 
 @media (max-height: 650px) {
 

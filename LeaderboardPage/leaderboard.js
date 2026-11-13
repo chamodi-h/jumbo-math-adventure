@@ -10,9 +10,7 @@ import {
     getDocs
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-// =====================================
-// HTML ELEMENTS
-// =====================================
+//HTML elements
 
 const leaderboardBody =
     document.getElementById("leaderboard-body");
@@ -26,9 +24,7 @@ const difficultyButtons =
 const backButton =
     document.getElementById("back-button");
 
-// =====================================
-// LEADERBOARD SETTINGS
-// =====================================
+//settings
 
 const TOP_PLAYERS_LIMIT = 6;
 
@@ -36,9 +32,7 @@ let selectedLevel = "Easy";
 
 let allGameRecords = [];
 
-// =====================================
-// CHECK PLAYER AUTHENTICATION
-// =====================================
+//check player authentication and load leaderboard
 
 onAuthStateChanged(auth, async (user) => {
 
@@ -51,10 +45,6 @@ onAuthStateChanged(auth, async (user) => {
 
     await loadLeaderboard();
 });
-
-// =====================================
-// LOAD ALL PLAYERS' GAME HISTORY
-// =====================================
 
 async function loadLeaderboard() {
 
@@ -144,9 +134,7 @@ async function loadLeaderboard() {
     }
 }
 
-// =====================================
-// GET EACH PLAYER'S HIGHEST SCORE
-// =====================================
+//get player's scores
 
 function getHighestScores(level) {
 
@@ -202,9 +190,7 @@ function getHighestScores(level) {
         .slice(0, TOP_PLAYERS_LIMIT);
 }
 
-// =====================================
-// DISPLAY LEADERBOARD
-// =====================================
+//display leaderbord
 
 function displayLeaderboard(level) {
 
@@ -294,9 +280,7 @@ function displayLeaderboard(level) {
 
 }
 
-// =====================================
-// DIFFICULTY BUTTON EVENTS
-// =====================================
+//different button
 
 difficultyButtons.forEach((button) => {
 
@@ -311,9 +295,7 @@ difficultyButtons.forEach((button) => {
 
 });
 
-// =====================================
-// BACK TO HOME PAGE
-// =====================================
+//back button
 
 backButton.addEventListener("click", () => {
 

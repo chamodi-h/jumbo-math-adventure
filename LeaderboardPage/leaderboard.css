@@ -1,7 +1,5 @@
 
-/* =====================================
-   GENERAL PAGE SETTINGS
-===================================== */
+/* general page settings */
 
 * {
     margin: 0;
@@ -21,9 +19,7 @@ body {
     background: #174b2c;
 }
 
-/* =====================================
-   BACKGROUND IMAGE
-===================================== */
+/* bg image */
 
 .leaderboard-page {
     width: 100%;
@@ -43,9 +39,7 @@ body {
     padding: 0;
 }
 
-/* =====================================
-   MAIN CONTENT INSIDE WOODEN FRAME
-===================================== */
+/* main content inside wooden frame */
 
 .leaderboard-content {
     position: absolute;
@@ -65,9 +59,7 @@ body {
     padding: 15px 20px 65px;
 }
 
-/* =====================================
-   LEADERBOARD TITLE
-===================================== */
+/* title */
 
 .leaderboard-content h1 {
     width: 100%;
@@ -85,9 +77,7 @@ body {
     letter-spacing: 1px;
 }
 
-/* =====================================
-   DIFFICULTY BUTTONS
-===================================== */
+/* difficulty buttons */
 
 .difficulty-buttons {
     width: 100%;
@@ -151,9 +141,7 @@ body {
     color: #ffffff;
 }
 
-/* =====================================
-   LEADERBOARD TABLE
-===================================== */
+/* table container */
 
 .leaderboard-table-container {
     width: 100%;
@@ -261,9 +249,7 @@ body {
     color: #ff7777 !important;
 }
 
-/* =====================================
-   STATUS MESSAGE
-===================================== */
+/* message */
 
 #leaderboard-message {
     color: #172c17;
@@ -275,10 +261,7 @@ body {
     margin-top: 8px;
 }
 
-/* =====================================
-   BACK BUTTON
-   POSITIONED INSIDE WOODEN FRAME
-===================================== */
+/* back button */
 
 #back-button {
     position: absolute;
@@ -318,9 +301,7 @@ body {
     transform: translateY(-3px);
 }
 
-/* =====================================
-   RESPONSIVE DESIGN - TABLETS
-===================================== */
+/*table design */
 
 @media (max-width: 900px) {
 
@@ -342,9 +323,7 @@ body {
     }
 }
 
-/* =====================================
-   RESPONSIVE DESIGN - MOBILE
-===================================== */
+/* mobile design */
 
 @media (max-width: 600px) {
 

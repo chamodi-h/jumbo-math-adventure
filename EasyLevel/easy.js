@@ -36,6 +36,9 @@ const INITIAL_LIVES = 5;
 const ROUND_TIME = 60;
 const POINTS_PER_CORRECT_ANSWER = 10;
 
+// Maximum score for the Easy Level
+const MAX_SCORE = 100;
+
 let score = 0;
 let lives = INITIAL_LIVES;
 let timeLeft = ROUND_TIME;
@@ -262,7 +265,9 @@ function startGame() {
 
     updateClock();
 
-    clockInterval = setInterval(updateClock, 1000);
+    if (!clockInterval) {
+        clockInterval = setInterval(updateClock, 1000);
+    }
 
     countdownInterval = setInterval(() => {
         if (gameEnded) return;
@@ -461,6 +466,117 @@ function updateLives() {
     livesDisplay.textContent = lives;
 }
 
+// Congratulations popup with red balloon rain
+
+function showCongratulationsPopup() {
+    // Create popup container
+    const popup = document.createElement("div");
+    popup.id = "congratulations-popup";
+
+    popup.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.65);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+    `;
+
+    // Create popup content
+    const popupContent = document.createElement("div");
+
+    popupContent.style.cssText = `
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 320px;
+        max-width: 85%;
+        position: relative;
+        z-index: 10002;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    `;
+
+    popupContent.innerHTML = `
+        <h2 style="color: #e63946;">🎉 Congratulations! 🎉</h2>
+        <p>You reached the maximum score of 100 points!</p>
+        <button id="congratulations-ok"
+            style="
+                background: #e63946;
+                color: white;
+                border: none;
+                padding: 10px 30px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 16px;
+            ">
+            OK
+        </button>
+    `;
+
+    popup.appendChild(popupContent);
+    document.body.appendChild(popup);
+
+    // Add red balloon rain
+    const balloonInterval = setInterval(() => {
+        const balloon = document.createElement("div");
+        balloon.classList.add("balloon-rain");
+        balloon.textContent = "🎈";
+
+        balloon.style.cssText = `
+            position: fixed;
+            top: -50px;
+            left: ${Math.random() * 100}%;
+            font-size: ${20 + Math.random() * 15}px;
+            z-index: 10001;
+            pointer-events: none;
+            animation: balloon-fall ${3 + Math.random() * 2}s linear forwards;
+        `;
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+            balloon.remove();
+        }, 5000);
+
+    }, 150);
+
+    // Add balloon animation
+    if (!document.getElementById("balloon-animation-style")) {
+        const style = document.createElement("style");
+        style.id = "balloon-animation-style";
+
+        style.textContent = `
+            @keyframes balloon-fall {
+                from {
+                    transform: translateY(0) rotate(0deg);
+                }
+                to {
+                    transform: translateY(110vh) rotate(360deg);
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
+
+    // Stop balloon rain when OK is clicked
+    document.getElementById("congratulations-ok")
+        .addEventListener("click", () => {
+            clearInterval(balloonInterval);
+
+            document.querySelectorAll(".balloon-rain").forEach(balloon => {
+                balloon.remove();
+            });
+
+            popup.remove();
+        });
+}
+
 // start the game when the payer focuses on the answer input or starts typing their answer
 
 answerInput.addEventListener("focus", startGame);
@@ -485,10 +601,27 @@ answerForm.addEventListener("submit", async (event) => {
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        score += POINTS_PER_CORRECT_ANSWER;
+        // Update the score without allowing it to go above 100
+        score = Math.min(
+            score + POINTS_PER_CORRECT_ANSWER,
+            MAX_SCORE
+        );
+
         updateScore();
 
         playSound(800);
+
+        // Check whether the player has reached the maximum score
+        if (score >= MAX_SCORE) {
+            // Show congratulations popup with red balloon rain
+            showCongratulationsPopup();
+
+            await endGame(
+                "Congratulations! You completed the Easy Level with a score of 100!"
+            );
+
+            return;
+        }
 
         gameMessage.textContent =
             "Correct answer! Well done! Loading your next puzzle...";

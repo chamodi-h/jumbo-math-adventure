@@ -1,7 +1,5 @@
 
-/* ================================
-   GLOBAL STYLES
-================================ */
+/* global styles */
 
 * {
     box-sizing: border-box;
@@ -34,9 +32,7 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* ================================
-   BACKGROUND IMAGE
-================================ */
+/* bg image */
 
 .login-page {
     position: relative;
@@ -51,9 +47,7 @@ a {
     background-repeat: no-repeat;
 }
 
-/* ================================
-   WOODEN FRAME CONTENT
-================================ */
+/* wooden frame content */
 
 .login-panel {
     position: absolute;
@@ -76,9 +70,7 @@ a {
     text-align: center;
 }
 
-/* ================================
-   HEADING AND INTRODUCTION
-================================ */
+/* heding and introduction */
 
 h1 {
     margin: 0 0 12px;
@@ -98,9 +90,7 @@ h1 {
     text-align: center;
 }
 
-/* ================================
-   EMAIL AND PASSWORD FIELDS
-================================ */
+/* email and password fields */
 
 #login-form {
     width: 100%;
@@ -173,9 +163,7 @@ h1 {
     opacity: 1;
 }
 
-/* ================================
-   SHOW / HIDE PASSWORD
-================================ */
+/* pw show or hide option */
 
 .password-toggle {
     display: flex;
@@ -201,9 +189,7 @@ h1 {
     visibility: visible;
 }
 
-/* ================================
-   FORGOT PASSWORD
-================================ */
+/* forgot password */
 
 .forgot-row {
     display: flex;
@@ -229,9 +215,7 @@ h1 {
     text-decoration: underline;
 }
 
-/* ================================
-   LOGIN BUTTON
-================================ */
+/* login button */
 
 .login-button {
     display: flex;
@@ -272,9 +256,7 @@ h1 {
     transform: none;
 }
 
-/* ================================
-   OR DIVIDER
-================================ */
+/* OR DIVIDER */
 
 .divider {
     display: flex;
@@ -295,9 +277,7 @@ h1 {
     background: rgba(38, 48, 24, 0.65);
 }
 
-/* ================================
-   GOOGLE BUTTON
-================================ */
+/* google button */
 
 .google-button {
     display: flex;
@@ -342,9 +322,7 @@ h1 {
     object-fit: contain;
 }
 
-/* ================================
-   REGISTRATION LINK
-================================ */
+/* registration link */
 
 .signup-prompt {
     margin: 16px auto 0;
@@ -373,9 +351,7 @@ h1 {
     text-decoration: underline;
 }
 
-/* ================================
-   STATUS MESSAGES
-================================ */
+/* message */
 
 .status-message {
     min-height: 0;
@@ -398,9 +374,7 @@ h1 {
     color: #164522;
 }
 
-/* ================================
-   ACCESSIBILITY
-================================ */
+/* accessibility */
 
 .visually-hidden {
     position: absolute;
@@ -417,9 +391,7 @@ h1 {
     border: 0;
 }
 
-/* ================================
-   TABLET SCREENS
-================================ */
+/* table screens */
 
 @media (max-width: 900px) {
     .login-panel {
@@ -473,9 +445,7 @@ h1 {
     }
 }
 
-/* ================================
-   MOBILE SCREENS
-================================ */
+/* mobile screens */
 
 @media (max-width: 600px) {
     .login-page {

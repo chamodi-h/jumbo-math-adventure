@@ -8,10 +8,7 @@ import {
     signInWithPopup
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
-
-// =====================================
-// GET HTML ELEMENTS
-// =====================================
+//HTML elements
 
 const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email");
@@ -25,10 +22,7 @@ const loginButton = document.getElementById("login-button");
 
 const statusMessage = document.getElementById("status-message");
 
-
-// =====================================
-// GOOGLE AUTHENTICATION PROVIDER
-// =====================================
+//google authentication
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -39,10 +33,7 @@ googleProvider.setCustomParameters({
     prompt: "select_account"
 });
 
-
-// =====================================
-// DISPLAY STATUS MESSAGES
-// =====================================
+//status message
 
 function showMessage(message, type = "") {
 
@@ -51,10 +42,7 @@ function showMessage(message, type = "") {
 
 }
 
-
-// =====================================
-// SHOW / HIDE PASSWORD
-// =====================================
+//show /hide password
 
 togglePassword.addEventListener("click", () => {
 
@@ -74,10 +62,7 @@ togglePassword.addEventListener("click", () => {
 
 });
 
-
-// =====================================
-// EMAIL AND PASSWORD LOGIN
-// =====================================
+//email and pw login
 
 loginForm.addEventListener("submit", async (event) => {
 
@@ -171,10 +156,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 });
 
-
-// =====================================
-// FORGOT PASSWORD
-// =====================================
+//forgot password
 
 forgotPassword.addEventListener("click", async () => {
 
@@ -225,10 +207,7 @@ forgotPassword.addEventListener("click", async () => {
 
 });
 
-
-// =====================================
-// GOOGLE SIGN-IN
-// =====================================
+//google login
 
 googleLogin.addEventListener("click", async () => {
 

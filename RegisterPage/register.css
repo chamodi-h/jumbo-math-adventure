@@ -1,7 +1,5 @@
 
-/* ==============================
-   Global styles
-============================== */
+/* globle style */
 
 * {
     box-sizing: border-box;
@@ -27,9 +25,7 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* ==============================
-   Background image
-============================== */
+/* bg image */
 
 .register-page {
     position: relative;
@@ -44,9 +40,7 @@ a {
     background-repeat: no-repeat;
 }
 
-/* ==============================
-   Wooden frame / registration panel
-============================== */
+/* wooden frame */
 
 .register-panel {
     position: absolute;
@@ -75,9 +69,7 @@ a {
     text-align: center;
 }
 
-/* ==============================
-   Heading and introduction
-============================== */
+/* heding and introduction */
 
 .register-content h1 {
     margin: 0 0 14px;
@@ -95,9 +87,7 @@ a {
     line-height: 1.6;
 }
 
-/* ==============================
-   Registration form
-============================== */
+/* register form */
 
 #register-form {
     width: 100%;
@@ -183,9 +173,7 @@ a {
     object-fit: contain;
 }
 
-/* ==============================
-   Create account button
-============================== */
+/* create account button*/
 
 .register-button {
     display: flex;
@@ -223,9 +211,7 @@ a {
     transform: none;
 }
 
-/* ==============================
-   Login link at bottom of frame
-============================== */
+/* login link */
 
 .login-prompt {
     margin-top: 24px;
@@ -251,9 +237,7 @@ a {
     text-decoration: underline;
 }
 
-/* ==============================
-   Status messages
-============================== */
+/* Status messages */
 
 .status-message {
     margin: 10px 0 0;
@@ -293,9 +277,7 @@ a {
     border: 0;
 }
 
-/* ==============================
-   Tablet and mobile screens
-============================== */
+/* Tablet and mobile screens */
 
 @media (max-width: 700px) {
     .register-page {
@@ -374,9 +356,7 @@ a {
     }
 }
 
-/* ==============================
-   Small mobile screens
-============================== */
+/* Small mobile screens */
 
 @media (max-width: 420px) {
     .register-panel {

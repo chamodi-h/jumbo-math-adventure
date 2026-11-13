@@ -16,9 +16,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
 
-// =====================================
-// HTML ELEMENTS
-// =====================================
+//HTML elements
 
 const profilePicture = document.getElementById("profile-picture");
 const editPictureButton = document.getElementById("edit-picture-button");
@@ -35,10 +33,7 @@ const DEFAULT_PROFILE_IMAGE = "../assets/elephant-profile.png";
 
 let currentUser = null;
 
-
-// =====================================
-// FIREBASE AUTHENTICATION
-// =====================================
+// firebase authintication
 
 onAuthStateChanged(auth, async (user) => {
 
@@ -54,10 +49,7 @@ onAuthStateChanged(auth, async (user) => {
 
 });
 
-
-// =====================================
-// LOAD PLAYER PROFILE
-// =====================================
+//lode player profile
 
 async function loadPlayerProfile(user) {
 
@@ -127,10 +119,7 @@ async function loadPlayerProfile(user) {
 
 }
 
-
-// =====================================
-// OPEN IMAGE FILE PICKER
-// =====================================
+//image edit button
 
 editPictureButton.addEventListener("click", () => {
 
@@ -138,10 +127,7 @@ editPictureButton.addEventListener("click", () => {
 
 });
 
-
-// =====================================
-// COMPRESS PROFILE IMAGE
-// =====================================
+// compress profile image
 
 function compressImage(file) {
 
@@ -199,10 +185,7 @@ function compressImage(file) {
 
 }
 
-
-// =====================================
-// CHANGE AND SAVE PROFILE PICTURE
-// =====================================
+// change and save profile image
 
 profilePictureInput.addEventListener("change", async (event) => {
 
@@ -297,10 +280,7 @@ profilePictureInput.addEventListener("change", async (event) => {
 
 });
 
-
-// =====================================
-// LOAD GAME HISTORY
-// =====================================
+//load game history
 
 async function loadGameHistory(user) {
 
@@ -384,10 +364,7 @@ async function loadGameHistory(user) {
 
 }
 
-
-// =====================================
-// CONVERT DATE TO TIMESTAMP
-// =====================================
+// convert date to timestamp
 
 function getDateValue(value) {
 
@@ -403,10 +380,7 @@ function getDateValue(value) {
 
 }
 
-
-// =====================================
-// FORMAT DATE
-// =====================================
+// format date
 
 function formatDate(value) {
 
@@ -436,10 +410,7 @@ function formatDate(value) {
 
 }
 
-
-// =====================================
-// DISPLAY STATUS MESSAGE
-// =====================================
+// status message display
 
 function showMessage(message) {
 
@@ -447,10 +418,7 @@ function showMessage(message) {
 
 }
 
-
-// =====================================
-// BACK BUTTON - HOME PAGE
-// =====================================
+// back button home page
 
 backButton.addEventListener("click", () => {
 
@@ -458,10 +426,7 @@ backButton.addEventListener("click", () => {
 
 });
 
-
-// =====================================
-// LOG OUT BUTTON - LOGIN PAGE
-// =====================================
+// logout button
 
 logoutButton.addEventListener("click", async () => {
 

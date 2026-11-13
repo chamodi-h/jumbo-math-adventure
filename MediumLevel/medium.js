@@ -11,9 +11,7 @@ import {
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
-// =========================================
-// HTML ELEMENTS
-// =========================================
+//html elements
 
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
@@ -33,9 +31,7 @@ const gameMessage = document.getElementById("game-message");
 const backButton = document.getElementById("back-button");
 const soundButton = document.getElementById("sound-button");
 
-// =========================================
-// MEDIUM LEVEL SETTINGS
-// =========================================
+// MEDIUM LEVEL settings
 
 const ROUND_TIME = 40;
 const INITIAL_LIVES = 3;
@@ -61,9 +57,7 @@ let musicInterval = null;
 let audioContext = null;
 let currentNote = 0;
 
-// =========================================
-// MEDIUM LEVEL BACKGROUND MUSIC
-// =========================================
+//bg music
 
 const mediumMelody = [
     523.25, 659.25, 783.99, 659.25,
@@ -79,9 +73,7 @@ const mediumMelody = [
     659.25, 587.33, 523.25, 659.25
 ];
 
-// =========================================
-// AUDIO CONTEXT
-// =========================================
+//audio context
 
 function getAudioContext() {
     const AudioContextClass =
@@ -97,10 +89,6 @@ function getAudioContext() {
 
     return audioContext;
 }
-
-// =========================================
-// PLAY MUSIC NOTE
-// =========================================
 
 function playMusicNote(frequency) {
     if (!audioContext || !soundEnabled) {
@@ -139,10 +127,6 @@ function playMusicNote(frequency) {
     oscillator.stop(startTime + noteDuration);
 }
 
-// =========================================
-// PLAY NEXT MUSIC NOTE
-// =========================================
-
 function playNextMusicNote() {
     if (!soundEnabled || gameEnded) {
         return;
@@ -159,9 +143,7 @@ function playNextMusicNote() {
     }
 }
 
-// =========================================
-// START BACKGROUND MUSIC
-// =========================================
+//start and stop bg music
 
 async function startBackgroundMusic() {
     try {
@@ -200,10 +182,6 @@ async function startBackgroundMusic() {
     }
 }
 
-// =========================================
-// STOP BACKGROUND MUSIC
-// =========================================
-
 function stopBackgroundMusic() {
     soundEnabled = false;
 
@@ -218,9 +196,7 @@ function stopBackgroundMusic() {
     soundButton.setAttribute("title", "Turn music on");
 }
 
-// =========================================
-// MUSIC BUTTON
-// =========================================
+//music button
 
 soundButton.addEventListener("click", async () => {
     if (soundEnabled) {
@@ -230,9 +206,7 @@ soundButton.addEventListener("click", async () => {
     }
 });
 
-// =========================================
-// GAME SOUND EFFECTS
-// =========================================
+//game sound effects
 
 function playSound(frequency = 600) {
     try {
@@ -270,9 +244,7 @@ function playSound(frequency = 600) {
     }
 }
 
-// =========================================
-// DATE AND WORLD CLOCK
-// =========================================
+//date and clock
 
 function updateDate() {
     const now = new Date();
@@ -294,9 +266,7 @@ function updateClock() {
     clockDisplay.textContent = `${hours}:${minutes}:${seconds}`;
 }
 
-// =========================================
-// GET PLAYER USERNAME FROM FIRESTORE
-// =========================================
+//get player username from firestore
 
 async function getPlayerUsername(user) {
     try {
@@ -335,9 +305,7 @@ async function getPlayerUsername(user) {
     }
 }
 
-// =========================================
-// SAVE MEDIUM GAME HISTORY TO FIRESTORE
-// =========================================
+// save game history to firestore
 
 async function saveGameHistory() {
     if (historySaved) {
@@ -381,9 +349,7 @@ async function saveGameHistory() {
     }
 }
 
-// =========================================
-// RESET TIMER AND LIVES FOR NEW PUZZLE
-// =========================================
+// reset timer and lives
 
 function resetPuzzleRound() {
     clearInterval(countdownInterval);
@@ -401,9 +367,7 @@ function resetPuzzleRound() {
     answerInput.value = "";
 }
 
-// =========================================
-// START GAME AND COUNTDOWN
-// =========================================
+// start game and countdown
 
 function startGame() {
     if (gameStarted || gameEnded || loadingPuzzle) {
@@ -439,9 +403,7 @@ function startGame() {
         "Good luck! Solve the puzzle before time runs out.";
 }
 
-// =========================================
-// LOAD BANANA GAME API PUZZLE
-// =========================================
+//loading banana API
 
 async function loadPuzzle() {
     if (gameEnded || loadingPuzzle) {
@@ -536,9 +498,7 @@ async function loadPuzzle() {
     }
 }
 
-// =========================================
-// END GAME
-// =========================================
+//end game
 
 async function endGame(message) {
     if (gameEnded) {
@@ -569,9 +529,7 @@ async function endGame(message) {
     }
 }
 
-// =========================================
-// UPDATE SCORE AND LIVES
-// =========================================
+// update score and lives display
 
 function updateScore() {
     scoreDisplay.textContent = score;
@@ -581,16 +539,10 @@ function updateLives() {
     livesDisplay.textContent = lives;
 }
 
-// =========================================
-// START TIMER WHEN PLAYER USES INPUT
-// =========================================
-
 answerInput.addEventListener("focus", startGame);
 answerInput.addEventListener("input", startGame);
 
-// =========================================
-// CHECK PLAYER ANSWER
-// =========================================
+// check player answer
 
 answerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -650,9 +602,7 @@ answerForm.addEventListener("submit", async (event) => {
     }
 });
 
-// =========================================
-// BACK TO HOME PAGE
-// =========================================
+// back button
 
 backButton.addEventListener("click", async () => {
     clearInterval(countdownInterval);
@@ -673,10 +623,6 @@ backButton.addEventListener("click", async () => {
     window.location.href = "../HomePage/home.html";
 });
 
-// =========================================
-// INITIAL GAME SETUP
-// =========================================
-
 updateDate();
 updateClock();
 
@@ -687,9 +633,7 @@ timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
 
-// =========================================
-// CLEAN UP WHEN LEAVING THE PAGE
-// =========================================
+//clean up resources when the page is hidden or unloaded
 
 window.addEventListener("pagehide", () => {
     clearInterval(countdownInterval);

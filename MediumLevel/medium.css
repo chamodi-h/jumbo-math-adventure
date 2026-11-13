@@ -1,8 +1,5 @@
 
-/* =========================================
-   JUMBO MATH ADVENTURE - MEDIUM LEVEL
-   Updated alignment and bold text
-========================================= */
+/* Updated alignment and bold text */
 
 * {
     box-sizing: border-box;
@@ -32,9 +29,7 @@ button {
     cursor: pointer;
 }
 
-/* =========================================
-   BACKGROUND
-========================================= */
+/* bg image */
 
 .medium-page {
     position: relative;
@@ -49,10 +44,7 @@ button {
     background-repeat: no-repeat;
 }
 
-/* =========================================
-   MAIN GAME PANEL
-   Shifted to the right
-========================================= */
+/* main gmae panel Shifted to the right */
 
 .game-panel {
     position: absolute;
@@ -78,9 +70,7 @@ button {
     font-weight: bold;
 }
 
-/* =========================================
-   GAME TITLE
-========================================= */
+/*title */
 
 .game-panel h1 {
     flex: 0 0 auto;
@@ -97,9 +87,7 @@ button {
         -1px -1px 1px #fff0a0;
 }
 
-/* =========================================
-   CLOCK, SCORE AND DATE
-========================================= */
+/* clock ,score and date */
 
 .game-info {
     flex: 0 0 auto;
@@ -137,9 +125,7 @@ button {
     font-size: 1.2em;
 }
 
-/* =========================================
-   PUZZLE CONTAINER
-========================================= */
+/* puzzle container */
 
 .puzzle-container {
     flex: 0 0 25vh;
@@ -168,9 +154,7 @@ button {
     object-position: center;
 }
 
-/* =========================================
-   PUZZLE INSTRUCTIONS
-========================================= */
+/* puzzle status */
 
 .puzzle-status {
     flex: 0 0 auto;
@@ -184,9 +168,7 @@ button {
     font-weight: 900;
 }
 
-/* =========================================
-   ANSWER FORM
-========================================= */
+/*answer form */
 
 #answer-form {
     flex: 0 0 auto;
@@ -270,9 +252,7 @@ button {
     cursor: not-allowed;
 }
 
-/* =========================================
-   LIVES AND TIMER
-========================================= */
+/* lives and timer */
 
 .game-stats {
     flex: 0 0 auto;
@@ -309,9 +289,7 @@ button {
     font-size: 1.25em;
 }
 
-/* =========================================
-   GAME MESSAGE
-========================================= */
+/* game message */
 
 #game-message {
     flex: 0 0 auto;
@@ -329,9 +307,7 @@ button {
     overflow-wrap: anywhere;
 }
 
-/* =========================================
-   BACK BUTTON
-========================================= */
+/* back button and sound button */
 
 .back-button {
     flex: 0 0 auto;
@@ -355,10 +331,6 @@ button {
     background: #26ad40;
 }
 
-/* =========================================
-   SOUND BUTTON
-========================================= */
-
 .sound-button {
     position: absolute;
     right: 2%;
@@ -378,9 +350,7 @@ button {
     font-size: 17px;
 }
 
-/* =========================================
-   TABLET RESPONSIVE DESIGN
-========================================= */
+/* table design */
 
 @media (max-width: 1000px) {
 
@@ -400,9 +370,7 @@ button {
     }
 }
 
-/* =========================================
-   MOBILE RESPONSIVE DESIGN
-========================================= */
+/* mobile design */
 
 @media (max-width: 600px) {
 
@@ -457,9 +425,7 @@ button {
     }
 }
 
-/* =========================================
-   SHORT BROWSER WINDOWS
-========================================= */
+/* short browser windows */
 
 @media (max-height: 650px) {
 

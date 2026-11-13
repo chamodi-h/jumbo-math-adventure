@@ -5,9 +5,7 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
-// =====================================
-// BANANA RAIN ANIMATION
-// =====================================
+//banana rain animation
 
 const bananaRain =
     document.getElementById("banana-rain");
@@ -59,9 +57,7 @@ function createBananaRain() {
 // Start banana rain.
 createBananaRain();
 
-// =====================================
-// MAIN MENU AND LEVEL SELECTION
-// =====================================
+//main menu and level selection views
 
 const mainMenuView =
     document.getElementById("main-menu-view");
@@ -90,9 +86,7 @@ const signOutButton =
 const difficultyMessage =
     document.getElementById("difficulty-message");
 
-// =====================================
-// BACKGROUND MUSIC
-// =====================================
+//music
 
 const soundButton =
     document.getElementById("sound-button");
@@ -304,9 +298,7 @@ soundButton.addEventListener("click", async () => {
 
 });
 
-// =====================================
-// SWITCH BETWEEN MENU SCREENS
-// =====================================
+//show main menu and level selection views
 
 function showMainMenu() {
 
@@ -338,9 +330,7 @@ backButton.addEventListener("click", () => {
 
 });
 
-// =====================================
-// ABOUT DIALOG
-// =====================================
+//about dialog
 
 const aboutDialog =
     document.getElementById("about-dialog");
@@ -351,9 +341,7 @@ aboutButton.addEventListener("click", () => {
 
 });
 
-// =====================================
-// LEADERBOARD PAGE NAVIGATION
-// =====================================
+//leaderboard page navigation
 
 leaderboardButton.addEventListener("click", () => {
 
@@ -362,9 +350,7 @@ leaderboardButton.addEventListener("click", () => {
 
 });
 
-// =====================================
-// PROFILE PAGE NAVIGATION
-// =====================================
+//profile page navigation
 
 profileButton.addEventListener("click", () => {
 
@@ -373,9 +359,7 @@ profileButton.addEventListener("click", () => {
 
 });
 
-// =====================================
-// FIREBASE SIGN OUT
-// =====================================
+//sign out button
 
 signOutButton.addEventListener("click", async () => {
 
@@ -411,9 +395,7 @@ signOutButton.addEventListener("click", async () => {
 
 });
 
-// =====================================
-// CLOSE ABOUT DIALOG
-// =====================================
+//close about dialog
 
 document.querySelectorAll("[data-close]").forEach((button) => {
 
@@ -445,9 +427,7 @@ document.querySelectorAll(".game-dialog").forEach((dialog) => {
 
 });
 
-// =====================================
-// CHOOSE A DIFFICULTY LEVEL
-// =====================================
+//choose different levels
 
 document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
@@ -506,9 +486,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
 });
 
-// =====================================
-// CLEAN UP MUSIC WHEN LEAVING THE PAGE
-// =====================================
+//stop music when leaving the page
 
 window.addEventListener("pagehide", () => {
 

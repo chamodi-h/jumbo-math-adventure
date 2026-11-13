@@ -1,7 +1,5 @@
 
-/* =====================================
-   GLOBAL STYLES
-===================================== */
+/* global style */
 
 * {
     box-sizing: border-box;
@@ -33,9 +31,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* =====================================
-   BACKGROUND
-===================================== */
+/* background */
 
 .home-page {
     position: relative;
@@ -52,9 +48,7 @@ button:disabled {
     isolation: isolate;
 }
 
-/* =====================================
-   BANANA RAIN ANIMATION
-===================================== */
+/* banana rain animation */
 
 .banana-rain {
     position: absolute;
@@ -123,9 +117,7 @@ button:disabled {
     z-index: 2;
 }
 
-/* =====================================
-   MAIN WOODEN FRAME
-===================================== */
+/* main wooden frame */
 
 .home-menu {
     left: 30.5%;
@@ -142,9 +134,7 @@ button:disabled {
     text-align: center;
 }
 
-/* =====================================
-   MENU VIEWS
-===================================== */
+/* menu view */
 
 .menu-view {
     width: 100%;
@@ -172,9 +162,7 @@ button:disabled {
     font-weight: 900;
 }
 
-/* =====================================
-   MAIN MENU BUTTONS
-===================================== */
+/* main menu button */
 
 .menu-buttons {
     display: flex;
@@ -216,9 +204,7 @@ button:disabled {
     transform: translateY(-1px);
 }
 
-/* =====================================
-   PROFILE AND SIGN-OUT ICONS
-===================================== */
+/* profile and sign out icon*/
 
 .account-actions {
     display: flex;
@@ -269,9 +255,7 @@ button:disabled {
     color: #782b20;
 }
 
-/* =====================================
-   LEVEL SELECTION
-===================================== */
+/* level selection */
 
 #level-selection-view {
     justify-content: flex-start;
@@ -357,9 +341,7 @@ button:disabled {
     color: #000000;
 }
 
-/* =====================================
-   DIFFICULTY MESSAGE
-===================================== */
+/* level message */
 
 .level-message {
     flex: 0 0 auto;
@@ -377,9 +359,7 @@ button:disabled {
     display: none;
 }
 
-/* =====================================
-   BACK BUTTON
-===================================== */
+/* back button */
 
 .back-button {
     display: flex;
@@ -412,9 +392,7 @@ button:disabled {
     transform: translateY(-1px);
 }
 
-/* =====================================
-   SOUND / MUSIC BUTTON
-===================================== */
+/* sound button */
 
 .sound-button {
     position: absolute;
@@ -449,9 +427,7 @@ button:disabled {
     transform: scale(0.95);
 }
 
-/* =====================================
-   ABOUT DIALOG
-===================================== */
+/* about dialog */
 
 .game-dialog {
     position: fixed;
@@ -530,9 +506,7 @@ button:disabled {
     line-height: 1.7;
 }
 
-/* =====================================
-   TABLET SCREENS
-===================================== */
+/* table screen */
 
 @media (max-width: 800px) {
 
@@ -609,9 +583,7 @@ button:disabled {
     }
 }
 
-/* =====================================
-   MOBILE SCREENS
-===================================== */
+/* mobile screen */
 
 @media (max-width: 500px) {
 
@@ -703,9 +675,7 @@ button:disabled {
     }
 }
 
-/* =====================================
-   SHORT SCREENS
-===================================== */
+/* sort screen */
 
 @media (max-height: 650px) {
 
@@ -768,9 +738,7 @@ button:disabled {
     }
 }
 
-/* =====================================
-   REDUCE ANIMATION FOR ACCESSIBILITY
-===================================== */
+/* reduce motion animation */
 
 @media (prefers-reduced-motion: reduce) {
 

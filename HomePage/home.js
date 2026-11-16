@@ -316,6 +316,22 @@ function showLevelSelection() {
 
 }
 
+// Automatically show level selection when returning from a game.
+const urlParams = new URLSearchParams(window.location.search);
+
+if (urlParams.get("showLevels") === "1") {
+
+    showLevelSelection();
+
+    // Remove the URL parameter after opening level selection.
+    window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+    );
+
+}
+
 // Start Game displays level selection.
 startGameButton.addEventListener("click", () => {
 

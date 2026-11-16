@@ -15,7 +15,7 @@ body {
 
 body {
     overflow: hidden;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
 }
 
@@ -42,6 +42,8 @@ button {
     background-position: center center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
+
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Main game panel Shifted to the right*/
@@ -66,7 +68,8 @@ button {
     overflow: visible;
     text-align: center;
 
-    color: #452b14;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
 }
 
@@ -77,12 +80,12 @@ button {
 
     margin: 0 0 1vh;
 
-    color: #573519;
+    color: #56d879;
     font-size: clamp(23px, 2.2vw, 36px);
     line-height: 1.15;
     font-weight: 900;
 
-    text-shadow: 1px 1px 1px #d8b46d;
+    text-shadow: 1px 1px 3px #452b14;
 }
 
 /*Clock,Score,date*/
@@ -98,10 +101,12 @@ button {
     gap: 8px;
     margin-bottom: 1vh;
 
-    color: #281b0c;
-    font-family: monospace;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(12px, 1vw, 16px);
     font-weight: 900;
+
+    text-shadow: 1px 1px 2px #452b14;
 }
 
 .info-item {
@@ -160,10 +165,12 @@ button {
 
     margin: 0.4vh 0 0.7vh;
 
-    color: #55361a;
+    color: #ffffff;
     font-size: clamp(12px, 0.95vw, 15px);
     line-height: 1.2;
     font-weight: 900;
+
+    text-shadow: 1px 1px 2px #452b14;
 }
 
 /* Answer Form and contols*/
@@ -183,7 +190,8 @@ button {
 #answer-form label {
     font-size: clamp(13px, 1vw, 16px);
     font-weight: 900;
-    color: #452b14;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px #452b14;
 }
 
 .answer-controls {
@@ -211,6 +219,7 @@ button {
     background: rgba(255, 255, 255, 0.97);
     color: #352313;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(13px, 0.95vw, 16px);
     font-weight: bold;
 }
@@ -220,7 +229,9 @@ button {
 }
 
 #answer-input::placeholder {
+    font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
+    color: #51483f;
 }
 
 #submit-button {
@@ -237,6 +248,7 @@ button {
     background: #39c653;
     color: #102f13;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(13px, 0.95vw, 16px);
     font-weight: 900;
 }
@@ -263,10 +275,12 @@ button {
     gap: 12px;
     margin-top: 1.1vh;
 
-    color: #49280e;
-    font-family: monospace;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(13px, 1.05vw, 17px);
     font-weight: 900;
+
+    text-shadow: 1px 1px 2px #452b14;
 }
 
 .stat-item {
@@ -297,10 +311,13 @@ button {
 
     margin: 0.6vh 0;
 
-    color: #8b2519;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(12px, 0.95vw, 15px);
     line-height: 1.2;
     font-weight: 900;
+
+    text-shadow: 1px 1px 2px #452b14;
 
     overflow-wrap: anywhere;
 }
@@ -319,8 +336,9 @@ button {
     border-radius: 25px;
 
     background: #39c653;
-    color: #102f13;
+    color: #19291b;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(13px, 1vw, 16px);
     font-weight: 900;
 }

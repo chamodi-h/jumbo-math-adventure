@@ -514,6 +514,59 @@ async function loadPuzzle() {
     }
 }
 
+// Show a simple result popup
+
+function showResultPopup(message) {
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.inset = "0";
+    overlay.style.background = "rgba(0, 0, 0, 0.65)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.padding = "20px";
+    overlay.style.zIndex = "10000";
+
+    const popup = document.createElement("div");
+    popup.style.width = "100%";
+    popup.style.maxWidth = "360px";
+    popup.style.padding = "25px";
+    popup.style.background = "#ffffff";
+    popup.style.borderRadius = "12px";
+    popup.style.textAlign = "center";
+    popup.style.fontFamily = "Arial, Helvetica, sans-serif";
+    popup.style.boxShadow = "0 5px 20px rgba(0, 0, 0, 0.3)";
+
+    const messageText = document.createElement("p");
+    messageText.textContent = message;
+    messageText.style.color = "#222222";
+    messageText.style.fontSize = "16px";
+    messageText.style.lineHeight = "1.5";
+    messageText.style.margin = "0 0 20px";
+
+    const okayButton = document.createElement("button");
+    okayButton.type = "button";
+    okayButton.textContent = "OK";
+    okayButton.style.padding = "10px 28px";
+    okayButton.style.border = "none";
+    okayButton.style.borderRadius = "7px";
+    okayButton.style.background = "#246b25";
+    okayButton.style.color = "#ffffff";
+    okayButton.style.fontSize = "15px";
+    okayButton.style.fontWeight = "bold";
+    okayButton.style.cursor = "pointer";
+
+    okayButton.addEventListener("click", () => {
+        window.location.href = "../HomePage/home.html?showLevels=1";
+    });
+
+    popup.appendChild(messageText);
+    popup.appendChild(okayButton);
+    overlay.appendChild(popup);
+    document.body.appendChild(overlay);
+    okayButton.focus();
+}
+
 //end game
 
 async function endGame(message) {
@@ -546,6 +599,22 @@ async function endGame(message) {
         gameMessage.textContent =
             message + " Unable to save your game history.";
     }
+
+    // Show a popup when time is up or the player reaches 100 points.
+    if (
+        message.startsWith("Time is up!") ||
+        score >= MAX_SCORE
+    ) {
+        const popupMessage = saved
+            ? (score >= MAX_SCORE
+                ? "Congratulations! You completed the Hard Level with a score of 100. Your game result has been saved!"
+                : "Time is up! Your adventure has ended. Your game result has been saved!")
+            : (score >= MAX_SCORE
+                ? "Congratulations! You completed the Hard Level with a score of 100. Your game result could not be saved."
+                : "Time is up! Your adventure has ended. Your game result could not be saved.");
+
+        showResultPopup(popupMessage);
+    }
 }
 
 //update score and lives
@@ -556,117 +625,6 @@ function updateScore() {
 
 function updateLives() {
     livesDisplay.textContent = lives;
-}
-
-// Congratulations popup with red balloon rain
-
-function showCongratulationsPopup() {
-    // Create popup container
-    const popup = document.createElement("div");
-    popup.id = "congratulations-popup";
-
-    popup.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.65);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 10000;
-    `;
-
-    // Create popup content
-    const popupContent = document.createElement("div");
-
-    popupContent.style.cssText = `
-        background: white;
-        padding: 30px;
-        border-radius: 20px;
-        text-align: center;
-        width: 320px;
-        max-width: 85%;
-        position: relative;
-        z-index: 10002;
-        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
-    `;
-
-    popupContent.innerHTML = `
-        <h2 style="color: #e63946;">🎉 Congratulations! 🎉</h2>
-        <p>You reached the maximum score of 100 points!</p>
-        <button id="congratulations-ok"
-            style="
-                background: #e63946;
-                color: white;
-                border: none;
-                padding: 10px 30px;
-                border-radius: 8px;
-                cursor: pointer;
-                font-size: 16px;
-            ">
-            OK
-        </button>
-    `;
-
-    popup.appendChild(popupContent);
-    document.body.appendChild(popup);
-
-    // Add red balloon rain
-    const balloonInterval = setInterval(() => {
-        const balloon = document.createElement("div");
-        balloon.classList.add("balloon-rain");
-        balloon.textContent = "🎈";
-
-        balloon.style.cssText = `
-            position: fixed;
-            top: -50px;
-            left: ${Math.random() * 100}%;
-            font-size: ${20 + Math.random() * 15}px;
-            z-index: 10001;
-            pointer-events: none;
-            animation: balloon-fall ${3 + Math.random() * 2}s linear forwards;
-        `;
-
-        document.body.appendChild(balloon);
-
-        setTimeout(() => {
-            balloon.remove();
-        }, 5000);
-
-    }, 150);
-
-    // Add balloon animation
-    if (!document.getElementById("balloon-animation-style")) {
-        const style = document.createElement("style");
-        style.id = "balloon-animation-style";
-
-        style.textContent = `
-            @keyframes balloon-fall {
-                from {
-                    transform: translateY(0) rotate(0deg);
-                }
-                to {
-                    transform: translateY(110vh) rotate(360deg);
-                }
-            }
-        `;
-
-        document.head.appendChild(style);
-    }
-
-    // Stop balloon rain when OK is clicked
-    document.getElementById("congratulations-ok")
-        .addEventListener("click", () => {
-            clearInterval(balloonInterval);
-
-            document.querySelectorAll(".balloon-rain").forEach(balloon => {
-                balloon.remove();
-            });
-
-            popup.remove();
-        });
 }
 
 answerInput.addEventListener("focus", startGame);
@@ -704,9 +662,6 @@ answerForm.addEventListener("submit", async (event) => {
 
         // Check whether the player has reached the maximum score
         if (score >= MAX_SCORE) {
-            // Show congratulations popup with red balloon rain
-            showCongratulationsPopup();
-
             await endGame(
                 "Congratulations! You completed the Hard Level with a score of 100!"
             );

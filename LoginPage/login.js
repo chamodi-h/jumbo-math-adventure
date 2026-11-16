@@ -8,7 +8,8 @@ import {
     signInWithPopup
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
-//HTML elements
+
+
 
 const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email");
@@ -21,6 +22,8 @@ const googleLogin = document.getElementById("google-login");
 const loginButton = document.getElementById("login-button");
 
 const statusMessage = document.getElementById("status-message");
+
+
 
 //forgot password popup elements
 
@@ -45,7 +48,8 @@ googleProvider.setCustomParameters({
     prompt: "select_account"
 });
 
-//status message
+
+
 
 function showMessage(message, type = "") {
 
@@ -54,7 +58,8 @@ function showMessage(message, type = "") {
 
 }
 
-//forgot password status message
+
+
 
 function showForgotMessage(message, type = "") {
 
@@ -177,7 +182,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 });
 
-//forgot password popup
+// popup
 
 forgotPassword.addEventListener("click", () => {
 
@@ -213,6 +218,8 @@ closePopup.addEventListener("click", closeForgotPopup);
 
 cancelPopup.addEventListener("click", closeForgotPopup);
 
+
+
 //close popup when clicking outside
 
 forgotPopup.addEventListener("click", (event) => {
@@ -225,7 +232,8 @@ forgotPopup.addEventListener("click", (event) => {
 
 });
 
-//close popup using escape key
+
+
 
 document.addEventListener("keydown", (event) => {
 
@@ -332,7 +340,8 @@ googleLogin.addEventListener("click", async () => {
 
     try {
 
-        // Open Google account selection popup
+        
+
         const result = await signInWithPopup(
             auth,
             googleProvider
@@ -347,8 +356,10 @@ googleLogin.addEventListener("click", async () => {
             "success"
         );
 
-        // Redirect to Home Page
+    
+
         window.location.href = "../HomePage/home.html";
+        
 
     } catch (error) {
 

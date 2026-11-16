@@ -1,6 +1,4 @@
 
-/* global styles */
-
 * {
     box-sizing: border-box;
 }
@@ -33,7 +31,7 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* bg image */
+
 
 .login-page {
     position: relative;
@@ -47,6 +45,8 @@ a {
     background-size: 100% 100%;
     background-repeat: no-repeat;
 }
+
+
 
 /* wooden frame content */
 
@@ -93,6 +93,7 @@ h1 {
     line-height: 1.5;
     text-align: center;
 }
+
 
 /* email and password fields */
 
@@ -198,7 +199,8 @@ h1 {
     visibility: visible;
 }
 
-/* forgot password */
+
+
 
 .forgot-row {
     display: flex;
@@ -225,7 +227,7 @@ h1 {
     text-decoration: underline;
 }
 
-/* login button */
+
 
 .login-button {
     display: flex;
@@ -290,7 +292,7 @@ h1 {
     background: rgba(38, 48, 24, 0.65);
 }
 
-/* google button */
+
 
 .google-button {
     display: flex;
@@ -393,7 +395,7 @@ h1 {
     color: #164522;
 }
 
-/* accessibility */
+
 
 .visually-hidden {
     position: absolute;
@@ -410,7 +412,7 @@ h1 {
     border: 0;
 }
 
-/* table screens */
+/* table screens and mobile screens*/
 
 @media (max-width: 900px) {
     .login-panel {
@@ -464,7 +466,7 @@ h1 {
     }
 }
 
-/* mobile screens */
+
 
 @media (max-width: 600px) {
     .login-page {
@@ -573,7 +575,7 @@ h1 {
     }
 }
 
-/* forgot password popup */
+/*  popup */
 
 .forgot-popup {
     display: none;
@@ -785,7 +787,9 @@ h1 {
     text-decoration: underline;
 }
 
-/* mobile screens */
+
+
+
 
 @media (max-width: 600px) {
     .forgot-popup-content {

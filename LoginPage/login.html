@@ -157,6 +157,88 @@
         </section>
     </main>
 
+    <!-- Forgot password popup -->
+    <div
+        class="forgot-popup"
+        id="forgot-popup"
+        aria-hidden="true"
+    >
+
+        <div
+            class="forgot-popup-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="forgot-title"
+        >
+
+            <!-- Close popup -->
+            <button
+                type="button"
+                class="close-popup"
+                id="close-popup"
+                aria-label="Close popup"
+            >
+                &times;
+            </button>
+
+            <h2 id="forgot-title">Forgot Password?</h2>
+
+            <p class="forgot-description">
+                Enter your registered email address. We will send you a password reset link.
+            </p>
+
+            <!-- Forgot password form -->
+            <form id="forgot-form">
+
+                <!-- Email address -->
+                <label class="forgot-input-field">
+
+                    <span class="visually-hidden">
+                        Email address
+                    </span>
+
+                    <input
+                        type="email"
+                        id="forgot-email"
+                        name="forgot-email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </label>
+
+                <!-- Reset password button -->
+                <button
+                    type="submit"
+                    class="reset-button"
+                    id="reset-button"
+                >
+                    Send Reset Link
+                </button>
+
+                <!-- Password reset status message -->
+                <p
+                    id="forgot-status-message"
+                    class="forgot-status-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <!-- Cancel button -->
+            <button
+                type="button"
+                class="cancel-popup"
+                id="cancel-popup"
+            >
+                Cancel
+            </button>
+
+        </div>
+    </div>
+
     <!-- Firebase login functionality -->
     <script type="module" src="login.js"></script>
 

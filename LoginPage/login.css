@@ -6,7 +6,7 @@
 }
 
 :root {
-    font-family: "Courier New", monospace;
+    font-family: Arial, Helvetica, sans-serif;
     color: #111b0b;
 }
 
@@ -20,6 +20,7 @@ body {
 body {
     min-height: 100vh;
     min-height: 100svh;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 button,
@@ -75,8 +76,9 @@ a {
 h1 {
     margin: 0 0 12px;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(25px, 2.4vw, 34px);
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: 1px;
     line-height: 1.2;
     text-align: center;
@@ -85,7 +87,9 @@ h1 {
 .intro {
     margin: 0 0 18px;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(12px, 0.95vw, 14px);
+    font-weight: 500;
     line-height: 1.5;
     text-align: center;
 }
@@ -137,7 +141,7 @@ h1 {
     flex: 0 0 19px;
     width: 19px;
 
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
 }
 
@@ -154,13 +158,18 @@ h1 {
     background: transparent;
     color: #202018;
 
-    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
     text-align: left;
 }
 
 .input-field input::placeholder {
     color: #51483f;
     opacity: 1;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 /* pw show or hide option */
@@ -205,6 +214,7 @@ h1 {
     background: transparent;
 
     color: #111b0b;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
     font-weight: 700;
 
@@ -235,6 +245,7 @@ h1 {
     background: #3fc653;
     color: #071609;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     font-weight: 800;
     line-height: 1.2;
@@ -267,7 +278,9 @@ h1 {
     width: 88%;
     margin: 16px auto;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
+    font-weight: 700;
 }
 
 .divider span {
@@ -297,8 +310,9 @@ h1 {
     background: #e4e4e4;
     color: #111;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.2;
     text-align: center;
 
@@ -327,8 +341,9 @@ h1 {
 .signup-prompt {
     margin: 16px auto 0;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.5;
     text-align: center;
 }
@@ -343,6 +358,8 @@ h1 {
     padding: 2px 0;
 
     color: #164522;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
     text-align: center;
     text-decoration: none;
 }
@@ -357,7 +374,9 @@ h1 {
     min-height: 0;
     margin: 8px 0 0;
 
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
+    font-weight: 600;
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
@@ -492,6 +511,10 @@ h1 {
     }
 
     .input-field input {
+        font-size: 11px;
+    }
+
+    .input-field input::placeholder {
         font-size: 10px;
     }
 
@@ -547,5 +570,243 @@ h1 {
 
     .status-message {
         font-size: 9px;
+    }
+}
+
+/* forgot password popup */
+
+.forgot-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.forgot-popup.active {
+    display: flex;
+}
+
+.forgot-popup-content {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+
+    padding: 35px 28px 25px;
+
+    border: 3px solid #8b5a35;
+    border-radius: 18px;
+
+    background: #f4e5d3;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+
+    text-align: center;
+
+    animation: popup-appear 0.25s ease;
+}
+
+@keyframes popup-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.forgot-popup-content h2 {
+    margin: 0 0 12px;
+
+    color: #28542b;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.forgot-description {
+    margin: 0 0 22px;
+
+    color: #403326;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.close-popup {
+    position: absolute;
+    top: 8px;
+    right: 13px;
+
+    padding: 0;
+    border: 0;
+
+    background: transparent;
+    color: #543b2a;
+
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.close-popup:hover {
+    color: #a51e1e;
+}
+
+.forgot-input-field {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 43px;
+
+    margin-bottom: 15px;
+    padding: 0 13px;
+
+    border: 1px solid #c5a98e;
+    border-radius: 25px;
+
+    background: #fffaf4;
+}
+
+.forgot-input-field:focus-within {
+    border-color: #3fc653;
+}
+
+.forgot-input-field input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+    color: #202018;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.forgot-input-field input::placeholder {
+    color: #51483f;
+    opacity: 1;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reset-button {
+    width: 100%;
+    min-height: 42px;
+
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 25px;
+
+    background: #3fc653;
+    color: #071609;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.reset-button:hover {
+    background: #31b746;
+    transform: translateY(-1px);
+}
+
+.reset-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.forgot-status-message {
+    min-height: 0;
+    margin: 10px 0 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.forgot-status-message:empty {
+    display: none;
+}
+
+.forgot-status-message.error {
+    color: #8d1717;
+}
+
+.forgot-status-message.success {
+    color: #164522;
+}
+
+.cancel-popup {
+    margin-top: 15px;
+    padding: 5px 12px;
+
+    border: 0;
+    background: transparent;
+
+    color: #762c1c;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.cancel-popup:hover {
+    text-decoration: underline;
+}
+
+/* mobile screens */
+
+@media (max-width: 600px) {
+    .forgot-popup-content {
+        max-width: 330px;
+        padding: 32px 20px 20px;
+    }
+
+    .forgot-popup-content h2 {
+        font-size: 20px;
+    }
+
+    .forgot-description {
+        font-size: 11px;
+    }
+
+    .forgot-input-field {
+        height: 39px;
+    }
+
+    .reset-button {
+        min-height: 39px;
+        font-size: 12px;
     }
 }

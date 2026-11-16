@@ -1,18 +1,17 @@
 
-/* globle style */
-
 * {
     box-sizing: border-box;
 }
 
 :root {
-    font-family: "Courier New", monospace;
+    font-family: Arial, Helvetica, sans-serif;
     color: #111b0b;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 button,
@@ -25,7 +24,7 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* bg image */
+
 
 .register-page {
     position: relative;
@@ -69,7 +68,7 @@ a {
     text-align: center;
 }
 
-/* heding and introduction */
+
 
 .register-content h1 {
     margin: 0 0 14px;
@@ -141,12 +140,16 @@ a {
     color: #202018;
 
     text-align: left;
-    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .input-field input::placeholder {
     color: #51483f;
     opacity: 1;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
 }
 
 /* Password visibility buttons */
@@ -237,7 +240,8 @@ a {
     text-decoration: underline;
 }
 
-/* Status messages */
+
+
 
 .status-message {
     margin: 10px 0 0;
@@ -328,7 +332,7 @@ a {
     }
 
     .input-field input {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .password-toggle {
@@ -356,7 +360,7 @@ a {
     }
 }
 
-/* Small mobile screens */
+
 
 @media (max-width: 420px) {
     .register-panel {
@@ -399,7 +403,7 @@ a {
     }
 
     .input-field input {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .register-button {
@@ -411,5 +415,173 @@ a {
     .login-prompt {
         margin-top: 14px;
         font-size: 10px;
+    }
+}
+
+
+
+/*  popup */
+
+.password-requirements {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 340px;
+    max-width: 90vw;
+
+    margin: 0;
+    padding: 18px 20px;
+
+    border: 1px solid #c5a98e;
+    border-radius: 12px;
+
+    background: #fff5e9;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
+
+    z-index: 10000;
+
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.password-requirements[hidden] {
+    display: none;
+}
+
+.requirements-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 8px;
+}
+
+.requirements-title {
+    margin: 0;
+
+    color: #28542b;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.close-requirements {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    background: #ead5c4;
+    color: #8d1717;
+
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.close-requirements:hover {
+    background: #dcbda8;
+    color: #c00000;
+}
+
+.password-requirements ul {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.password-requirements li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #8d1717;
+    font-weight: 700;
+}
+
+.password-requirements li.valid {
+    color: #18732b;
+}
+
+.require-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 15px;
+    height: 15px;
+
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.confirm-message {
+    margin: -7px 0 10px;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.confirm-message:empty {
+    display: none;
+}
+
+.confirm-message.error {
+    color: #8d1717;
+}
+
+.confirm-message.success {
+    color: #18732b;
+}
+
+/* Tablet and mobile screens */
+
+@media (max-width: 700px) {
+    .password-requirements {
+        width: 310px;
+        padding: 14px 16px;
+        font-size: 11px;
+    }
+
+    .requirements-title {
+        font-size: 12px;
+    }
+
+    .confirm-message {
+        font-size: 10px;
+    }
+}
+
+
+@media (max-width: 420px) {
+    .password-requirements {
+        width: 280px;
+        padding: 12px 14px;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .requirements-title {
+        font-size: 11px;
+    }
+
+    .require-icon {
+        width: 12px;
+        height: 12px;
+        font-size: 12px;
     }
 }

@@ -1,6 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +10,8 @@
     <title>Register | Jumbo Math Adventure</title>
     <link rel="stylesheet" href="register.css">
 </head>
+
+
 
 <body>
     <main class="register-page">
@@ -66,6 +70,7 @@
                             placeholder="Password"
                             autocomplete="new-password"
                             minlength="8"
+                            aria-describedby="password-requirements"
                             required
                         >
                         <button
@@ -77,6 +82,58 @@
                             <img src="../assets/eye-icon.png.png" alt="">
                         </button>
                     </label>
+
+
+                
+                    
+                    <div
+                        class="password-requirements"
+                        id="password-requirements"
+                        aria-live="polite"
+                        hidden
+                    >
+                        <div class="requirements-header">
+                            <p class="requirements-title">
+                                Password must contain:
+                            </p>
+
+                            <button
+                                type="button"
+                                id="close-requirements"
+                                class="close-requirements"
+                                aria-label="Close password requirements"
+                            >
+                                &times;
+                            </button>
+                        </div>
+
+                        <ul>
+                            <li id="require-length">
+                                <span class="require-icon">○</span>
+                                At least 8 characters
+                            </li>
+
+                            <li id="require-lowercase">
+                                <span class="require-icon">○</span>
+                                One lowercase letter (a-z)
+                            </li>
+
+                            <li id="require-uppercase">
+                                <span class="require-icon">○</span>
+                                One uppercase letter (A-Z)
+                            </li>
+
+                            <li id="require-number">
+                                <span class="require-icon">○</span>
+                                One number (0-9)
+                            </li>
+
+                            <li id="require-special">
+                                <span class="require-icon">○</span>
+                                One special character (@, #, $...)
+                            </li>
+                        </ul>
+                    </div>
 
                     <label class="input-field">
                         <span class="field-icon" aria-hidden="true">
@@ -101,6 +158,12 @@
                             <img src="../assets/eye-icon.png.png" alt="">
                         </button>
                     </label>
+
+                    <p
+                        id="confirm-message"
+                        class="confirm-message"
+                        aria-live="polite"
+                    ></p>
 
                     <button
                         type="submit"

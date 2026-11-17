@@ -11,8 +11,6 @@ import {
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
-
-
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
 const submitButton = document.getElementById("submit-button");
@@ -36,8 +34,6 @@ const soundButton = document.getElementById("sound-button");
 const ROUND_TIME = 25;
 const INITIAL_LIVES = 2;
 const POINTS_PER_CORRECT_ANSWER = 10;
-
-
 
 const MAX_SCORE = 100;
 
@@ -363,22 +359,19 @@ async function saveGameHistory() {
 // reset timer and lives
 
 function resetPuzzleRound() {
-    
+
     if (countdownInterval) {
         clearInterval(countdownInterval);
         countdownInterval = null;
     }
 
-    
     gameStarted = false;
     timeLeft = ROUND_TIME;
     lives = INITIAL_LIVES;
 
-    
     timerDisplay.textContent = timeLeft;
     livesDisplay.textContent = lives;
 
-    
     answerInput.value = "";
 }
 
@@ -393,12 +386,10 @@ function startGame() {
 
     updateClock();
 
-    
     if (!clockInterval) {
         clockInterval = setInterval(updateClock, 1000);
     }
 
-    
     countdownInterval = setInterval(() => {
         if (gameEnded) {
             return;
@@ -427,7 +418,6 @@ async function loadPuzzle() {
         return;
     }
 
-    
     resetPuzzleRound();
 
     loadingPuzzle = true;
@@ -479,8 +469,8 @@ async function loadPuzzle() {
                 answerInput.disabled = false;
                 submitButton.disabled = false;
 
-                
-                
+                // Automatically start the timer when the puzzle is ready.
+                startGame();
             }
         };
 
@@ -601,7 +591,7 @@ async function endGame(message) {
             message + " Unable to save your game history.";
     }
 
-    // Show a popup 
+    // Show a popup
     if (
         message.startsWith("Time is up!") ||
         score >= MAX_SCORE
@@ -628,9 +618,6 @@ function updateLives() {
     livesDisplay.textContent = lives;
 }
 
-answerInput.addEventListener("focus", startGame);
-answerInput.addEventListener("input", startGame);
-
 //check player answer
 
 answerForm.addEventListener("submit", async (event) => {
@@ -639,8 +626,6 @@ answerForm.addEventListener("submit", async (event) => {
     if (gameEnded || loadingPuzzle) {
         return;
     }
-
-    startGame();
 
     if (answerInput.value.trim() === "") {
         gameMessage.textContent =
@@ -651,7 +636,7 @@ answerForm.addEventListener("submit", async (event) => {
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        
+
         score = Math.min(
             score + POINTS_PER_CORRECT_ANSWER,
             MAX_SCORE
@@ -661,7 +646,6 @@ answerForm.addEventListener("submit", async (event) => {
 
         playSound(900);
 
-        
         if (score >= MAX_SCORE) {
             await endGame(
                 "Congratulations! You completed the Hard Level with a score of 100!"
@@ -675,11 +659,10 @@ answerForm.addEventListener("submit", async (event) => {
 
         answerInput.value = "";
 
-        
         await loadPuzzle();
 
     } else {
-        
+
         lives--;
 
         updateLives();
@@ -710,7 +693,6 @@ backButton.addEventListener("click", async () => {
 
     stopBackgroundMusic();
 
-    
     if (!gameEnded && score > 0) {
         gameEnded = true;
 
@@ -732,8 +714,6 @@ updateLives();
 timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
-
-
 
 window.addEventListener("pagehide", () => {
     clearInterval(countdownInterval);

@@ -1,6 +1,4 @@
 
-/*Updated alignment and bold text*/
-
 * {
     box-sizing: border-box;
 }
@@ -46,7 +44,7 @@ button {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/*main game panel Shifted to the right*/
+
 
 .game-panel {
     position: absolute;
@@ -438,7 +436,7 @@ button {
     }
 }
 
-/* short browser windows */
+
 
 @media (max-height: 650px) {
 

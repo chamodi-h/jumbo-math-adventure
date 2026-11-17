@@ -16,7 +16,7 @@ function createBananaRain() {
         return;
     }
 
-    // Number of bananas falling on the screen.
+    
     const bananaCount = 18;
 
     for (let i = 0; i < bananaCount; i++) {
@@ -27,17 +27,17 @@ function createBananaRain() {
 
         banana.textContent = "🍌";
 
-        // Random horizontal position.
+        
         const leftPosition = Math.random() * 100;
 
-        // Random banana size.
+        
         const bananaSize = 20 + Math.random() * 17;
 
-        // Random falling speed.
+        
         const fallingDuration = 7 + Math.random() * 7;
 
-        // Negative delay makes bananas appear at different
-        // positions immediately when the page loads.
+        
+        
         const animationDelay = -(Math.random() * fallingDuration);
 
         banana.style.left = `${leftPosition}%`;
@@ -57,7 +57,7 @@ function createBananaRain() {
 // Start banana rain.
 createBananaRain();
 
-//main menu and level selection views
+
 
 const mainMenuView =
     document.getElementById("main-menu-view");
@@ -99,7 +99,7 @@ let audioContext = null;
 let musicInterval = null;
 let currentNote = 0;
 
-// A gentle, cheerful adventure melody.
+
 const adventureMelody = [
     523.25, 
     659.25, 
@@ -238,10 +238,10 @@ async function startBackgroundMusic() {
             "Turn music off"
         );
 
-        // Play the first note immediately.
+        
         playNextMusicNote();
 
-        // Continue playing the melody.
+        
         musicInterval = setInterval(() => {
             playNextMusicNote();
         }, 420);
@@ -298,7 +298,7 @@ soundButton.addEventListener("click", async () => {
 
 });
 
-//show main menu and level selection views
+
 
 function showMainMenu() {
 
@@ -316,14 +316,14 @@ function showLevelSelection() {
 
 }
 
-// Automatically show level selection when returning from a game.
+
 const urlParams = new URLSearchParams(window.location.search);
 
 if (urlParams.get("showLevels") === "1") {
 
     showLevelSelection();
 
-    // Remove the URL parameter after opening level selection.
+    
     window.history.replaceState(
         {},
         document.title,
@@ -451,7 +451,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
         const difficulty = button.dataset.difficulty;
 
-        // Save selected difficulty.
+        
         try {
 
             sessionStorage.setItem(
@@ -468,7 +468,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
         }
 
-        // EASY LEVEL
+        
         if (difficulty === "low") {
 
             window.location.href =
@@ -478,7 +478,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
         }
 
-        // MEDIUM LEVEL
+        
         if (difficulty === "medium") {
 
             window.location.href =
@@ -488,7 +488,7 @@ document.querySelectorAll("[data-difficulty]").forEach((button) => {
 
         }
 
-        // HARD LEVEL
+        
         if (difficulty === "high") {
 
             window.location.href =

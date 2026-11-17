@@ -11,7 +11,7 @@ import {
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
-//HTML elements
+
 
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
@@ -37,7 +37,8 @@ const ROUND_TIME = 25;
 const INITIAL_LIVES = 2;
 const POINTS_PER_CORRECT_ANSWER = 10;
 
-// Maximum score for the Hard Level
+
+
 const MAX_SCORE = 100;
 
 let score = 0;
@@ -362,22 +363,22 @@ async function saveGameHistory() {
 // reset timer and lives
 
 function resetPuzzleRound() {
-    // Stop the previous puzzle timer
+    
     if (countdownInterval) {
         clearInterval(countdownInterval);
         countdownInterval = null;
     }
 
-    // Reset timer and lives for the new puzzle
+    
     gameStarted = false;
     timeLeft = ROUND_TIME;
     lives = INITIAL_LIVES;
 
-    // Update the screen
+    
     timerDisplay.textContent = timeLeft;
     livesDisplay.textContent = lives;
 
-    // Clear previous answer
+    
     answerInput.value = "";
 }
 
@@ -392,12 +393,12 @@ function startGame() {
 
     updateClock();
 
-    // Start the world clock only once
+    
     if (!clockInterval) {
         clockInterval = setInterval(updateClock, 1000);
     }
 
-    // Start the 25-second countdown for this puzzle
+    
     countdownInterval = setInterval(() => {
         if (gameEnded) {
             return;
@@ -426,7 +427,7 @@ async function loadPuzzle() {
         return;
     }
 
-    // Reset timer and lives for every new puzzle
+    
     resetPuzzleRound();
 
     loadingPuzzle = true;
@@ -478,8 +479,8 @@ async function loadPuzzle() {
                 answerInput.disabled = false;
                 submitButton.disabled = false;
 
-                // Do not automatically focus the input.
-                // The timer starts when the player interacts.
+                
+                
             }
         };
 
@@ -600,7 +601,7 @@ async function endGame(message) {
             message + " Unable to save your game history.";
     }
 
-    // Show a popup when time is up or the player reaches 100 points.
+    // Show a popup 
     if (
         message.startsWith("Time is up!") ||
         score >= MAX_SCORE
@@ -650,7 +651,7 @@ answerForm.addEventListener("submit", async (event) => {
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        // Add points without allowing the score to go above 100
+        
         score = Math.min(
             score + POINTS_PER_CORRECT_ANSWER,
             MAX_SCORE
@@ -660,7 +661,7 @@ answerForm.addEventListener("submit", async (event) => {
 
         playSound(900);
 
-        // Check whether the player has reached the maximum score
+        
         if (score >= MAX_SCORE) {
             await endGame(
                 "Congratulations! You completed the Hard Level with a score of 100!"
@@ -674,11 +675,11 @@ answerForm.addEventListener("submit", async (event) => {
 
         answerInput.value = "";
 
-        // The next puzzle will reset timer to 25s and lives to 2
+        
         await loadPuzzle();
 
     } else {
-        // Deduct one life for an incorrect answer
+        
         lives--;
 
         updateLives();
@@ -709,7 +710,7 @@ backButton.addEventListener("click", async () => {
 
     stopBackgroundMusic();
 
-    // Save the current session score when leaving early.
+    
     if (!gameEnded && score > 0) {
         gameEnded = true;
 
@@ -732,7 +733,7 @@ timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
 
-// cleanup resources when the page is hidden or unloaded
+
 
 window.addEventListener("pagehide", () => {
     clearInterval(countdownInterval);

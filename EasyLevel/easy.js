@@ -10,7 +10,7 @@ import {
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
-// HTML elemnts
+
 
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
@@ -35,7 +35,7 @@ const soundButton = document.getElementById("sound-button");
 const INITIAL_LIVES = 5;
 const ROUND_TIME = 60;
 const POINTS_PER_CORRECT_ANSWER = 10;
-const MAX_SCORE = 100; // Maximum score for the Easy Level
+const MAX_SCORE = 100; 
 
 let score = 0;
 let lives = INITIAL_LIVES;
@@ -280,12 +280,12 @@ function startGame() {
         "Good luck! Solve the puzzle before time runs out.";
 }
 
-// Load a new puzzle from the API and handle the response
+
 
 async function loadPuzzle() {
     if (gameEnded || loadingPuzzle) return;
 
-    // Reset timer and lives whenever a new puzzle starts.
+    
     resetPuzzleRound();
 
     loadingPuzzle = true;
@@ -504,7 +504,8 @@ async function endGame(message) {
             message + " Unable to save your game history.";
     }
 
-    // Show a popup when time is up or the player reaches 100 points.
+    
+
     if (
         message.startsWith("Time is up!") ||
         score >= MAX_SCORE
@@ -531,12 +532,12 @@ function updateLives() {
     livesDisplay.textContent = lives;
 }
 
-// start the game when the payer focuses on the answer input or starts typing their answer
+
 
 answerInput.addEventListener("focus", startGame);
 answerInput.addEventListener("input", startGame);
 
-// check the payer's answer when they submit the form
+
 
 answerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -555,13 +556,14 @@ answerForm.addEventListener("submit", async (event) => {
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        // Update the score without allowing it to go beyond 100.
+        
+
         score = Math.min(score + POINTS_PER_CORRECT_ANSWER, MAX_SCORE);
         updateScore();
 
         playSound(800);
 
-        // End the game when the player reaches the maximum score.
+        
         if (score >= MAX_SCORE) {
             await endGame("Congratulations! You completed the Easy Level with the maximum score of 100.");
             return;
@@ -602,8 +604,8 @@ backButton.addEventListener("click", async () => {
 
     stopBackgroundMusic();
 
-    // Save the current score if the player leaves
-    // before the timer or lives run out.
+    
+    
     if (!gameEnded && score > 0) {
         gameEnded = true;
         await saveGameHistory();
@@ -624,7 +626,9 @@ timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
 
-// cleanup resources when the page is hidden or unloaded
+
+
+
 
 window.addEventListener("pagehide", () => {
     clearInterval(countdownInterval);

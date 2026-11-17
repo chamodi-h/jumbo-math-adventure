@@ -1,6 +1,4 @@
 
-/* global style */
-
 * {
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
@@ -48,6 +46,7 @@ button:disabled {
 
     isolation: isolate;
 }
+
 
 /* banana rain animation */
 
@@ -111,7 +110,8 @@ button:disabled {
     }
 }
 
-/* Keep the menu above the falling bananas */
+
+
 
 .home-menu {
     position: absolute;
@@ -135,7 +135,8 @@ button:disabled {
     text-align: center;
 }
 
-/* menu view */
+
+
 
 .menu-view {
     width: 100%;
@@ -313,7 +314,7 @@ button:disabled {
     transform: scale(0.97);
 }
 
-/* Easy: first row, left */
+
 
 .easy-button {
     grid-column: 1;
@@ -321,7 +322,7 @@ button:disabled {
     background: #579b63;
 }
 
-/* Medium: first row, right */
+
 
 .medium-button {
     grid-column: 2;
@@ -329,7 +330,7 @@ button:disabled {
     background: #d4d52b;
 }
 
-/* Hard: centred on second row and moved down */
+
 
 .hard-button {
     grid-column: 1 / 3;
@@ -342,7 +343,7 @@ button:disabled {
     color: #000000;
 }
 
-/* level message */
+
 
 .level-message {
     flex: 0 0 auto;
@@ -739,7 +740,7 @@ button:disabled {
     }
 }
 
-/* reduce motion animation */
+
 
 @media (prefers-reduced-motion: reduce) {
 

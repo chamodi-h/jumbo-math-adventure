@@ -1,5 +1,4 @@
 
-/* Main hedlline Updated alignment and bold text*/
 
 * {
     box-sizing: border-box;
@@ -46,7 +45,7 @@ button {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Main game panel Shifted to the right*/
+
 
 .game-panel {
     position: absolute;
@@ -157,7 +156,7 @@ button {
     object-position: center;
 }
 
-/*Puzzle Status*/
+
 
 .puzzle-status {
     flex: 0 0 auto;
@@ -441,7 +440,7 @@ button {
     }
 }
 
-/*SHORT BROWSER WINDOWS*/
+
 
 @media (max-height: 650px) {
 

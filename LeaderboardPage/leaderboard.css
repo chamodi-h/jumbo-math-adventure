@@ -1,6 +1,4 @@
 
-/* general page settings */
-
 * {
     margin: 0;
     padding: 0;
@@ -124,26 +122,24 @@ body {
     transform: translateY(-2px);
 }
 
-/* Easy button */
 
 .easy-button {
     background-color: #70a474;
 }
 
-/* Medium button */
+
 
 .medium-button {
     background-color: #d3d52b;
 }
 
-/* Hard button */
+
 
 .hard-button {
     background-color: #ad3434;
     color: #ffffff;
 }
 
-/* table container */
 
 .leaderboard-table-container {
     width: 85%;
@@ -226,14 +222,13 @@ body {
     width: 30%;
 }
 
-/* Username */
+
 
 .username-cell {
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
 }
 
-/* Top three positions */
 
 .top-rank {
     font-size: 20px !important;

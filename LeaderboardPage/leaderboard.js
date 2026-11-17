@@ -7,10 +7,10 @@ import {
 
 import {
     collectionGroup,
-    getDocs
+    onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-//HTML elements
+
 
 const leaderboardBody =
     document.getElementById("leaderboard-body");
@@ -24,6 +24,7 @@ const difficultyButtons =
 const backButton =
     document.getElementById("back-button");
 
+
 //settings
 
 const TOP_PLAYERS_LIMIT = 6;
@@ -32,21 +33,36 @@ let selectedLevel = "Easy";
 
 let allGameRecords = [];
 
+let unsubscribeLeaderboard = null;
+
 //check player authentication and load leaderboard
 
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, (user) => {
 
     if (!user) {
+
+        if (unsubscribeLeaderboard) {
+            unsubscribeLeaderboard();
+            unsubscribeLeaderboard = null;
+        }
 
         window.location.href = "../LoginPage/login.html";
 
         return;
     }
 
-    await loadLeaderboard();
+    loadLeaderboard();
 });
 
-async function loadLeaderboard() {
+// firebase updates
+
+function loadLeaderboard() {
+
+    
+    if (unsubscribeLeaderboard) {
+        unsubscribeLeaderboard();
+        unsubscribeLeaderboard = null;
+    }
 
     leaderboardBody.innerHTML = `
         <tr>
@@ -63,60 +79,88 @@ async function loadLeaderboard() {
         const historyReference =
             collectionGroup(db, "gameHistory");
 
-        const historySnapshot =
-            await getDocs(historyReference);
+        // Listen for new and updated game records automatically.
+        unsubscribeLeaderboard = onSnapshot(
+            historyReference,
 
-        allGameRecords = [];
+            (historySnapshot) => {
 
-        historySnapshot.forEach((gameDocument) => {
+                allGameRecords = [];
 
-            const gameData = gameDocument.data();
+                historySnapshot.forEach((gameDocument) => {
 
-            const parentUserDocument =
-                gameDocument.ref.parent.parent;
+                    const gameData = gameDocument.data();
 
-            // Each gameHistory collection belongs to a user.
-            const userId = parentUserDocument
-                ? parentUserDocument.id
-                : null;
+                    const parentUserDocument =
+                        gameDocument.ref.parent.parent;
 
-            if (!userId) {
-                return;
+                    
+                    const userId = parentUserDocument
+                        ? parentUserDocument.id
+                        : null;
+
+                    if (!userId) {
+                        return;
+                    }
+
+                    const level = String(gameData.level || "").trim();
+
+                    const score = Number(gameData.score);
+
+                    if (
+                        !["Easy", "Medium", "Hard"].includes(level) ||
+                        !Number.isFinite(score)
+                    ) {
+                        return;
+                    }
+
+                    allGameRecords.push({
+
+                        userId: userId,
+
+                        username:
+                            gameData.username ||
+                            "Player",
+
+                        level: level,
+
+                        score: score
+
+                    });
+
+                });
+
+                
+
+                displayLeaderboard(selectedLevel);
+
+            },
+
+            (error) => {
+
+                console.error(
+                    "Leaderboard loading error:",
+                    error
+                );
+
+                leaderboardBody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="error-message">
+                            Unable to load leaderboard.
+                        </td>
+                    </tr>
+                `;
+
+                leaderboardMessage.textContent =
+                    "Please check your connection and Firestore permissions.";
+
             }
-
-            const level = String(gameData.level || "").trim();
-
-            const score = Number(gameData.score);
-
-            if (
-                !["Easy", "Medium", "Hard"].includes(level) ||
-                !Number.isFinite(score)
-            ) {
-                return;
-            }
-
-            allGameRecords.push({
-
-                userId: userId,
-
-                username:
-                    gameData.username ||
-                    "Player",
-
-                level: level,
-
-                score: score
-
-            });
-
-        });
-
-        displayLeaderboard(selectedLevel);
+        );
 
     } catch (error) {
 
         console.error(
-            "Leaderboard loading error:",
+            "Leaderboard setup error:",
             error
         );
 
@@ -169,8 +213,8 @@ function getHighestScores(level) {
             record.username !== "Player"
         ) {
 
-            // Use a known username if an older record
-            // did not contain one.
+            
+            
             existingRecord.username = record.username;
 
         }
@@ -196,7 +240,7 @@ function displayLeaderboard(level) {
 
     selectedLevel = level;
 
-    // Highlight the selected difficulty button.
+    
     difficultyButtons.forEach((button) => {
 
         button.classList.toggle(
@@ -280,7 +324,8 @@ function displayLeaderboard(level) {
 
 }
 
-//different button
+//different button and back button
+
 
 difficultyButtons.forEach((button) => {
 
@@ -295,10 +340,29 @@ difficultyButtons.forEach((button) => {
 
 });
 
-//back button
+
 
 backButton.addEventListener("click", () => {
 
+    
+    if (unsubscribeLeaderboard) {
+        unsubscribeLeaderboard();
+        unsubscribeLeaderboard = null;
+    }
+
     window.location.href = "../HomePage/home.html";
+
+});
+
+
+
+
+
+window.addEventListener("pagehide", () => {
+
+    if (unsubscribeLeaderboard) {
+        unsubscribeLeaderboard();
+        unsubscribeLeaderboard = null;
+    }
 
 });

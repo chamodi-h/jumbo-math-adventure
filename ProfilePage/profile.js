@@ -16,7 +16,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
 
-//HTML elements
+
 
 const profilePicture = document.getElementById("profile-picture");
 const editPictureButton = document.getElementById("edit-picture-button");
@@ -74,7 +74,7 @@ async function loadPlayerProfile(user) {
                 userData.name ||
                 savedName;
 
-            // Prefer the Firestore profile picture
+            
             savedPhoto =
                 userData.profilePicture ||
                 userData.photoURL ||
@@ -89,7 +89,7 @@ async function loadPlayerProfile(user) {
             profilePicture.src = DEFAULT_PROFILE_IMAGE;
         };
 
-        // Create the player document if it does not exist
+        
         await setDoc(
             userReference,
             {
@@ -166,7 +166,7 @@ function compressImage(file) {
 
             URL.revokeObjectURL(temporaryURL);
 
-            // Convert to compressed JPEG
+            
             resolve(canvas.toDataURL("image/jpeg", 0.65));
 
         };
@@ -225,10 +225,10 @@ profilePictureInput.addEventListener("change", async (event) => {
 
     try {
 
-        // Compress image before saving in Firestore
+        
         const compressedImage = await compressImage(file);
 
-        // Keep the encoded image comfortably below Firestore's limit
+        
         const imageSize = Math.ceil(compressedImage.length * 3 / 4);
 
         if (imageSize > 400 * 1024) {
@@ -249,7 +249,7 @@ profilePictureInput.addEventListener("change", async (event) => {
             currentUser.uid
         );
 
-        // Save Base64 image in Firestore
+        
         await setDoc(
             userReference,
             {
@@ -259,8 +259,8 @@ profilePictureInput.addEventListener("change", async (event) => {
             { merge: true }
         );
 
-        // Update Firebase Authentication photo URL is not needed
-        // because the picture is stored directly in Firestore.
+        
+        
 
         showMessage("Profile picture updated successfully!");
 
@@ -321,7 +321,7 @@ async function loadGameHistory(user) {
 
         });
 
-        // Display newest games first
+        
         historyRecords.sort((a, b) => {
 
             return getDateValue(b.date) - getDateValue(a.date);

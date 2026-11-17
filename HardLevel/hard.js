@@ -11,6 +11,8 @@ import {
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
+
+
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
 const submitButton = document.getElementById("submit-button");
@@ -469,7 +471,7 @@ async function loadPuzzle() {
                 answerInput.disabled = false;
                 submitButton.disabled = false;
 
-                // Automatically start the timer when the puzzle is ready.
+                
                 startGame();
             }
         };

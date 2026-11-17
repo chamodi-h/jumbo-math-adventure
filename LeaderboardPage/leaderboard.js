@@ -24,7 +24,6 @@ const difficultyButtons =
 const backButton =
     document.getElementById("back-button");
 
-
 //settings
 
 const TOP_PLAYERS_LIMIT = 6;
@@ -54,7 +53,7 @@ onAuthStateChanged(auth, (user) => {
     loadLeaderboard();
 });
 
-// firebase updates
+//load leaderboard using real-time firebase updates
 
 function loadLeaderboard() {
 
@@ -79,7 +78,7 @@ function loadLeaderboard() {
         const historyReference =
             collectionGroup(db, "gameHistory");
 
-        // Listen for new and updated game records automatically.
+        
         unsubscribeLeaderboard = onSnapshot(
             historyReference,
 
@@ -107,6 +106,19 @@ function loadLeaderboard() {
 
                     const score = Number(gameData.score);
 
+                    const username = String(
+                        gameData.username || ""
+                    ).trim();
+
+                    
+                    
+                    if (
+                        !username ||
+                        username.toLowerCase() === "player"
+                    ) {
+                        return;
+                    }
+
                     if (
                         !["Easy", "Medium", "Hard"].includes(level) ||
                         !Number.isFinite(score)
@@ -118,9 +130,7 @@ function loadLeaderboard() {
 
                         userId: userId,
 
-                        username:
-                            gameData.username ||
-                            "Player",
+                        username: username,
 
                         level: level,
 
@@ -131,7 +141,6 @@ function loadLeaderboard() {
                 });
 
                 
-
                 displayLeaderboard(selectedLevel);
 
             },
@@ -207,15 +216,6 @@ function getHighestScores(level) {
                 score: record.score
 
             });
-
-        } else if (
-            existingRecord.username === "Player" &&
-            record.username !== "Player"
-        ) {
-
-            
-            
-            existingRecord.username = record.username;
 
         }
 
@@ -306,12 +306,12 @@ function displayLeaderboard(level) {
             rankCell.classList.add("top-rank");
         }
 
-        // Username
+        
         usernameCell.textContent = player.username;
 
         usernameCell.classList.add("username-cell");
 
-        // Highest score
+        
         scoreCell.textContent = player.score;
 
         row.appendChild(rankCell);
@@ -324,8 +324,7 @@ function displayLeaderboard(level) {
 
 }
 
-//different button and back button
-
+//different button
 
 difficultyButtons.forEach((button) => {
 
@@ -340,7 +339,7 @@ difficultyButtons.forEach((button) => {
 
 });
 
-
+//back button
 
 backButton.addEventListener("click", () => {
 
@@ -353,9 +352,6 @@ backButton.addEventListener("click", () => {
     window.location.href = "../HomePage/home.html";
 
 });
-
-
-
 
 
 window.addEventListener("pagehide", () => {

@@ -28,7 +28,7 @@ const gameMessage = document.getElementById("game-message");
 const backButton = document.getElementById("back-button");
 const soundButton = document.getElementById("sound-button");
 
-// MEDIUM LEVEL settings
+
 
 const ROUND_TIME = 40;
 const INITIAL_LIVES = 3;
@@ -194,7 +194,7 @@ function stopBackgroundMusic() {
     soundButton.setAttribute("title", "Turn music on");
 }
 
-// Music button
+
 
 soundButton.addEventListener("click", async () => {
     if (soundEnabled) {

@@ -28,7 +28,7 @@ const gameMessage = document.getElementById("game-message");
 const backButton = document.getElementById("back-button");
 const soundButton = document.getElementById("sound-button");
 
-// EASY LEVEL settings
+
 
 const INITIAL_LIVES = 5;
 const ROUND_TIME = 60;
@@ -641,7 +641,7 @@ answerForm.addEventListener("submit", async (event) => {
         gameMessage.textContent =
             "Correct answer! Well done! Loading your next puzzle...";
 
-        // Load next puzzle. Timer and lives reset automatically.
+        
         await loadPuzzle();
 
     } else {
@@ -681,7 +681,7 @@ backButton.addEventListener("click", async () => {
     window.location.href = "../HomePage/home.html";
 });
 
-// Initialize the game when the page loads
+
 
 updateDate();
 updateClock();

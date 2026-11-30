@@ -10,8 +10,6 @@ import {
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
 
-
-
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
 const submitButton = document.getElementById("submit-button");
@@ -35,7 +33,7 @@ const soundButton = document.getElementById("sound-button");
 const INITIAL_LIVES = 5;
 const ROUND_TIME = 60;
 const POINTS_PER_CORRECT_ANSWER = 10;
-const MAX_SCORE = 100; 
+const MAX_SCORE = 100;
 
 let score = 0;
 let lives = INITIAL_LIVES;
@@ -55,7 +53,7 @@ let musicInterval = null;
 let audioContext = null;
 let currentNote = 0;
 
-// EASY LEVEL bacground music
+// EASY LEVEL background music
 
 const easyMelody = [
     523.25, 659.25, 783.99, 659.25,
@@ -236,8 +234,7 @@ function updateClock() {
     clockDisplay.textContent = `${hours}:${minutes}:${seconds}`;
 }
 
-
-// Reset the time and lives for a new puzzel 
+// Reset the time and lives for a new puzzle
 
 function resetPuzzleRound() {
     clearInterval(countdownInterval);
@@ -280,12 +277,9 @@ function startGame() {
         "Good luck! Solve the puzzle before time runs out.";
 }
 
-
-
 async function loadPuzzle() {
     if (gameEnded || loadingPuzzle) return;
 
-    
     resetPuzzleRound();
 
     loadingPuzzle = true;
@@ -420,7 +414,7 @@ async function saveGameHistory() {
     }
 }
 
-// Show a simple result popup
+// Show the result popup with mini red balloon images
 
 function showResultPopup(message) {
     const overlay = document.createElement("div");
@@ -432,8 +426,88 @@ function showResultPopup(message) {
     overlay.style.justifyContent = "center";
     overlay.style.padding = "20px";
     overlay.style.zIndex = "10000";
+    overlay.style.overflow = "hidden";
+
+    // Add mini red balloon images only for congratulations.
+
+    if (message.toLowerCase().includes("congratulations")) {
+        const balloonStyle = document.createElement("style");
+
+        balloonStyle.textContent = `
+            @keyframes easyRedBalloonFall {
+                0% {
+                    transform: translateY(-100px) rotate(-12deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(110vh) rotate(18deg);
+                    opacity: 1;
+                }
+            }
+
+            .easy-balloon-image {
+                position: absolute;
+                top: -100px;
+                width: 34px;
+                height: 58px;
+                object-fit: contain;
+                animation-name: easyRedBalloonFall;
+                animation-timing-function: linear;
+                animation-iteration-count: infinite;
+                pointer-events: none;
+            }
+        `;
+
+        document.head.appendChild(balloonStyle);
+
+        // Small red balloon illustration (SVG image).
+
+        const balloonSvg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="130" viewBox="0 0 80 130">
+                <defs>
+                    <radialGradient id="redShine" cx="30%" cy="25%" r="70%">
+                        <stop offset="0%" stop-color="#ffb3b3"/>
+                        <stop offset="35%" stop-color="#ff3333"/>
+                        <stop offset="100%" stop-color="#b30000"/>
+                    </radialGradient>
+                </defs>
+                <ellipse cx="40" cy="43" rx="29" ry="37" fill="url(#redShine)" stroke="#990000" stroke-width="1.5"/>
+                <ellipse cx="29" cy="26" rx="7" ry="12" fill="#ffffff" opacity="0.35" transform="rotate(25 29 26)"/>
+                <path d="M35 78 L45 78 L40 86 Z" fill="#b30000"/>
+                <path d="M40 86 C32 98 48 108 39 128" fill="none" stroke="#eeeeee" stroke-width="1.5"/>
+            </svg>
+        `;
+
+        const balloonImage = "data:image/svg+xml;charset=UTF-8," +
+            encodeURIComponent(balloonSvg);
+
+        // Create 30 small red balloon images.
+
+        for (let i = 0; i < 30; i++) {
+            const balloon = document.createElement("img");
+
+            balloon.src = balloonImage;
+            balloon.alt = "";
+            balloon.className = "easy-balloon-image";
+            balloon.style.left = `${Math.random() * 100}%`;
+            balloon.style.width = `${24 + Math.random() * 16}px`;
+            balloon.style.height = `${42 + Math.random() * 24}px`;
+            balloon.style.animationDuration = `${4 + Math.random() * 4}s`;
+            balloon.style.animationDelay = `${Math.random() * 5}s`;
+            balloon.style.zIndex = "10001";
+
+            overlay.appendChild(balloon);
+        }
+    }
+
+    // Popup design
 
     const popup = document.createElement("div");
+    popup.style.position = "relative";
+    popup.style.zIndex = "10002";
     popup.style.width = "100%";
     popup.style.maxWidth = "360px";
     popup.style.padding = "25px";
@@ -470,6 +544,7 @@ function showResultPopup(message) {
     popup.appendChild(okayButton);
     overlay.appendChild(popup);
     document.body.appendChild(overlay);
+
     okayButton.focus();
 }
 
@@ -504,8 +579,6 @@ async function endGame(message) {
             message + " Unable to save your game history.";
     }
 
-    
-
     if (
         message.startsWith("Time is up!") ||
         score >= MAX_SCORE
@@ -522,7 +595,7 @@ async function endGame(message) {
     }
 }
 
-// update the score and lives display
+// Update the score and lives display
 
 function updateScore() {
     scoreDisplay.textContent = score;
@@ -532,12 +605,8 @@ function updateLives() {
     livesDisplay.textContent = lives;
 }
 
-
-
 answerInput.addEventListener("focus", startGame);
 answerInput.addEventListener("input", startGame);
-
-
 
 answerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -556,16 +625,16 @@ answerForm.addEventListener("submit", async (event) => {
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        
 
         score = Math.min(score + POINTS_PER_CORRECT_ANSWER, MAX_SCORE);
         updateScore();
 
         playSound(800);
 
-        
         if (score >= MAX_SCORE) {
-            await endGame("Congratulations! You completed the Easy Level with the maximum score of 100.");
+            await endGame(
+                "Congratulations! You completed the Easy Level with the maximum score of 100."
+            );
             return;
         }
 
@@ -596,7 +665,7 @@ answerForm.addEventListener("submit", async (event) => {
     }
 });
 
-// back to home page
+// Back to home page
 
 backButton.addEventListener("click", async () => {
     clearInterval(countdownInterval);
@@ -604,8 +673,6 @@ backButton.addEventListener("click", async () => {
 
     stopBackgroundMusic();
 
-    
-    
     if (!gameEnded && score > 0) {
         gameEnded = true;
         await saveGameHistory();
@@ -614,7 +681,7 @@ backButton.addEventListener("click", async () => {
     window.location.href = "../HomePage/home.html";
 });
 
-// initialize the game when the page loads
+// Initialize the game when the page loads
 
 updateDate();
 updateClock();
@@ -625,10 +692,6 @@ updateLives();
 timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
-
-
-
-
 
 window.addEventListener("pagehide", () => {
     clearInterval(countdownInterval);

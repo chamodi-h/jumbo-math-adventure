@@ -1,4 +1,3 @@
-
 import { auth, db } from "../firebase.js";
 
 import {
@@ -10,8 +9,6 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
 const API_URL = "https://marcconrad.com/uob/banana/api.php?out=json";
-
-
 
 const answerForm = document.getElementById("answer-form");
 const answerInput = document.getElementById("answer-input");
@@ -36,8 +33,6 @@ const soundButton = document.getElementById("sound-button");
 const ROUND_TIME = 40;
 const INITIAL_LIVES = 3;
 const POINTS_PER_CORRECT_ANSWER = 10;
-
-
 const MAX_SCORE = 100;
 
 let score = 0;
@@ -60,7 +55,7 @@ let musicInterval = null;
 let audioContext = null;
 let currentNote = 0;
 
-//bg music
+// Background music
 
 const mediumMelody = [
     523.25, 659.25, 783.99, 659.25,
@@ -76,7 +71,7 @@ const mediumMelody = [
     659.25, 587.33, 523.25, 659.25
 ];
 
-//audio context
+// Audio context
 
 function getAudioContext() {
     const AudioContextClass =
@@ -146,7 +141,7 @@ function playNextMusicNote() {
     }
 }
 
-//start and stop bg music
+// Start and stop background music
 
 async function startBackgroundMusic() {
     try {
@@ -199,7 +194,7 @@ function stopBackgroundMusic() {
     soundButton.setAttribute("title", "Turn music on");
 }
 
-//music button
+// Music button
 
 soundButton.addEventListener("click", async () => {
     if (soundEnabled) {
@@ -209,7 +204,7 @@ soundButton.addEventListener("click", async () => {
     }
 });
 
-//game sound effects
+// Game sound effects
 
 function playSound(frequency = 600) {
     try {
@@ -247,7 +242,7 @@ function playSound(frequency = 600) {
     }
 }
 
-//date and clock
+// Date and clock
 
 function updateDate() {
     const now = new Date();
@@ -269,7 +264,7 @@ function updateClock() {
     clockDisplay.textContent = `${hours}:${minutes}:${seconds}`;
 }
 
-//get player username from firestore
+// Get player username from Firestore
 
 async function getPlayerUsername(user) {
     try {
@@ -308,7 +303,7 @@ async function getPlayerUsername(user) {
     }
 }
 
-// save game history to firestore
+// Save game history to Firestore
 
 async function saveGameHistory() {
     if (historySaved) {
@@ -353,7 +348,7 @@ async function saveGameHistory() {
     }
 }
 
-// reset timer and lives
+// Reset timer and lives
 
 function resetPuzzleRound() {
     clearInterval(countdownInterval);
@@ -371,7 +366,7 @@ function resetPuzzleRound() {
     answerInput.value = "";
 }
 
-// start game and countdown
+// Start game and countdown
 
 function startGame() {
     if (gameStarted || gameEnded || loadingPuzzle) {
@@ -407,14 +402,13 @@ function startGame() {
         "Good luck! Solve the puzzle before time runs out.";
 }
 
-//loading banana API
+// Loading Banana API
 
 async function loadPuzzle() {
     if (gameEnded || loadingPuzzle) {
         return;
     }
 
-    
     resetPuzzleRound();
 
     loadingPuzzle = true;
@@ -502,7 +496,7 @@ async function loadPuzzle() {
     }
 }
 
-// Show a simple result popup
+// Show the result popup with mini red balloon images
 
 function showResultPopup(message) {
     const overlay = document.createElement("div");
@@ -514,8 +508,88 @@ function showResultPopup(message) {
     overlay.style.justifyContent = "center";
     overlay.style.padding = "20px";
     overlay.style.zIndex = "10000";
+    overlay.style.overflow = "hidden";
+
+    // Add mini red balloon images only for congratulations.
+
+    if (message.toLowerCase().includes("congratulations")) {
+        const balloonStyle = document.createElement("style");
+
+        balloonStyle.textContent = `
+            @keyframes mediumRedBalloonFall {
+                0% {
+                    transform: translateY(-100px) rotate(-12deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(110vh) rotate(18deg);
+                    opacity: 1;
+                }
+            }
+
+            .medium-balloon-image {
+                position: absolute;
+                top: -100px;
+                width: 34px;
+                height: 58px;
+                object-fit: contain;
+                animation-name: mediumRedBalloonFall;
+                animation-timing-function: linear;
+                animation-iteration-count: infinite;
+                pointer-events: none;
+            }
+        `;
+
+        document.head.appendChild(balloonStyle);
+
+        // Small red balloon illustration (SVG image).
+
+        const balloonSvg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="130" viewBox="0 0 80 130">
+                <defs>
+                    <radialGradient id="mediumRedShine" cx="30%" cy="25%" r="70%">
+                        <stop offset="0%" stop-color="#ffb3b3"/>
+                        <stop offset="35%" stop-color="#ff3333"/>
+                        <stop offset="100%" stop-color="#b30000"/>
+                    </radialGradient>
+                </defs>
+                <ellipse cx="40" cy="43" rx="29" ry="37" fill="url(#mediumRedShine)" stroke="#990000" stroke-width="1.5"/>
+                <ellipse cx="29" cy="26" rx="7" ry="12" fill="#ffffff" opacity="0.35" transform="rotate(25 29 26)"/>
+                <path d="M35 78 L45 78 L40 86 Z" fill="#b30000"/>
+                <path d="M40 86 C32 98 48 108 39 128" fill="none" stroke="#eeeeee" stroke-width="1.5"/>
+            </svg>
+        `;
+
+        const balloonImage = "data:image/svg+xml;charset=UTF-8," +
+            encodeURIComponent(balloonSvg);
+
+        // Create 30 small red balloon images.
+
+        for (let i = 0; i < 30; i++) {
+            const balloon = document.createElement("img");
+
+            balloon.src = balloonImage;
+            balloon.alt = "";
+            balloon.className = "medium-balloon-image";
+            balloon.style.left = `${Math.random() * 100}%`;
+            balloon.style.width = `${24 + Math.random() * 16}px`;
+            balloon.style.height = `${42 + Math.random() * 24}px`;
+            balloon.style.animationDuration = `${4 + Math.random() * 4}s`;
+            balloon.style.animationDelay = `${Math.random() * 5}s`;
+            balloon.style.zIndex = "10001";
+
+            overlay.appendChild(balloon);
+        }
+    }
+
+    // Popup design
 
     const popup = document.createElement("div");
+    popup.style.position = "relative";
+    popup.style.zIndex = "10002";
     popup.style.width = "100%";
     popup.style.maxWidth = "360px";
     popup.style.padding = "25px";
@@ -552,10 +626,11 @@ function showResultPopup(message) {
     popup.appendChild(okayButton);
     overlay.appendChild(popup);
     document.body.appendChild(overlay);
+
     okayButton.focus();
 }
 
-//end game
+// End game
 
 async function endGame(message) {
     if (gameEnded) {
@@ -588,7 +663,8 @@ async function endGame(message) {
             message + " Unable to save your game history.";
     }
 
-    // Show a popup 
+    // Show a popup
+
     if (
         message.startsWith("Time is up!") ||
         score >= MAX_SCORE
@@ -605,7 +681,7 @@ async function endGame(message) {
     }
 }
 
-// update score and lives display
+// Update score and lives display
 
 function updateScore() {
     scoreDisplay.textContent = score;
@@ -618,7 +694,7 @@ function updateLives() {
 answerInput.addEventListener("focus", startGame);
 answerInput.addEventListener("input", startGame);
 
-// check player answer
+// Check player answer
 
 answerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -642,7 +718,7 @@ answerForm.addEventListener("submit", async (event) => {
     const playerAnswer = Number(answerInput.value);
 
     if (playerAnswer === correctAnswer) {
-        
+
         score = Math.min(
             score + POINTS_PER_CORRECT_ANSWER,
             MAX_SCORE
@@ -652,7 +728,6 @@ answerForm.addEventListener("submit", async (event) => {
 
         playSound(800);
 
-        
         if (score >= MAX_SCORE) {
             await endGame(
                 "Congratulations! You completed the Medium Level with a score of 100!"
@@ -666,7 +741,6 @@ answerForm.addEventListener("submit", async (event) => {
 
         answerInput.value = "";
 
-        
         await loadPuzzle();
 
     } else {
@@ -691,7 +765,7 @@ answerForm.addEventListener("submit", async (event) => {
     }
 });
 
-// back button
+// Back button
 
 backButton.addEventListener("click", async () => {
     clearInterval(countdownInterval);
@@ -699,7 +773,6 @@ backButton.addEventListener("click", async () => {
 
     stopBackgroundMusic();
 
-    
     if (!gameEnded && score > 0) {
         gameEnded = true;
 
@@ -721,8 +794,6 @@ updateLives();
 timerDisplay.textContent = ROUND_TIME;
 
 loadPuzzle();
-
-
 
 window.addEventListener("pagehide", () => {
     clearInterval(countdownInterval);
